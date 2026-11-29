@@ -1,12 +1,15 @@
 # discussion-whiteboard
 
+
+[GitHub](https://github.com/PengGle1999/discussion-whiteboard-oss) · [Issues](https://github.com/PengGle1999/discussion-whiteboard-oss/issues) · [Private security report](https://github.com/PengGle1999/discussion-whiteboard-oss/security/advisories/new) · [Final source-package validation](docs/testing/public-source-package-validation.md)
+
 [繁體中文](README.md) | [English](README.en.md)
 
 維護者：**PengGle1999**。獨立專案，非 OpenAI 官方產品。
 
 **公開來源：** 本專案先於私人倉庫開發，公開版本從整理後的來源快照開始，不包含私人 Git 歷史、使用者文件或本機設定。原始開發紀錄保留於私人倉庫；本說明不代表過往已有公開發布，也不作為獨立的開發時間證明。
 
-**公開準備中：** 目前為本機預發布版本；原創程式採 [AGPL-3.0-only](LICENSE)，第三方元件及字型保留各自授權，見 [第三方聲明](THIRD_PARTY_NOTICES.md)。
+**開源預覽版：** 目前為本機預發布版本；原創程式採 [AGPL-3.0-only](LICENSE)，第三方元件及字型保留各自授權，見 [第三方聲明](THIRD_PARTY_NOTICES.md)。
 
 可使用繪圖與排列、可編輯表格、自訂工具列、跨瀏覽器本機儲存、獨立設定檔、文件預覽與頁碼註記。一般白板編輯不需 Codex；AI 協作是另行設定與授權的可選功能。
 

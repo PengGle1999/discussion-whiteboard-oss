@@ -1,12 +1,15 @@
 # Discussion Whiteboard
 
+
+[GitHub](https://github.com/PengGle1999/discussion-whiteboard-oss) · [Issues](https://github.com/PengGle1999/discussion-whiteboard-oss/issues) · [Private security report](https://github.com/PengGle1999/discussion-whiteboard-oss/security/advisories/new) · [Final source-package validation](docs/testing/public-source-package-validation.md)
+
 [繁體中文](README.md) | English
 
 A local-first, browser-first whiteboard for thinking with an AI assistant. Maintained by **PengGle1999**. Independent project; not an official OpenAI product.
 
 **Source provenance:** Development began in a private repository. The public version starts from a curated source snapshot, excluding private Git history, user documents and machine-specific configuration. Original development records remain private. This statement does not imply an earlier public release or independently establish development dates.
 
-**Status:** pre-release. Public-release preparation is in progress. Original code is licensed under [AGPL-3.0-only](LICENSE). Third-party components and fonts retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
+**Status:** public source preview; pre-release. Original code is licensed under [AGPL-3.0-only](LICENSE). Third-party components and fonts retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ![Synthetic reading-club board](docs/images/synthetic-board-en.jpg)
 

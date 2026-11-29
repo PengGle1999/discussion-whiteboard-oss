@@ -25,3 +25,9 @@ On 2026-11-21, both the application and separate Excalidraw build-tool lockfiles
 
 完整驗證範圍、歷史修補與未完成事項見 [相依與重建驗證](docs/security/publication-dependency-review.md)。
 See [publication candidate verification](docs/security/publication-dependency-review.md) for remediation, evidence and remaining limitations.
+
+## 已啟用的公開倉回報管道 / Enabled public-repository reporting
+
+2026-11-29 已透過 GitHub API 核對 Issues 與私密漏洞回報啟用。一般問題：[Issues](https://github.com/PengGle1999/discussion-whiteboard-oss/issues)；漏洞：[私密回報](https://github.com/PengGle1999/discussion-whiteboard-oss/security/advisories/new)。
+
+Verified through GitHub API on 2026-11-29: Issues and private vulnerability reporting are enabled at the links above. Do not post vulnerability details in public issues.

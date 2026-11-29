@@ -34,3 +34,7 @@ Original validation date: 2026-11-21. Source candidate only; no repository has b
 These limits must remain visible if publishing an early source preview. This review is not approval to create, push or publish a repository.
 
 Update after source-snapshot changes, fresh validation, repository creation or release approval.
+
+## Publication readback / 發布讀回
+
+2026-11-29: published the verified r7 source snapshot as root commit `faa7d24a8abc93ed1a97090cd086efc12bcde7cd` in `PengGle1999/discussion-whiteboard-oss`, branch `main`. GitHub API confirmed public visibility, Issues and private vulnerability reporting. Original private repository remains private and its history was not rewritten. The preceding checklist records the preparation stage; current evidence is in [final package validation](../testing/public-source-package-validation.md). This follow-up changes documentation and the manifest only.

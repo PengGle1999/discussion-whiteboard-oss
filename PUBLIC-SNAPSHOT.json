@@ -114,18 +114,18 @@
     },
     {
       "path": "README.en.md",
-      "sha256": "6730818f299b487c199ade1f41b7b94d6d031d23fc54a7fae05405e2b21ed275",
-      "bytes": 3938
+      "sha256": "be0920fb6cbd692cc4ddc4819ef3e2cd720be2adfba41cd1384ae1a75644f755",
+      "bytes": 4262
     },
     {
       "path": "README.md",
-      "sha256": "c7fb2bf7f0254e2c677c2d4ec6470f0465215bcc06fbda4a44a606de0023845d",
-      "bytes": 7020
+      "sha256": "734e0ce2ed9cd4f8e82c2ae9274bb8f3b29962b431dfdc294ec8158d673e4db0",
+      "bytes": 7364
     },
     {
       "path": "SECURITY.md",
-      "sha256": "fee4b6112af4ff0df0f8aa842411902623a14cc2cf76586033c3757ee71a8b8e",
-      "bytes": 2993
+      "sha256": "e493575cc227a591202f2b4301b2d6f39b695a9b03f7cefeece94e7a4b3912e0",
+      "bytes": 3517
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -184,8 +184,8 @@
     },
     {
       "path": "docs/security/publication-review.md",
-      "sha256": "a88b0d60f37136d5dbcf156318115fba359741b87102635902b67471fccf1c8c",
-      "bytes": 3843
+      "sha256": "0127d385f7e23068a64f16b2debf88456ddeb5476e93530c6375b0bfb037ac94",
+      "bytes": 4432
     },
     {
       "path": "docs/testing/checkpoint-startup-tests.md",
@@ -196,6 +196,11 @@
       "path": "docs/testing/excalidraw-font-assets.sha256",
       "sha256": "f5e4716ef94124f4c2f1780965159a0d90238fd015acfdc9a9b1defda30f13b8",
       "bytes": 31759
+    },
+    {
+      "path": "docs/testing/public-source-package-validation.md",
+      "sha256": "c9eda20f8aa6edcf7b2d33339789bfa48a2f064b5826c25807b2b3bd1c75215f",
+      "bytes": 2995
     },
     {
       "path": "docs/user-guide.md",
