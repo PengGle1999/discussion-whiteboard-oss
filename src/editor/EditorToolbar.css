@@ -1,0 +1,278 @@
+.unified-toolbar { position: relative; flex: none; z-index: 8; margin: 6px auto; max-width: calc(100% - 16px); width: fit-content; color: #494752; }
+.arrange-group { display: contents; }
+.unified-toolbar .shape-picker { right:auto; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; width:260px; max-width:calc(100vw - 48px); }
+.unified-toolbar .shape-picker button { min-width:0; width:100%; height:52px; flex-direction:column; justify-content:center; }
+.unified-toolbar .shape-chevron { position:absolute; right:2px; bottom:0; font-size:12px; }
+.favorite-tools > button[aria-haspopup="dialog"] { position:relative; }
+.image-size-dialog { width:min(420px,calc(100vw - 40px)); max-height:80vh; overflow:auto; border:1px solid #dbe1e8; border-radius:12px; padding:24px; color:#494752; font:14px/1.5 system-ui; }
+.image-size-dialog::backdrop { background:#172b4055; }
+.table-insert-picker { position:fixed; z-index:2200; width:278px; max-width:calc(100vw - 16px); max-height:calc(100vh - 16px); overflow:auto; box-sizing:border-box; padding:12px; border:1px solid #dbe1e8; border-radius:10px; background:#fff; color:#494752; box-shadow:0 6px 24px #172b4030; font:13px/1.5 system-ui; }
+.table-insert-picker [role="status"] { margin-bottom:8px; font-weight:600; }
+.table-picker-grid { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:3px; }
+.table-picker-grid button { min-width:0; padding:0; height:auto; aspect-ratio:1; border:1px solid #b8bdc8; border-radius:2px; background:white; cursor:pointer; }
+.table-picker-grid button[data-highlight="true"] { background:#e7e4ff; border-color:#7065bf; }
+.table-picker-grid button:focus-visible { outline:2px solid #5344a3; outline-offset:1px; }
+.table-picker-custom { display:block; width:100%; margin-top:10px; padding:8px; text-align:left; border:0; border-top:1px solid #e5e5ed; background:white; color:inherit; cursor:pointer; font:inherit; }
+.table-picker-custom:hover { background:#eeedf8; }
+.table-grid-editor { position:relative; }
+.table-grid-editor:focus { outline:none; }
+.history-list { position:fixed;z-index:3000;width:min(290px,calc(100vw - 16px));max-height:330px;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;color:#334155;border:1px solid #d9dce6;border-radius:10px;box-shadow:0 6px 24px #18293a26;padding:10px;font-size:13px; }
+.history-list-header { display:flex;justify-content:space-between;align-items:center; }
+.history-list button { border:0;background:transparent;color:inherit;cursor:pointer;padding:7px;border-radius:4px;text-align:left; }
+.history-list-items { overflow:auto;display:flex;flex-direction:column;margin:6px 0; }
+.history-list-items button[data-included="true"] { background:#eeebff;color:#5141b5; }
+.history-list small { font-size:12px; }
+.history-message { font-size:12px;max-width:240px; }
+.table-grid-editor td[data-selected="true"] { outline:2px solid #7968d4; outline-offset:-2px; background:#f1efff; }
+.table-grid-editor td textarea { background:transparent; }
+.table-column-headers { position:absolute; height:22px; top:-22px; width:100%; }
+.table-row-headers { position:absolute; width:22px; left:-22px; }
+.table-column-headers button,.table-row-headers button { position:absolute; box-sizing:border-box; padding:0; border:1px solid #d3d0df; background:#eeedf5; color:#494752; font:11px system-ui; cursor:pointer; overflow:hidden; }
+.table-column-headers button { height:22px; }
+.table-row-headers button { width:22px; }
+.table-inline-actions.table-structure-actions { position:fixed; top:var(--table-actions-top, 16px); bottom:auto; left:var(--table-actions-left, 12px); transform:none; width:min(940px,calc(100vw - 24px)); min-width:0; max-height:40vh; overflow:auto; box-sizing:border-box; z-index:2201; }
+.table-selection-status { flex:0 0 100%; font:12px system-ui; }
+.table-selection-help { flex:0 0 100%; font:11px system-ui; color:#666276; }
+.table-split-form { display:flex; flex-wrap:wrap; gap:8px; flex-basis:100%; align-items:end; }
+.table-split-form label { display:flex; flex-direction:column; font:12px system-ui; }
+.table-split-form input { width:70px; padding:5px; }
+.table-insert-picker [role="alert"] { color:#a52323; }
+.image-size-dialog h2 { font-size:18px; margin:0 0 12px; }
+.image-size-dialog label { display:flex; flex-direction:column; gap:6px; margin:12px 0; }
+.image-size-dialog input,.image-size-dialog select { padding:8px; border:1px solid #c9c6df; border-radius:6px; font:inherit; }
+.image-size-dialog footer { display:flex; justify-content:flex-end; gap:8px; }
+.image-size-dialog button { padding:8px 16px; border:1px solid #c9c6df; border-radius:6px; background:white; color:inherit; cursor:pointer; }
+.image-size-dialog button[type="submit"] { background:#5750a3; color:white; }
+.image-size-dialog [role="alert"] { color:#a52323; }
+.image-size-message { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); max-width:calc(100vw - 48px); z-index:100; padding:12px; border:1px solid #dbe1e8; border-radius:8px; background:white; color:#a52323; box-shadow:0 4px 16px #172b4030; }
+.image-size-message button { margin-left:12px; }
+.unified-toolbar-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px; padding: 4px; border: 1px solid #dbe1e8; border-radius: 10px; background: white; box-shadow: 0 2px 6px #142e4010; }
+.unified-toolbar button { border: 0; border-radius: 5px; background: transparent; color: inherit; cursor: pointer; min-width: 32px; height: 32px; padding: 4px 6px; font-size: 19px; line-height: 1; }
+.unified-toolbar button:hover { background: #f0f2fa; }
+.unified-toolbar button[aria-pressed="true"] { background: #e0ddff; color: #3931a4; }
+.unified-toolbar button:disabled { opacity: .35; cursor: default; }
+.unified-toolbar button:focus-visible { outline: 2px solid #665bdb; outline-offset: 1px; }
+.unified-toolbar svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.favorite-tools { display: flex; flex-wrap: wrap; gap: 2px; }
+.unified-toolbar .toolbar-zoom { font-size: 12px; min-width: 46px; }
+.tool-separator { height: 20px; width: 1px; background: #e4e7ee; margin: 0 3px; }
+.toolbar-popover { position: absolute; top: calc(100% + 5px); right: 0; width: min(320px, calc(100vw - 28px)); max-height: min(560px,65vh); overflow: auto; padding: 12px; border: 1px solid #dbe1e8; border-radius: 10px; background: #fff; box-shadow: 0 6px 24px #142e4020; }
+.toolbar-popover h3 { font-size: 14px; margin: 0 0 12px; }
+.toolbar-popover button { font-size: 13px; }
+.all-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 8px; }
+.all-tools button { display: flex; align-items: center; gap: 8px; }
+.all-tools button > span:first-child { font-size: 21px; width: 25px; }
+.toolbar-preference { display: flex; align-items: center; gap: 5px; font-size: 13px; }
+.toolbar-preference label { flex: 1; display: flex; gap: 8px; align-items: center; }
+/* Keep original action controls mounted for native history and accessibility via
+ * the named proxy buttons. Native popup menus remain rendered in their owner. */
+/* Hidden native toolbar wrappers must not intercept clicks on the canvas.
+ * Popup menus explicitly restore pointer events below. */
+.app-shell:has(.unified-toolbar) .excalidraw .shapes-section,
+.app-shell:has(.unified-toolbar) .excalidraw .shapes-section > div,
+.app-shell:has(.unified-toolbar) .excalidraw .shapes-section > div > .Stack { pointer-events: none; }
+.app-shell:has(.unified-toolbar) .excalidraw .shapes-section > .Island,
+.app-shell:has(.unified-toolbar) .excalidraw .shapes-section .App-toolbar-container,
+.app-shell:has(.unified-toolbar) .excalidraw .App-bottom-bar .zoom-actions,
+.app-shell:has(.unified-toolbar) .excalidraw .App-bottom-bar .undo-redo-buttons,
+.app-shell:has(.unified-toolbar) .excalidraw .library-button,
+.app-shell:has(.unified-toolbar) .excalidraw .layer-ui__wrapper__top-right { visibility: hidden; pointer-events: none; }
+.app-shell:has(.unified-toolbar) .excalidraw button.zoom-button,
+.app-shell:has(.unified-toolbar) .excalidraw button[aria-label="Undo"],
+.app-shell:has(.unified-toolbar) .excalidraw button[aria-label="Redo"],
+.app-shell:has(.unified-toolbar) .excalidraw button[aria-label="復原"],
+.app-shell:has(.unified-toolbar) .excalidraw button[aria-label="重做"] { display: none; }
+.app-shell:has(.unified-toolbar) .excalidraw .shapes-section .dropdown-menu { visibility: visible; pointer-events: auto; }
+.app-shell:has(.unified-toolbar) .excalidraw .shapes-section .dropdown-menu-container { position: fixed; top: 190px; left: max(8px,calc(50vw - 120px)); }
+.unified-toolbar-row { gap: 4px; padding: 6px; border-color: #ecebf1; border-radius: 12px; box-shadow: 0 2px 10px #2320320d; }
+.unified-toolbar button { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 8px; border-radius: 8px; transition: background-color 120ms, color 120ms; }
+.unified-toolbar button[aria-expanded="true"] { background: #f0eef9; color: #5750a3; }
+.favorite-tools { gap: 4px; }
+.unified-toolbar .toolbar-zoom { font-size: 12px; font-variant-numeric: tabular-nums; min-width: 48px; }
+.toolbar-popover { padding: 16px; border-color: #ecebf1; }
+.toolbar-popover h3 { color: #373440; font-weight: 600; }
+.all-tools { gap: 4px; }
+.all-tools button { justify-content: flex-start; font-size: 13px; height: 40px; }
+.toolbar-preference { min-height: 42px; border-bottom: 1px solid #f3f2f6; }
+.toolbar-preference input { accent-color: #6960c7; width: 16px; height: 16px; }
+.triangle-drawing { position: absolute; inset: 0; z-index: 5; cursor: crosshair; touch-action: none; }
+.triangle-hint { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); pointer-events: none; white-space: nowrap; font-size: 12px; color: #625e74; background: #ffffffeb; border: 1px solid #ecebf1; border-radius: 8px; padding: 6px 10px; }
+.triangle-preview { position: fixed; overflow: visible; pointer-events: none; fill: #6960c714; stroke: #6960c7; stroke-width: 1.5; }
+@media (pointer: coarse) { .unified-toolbar button { min-width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .unified-toolbar button { transition: none; } }
+
+/* Full-width dock above the independently movable property panel. */
+.toolbar-dock-slot { margin: 8px 8px 0; flex: none; min-height: 32px; }
+.toolbar-dock-panel { anchor-name: --whiteboard-toolbar; }
+.app-shell:has(.unified-toolbar) .excalidraw .HintViewer {
+  position: fixed;
+  position-anchor: --whiteboard-toolbar;
+  top: anchor(bottom);
+  left: anchor(left);
+  width: anchor-size(width);
+  margin-top: 6px;
+  padding: 0 8px;
+}
+.app-shell:has(.toolbar-retracted) .excalidraw .HintViewer { display: none; }
+.toolbar-dock-panel { position: relative; z-index: 8; width: 100%; padding: 4px 40px 4px 34px; min-height: 56px; background: #fff; border: 1px solid #d7dfe2; border-radius: 8px; box-shadow: 0 2px 8px #0001; }
+.toolbar-dock-panel.toolbar-floating { position: fixed; max-width: calc(100vw - 16px); }
+.toolbar-dock-panel.toolbar-retracted { min-height: 32px; width: 156px !important; padding: 2px 36px 2px 32px; }
+.toolbar-dock-content[hidden] { display: none; }
+.toolbar-dock-panel .unified-toolbar { margin: 0; width: 100%; max-width: none; z-index: auto; }
+.toolbar-dock-panel .unified-toolbar-row { justify-content: flex-start; border: 0; box-shadow: none; padding: 4px 0; }
+.toolbar-dock-handles { position: absolute; left: 3px; top: 3px; display: flex; flex-direction: column; }
+.toolbar-dock-panel > button, .toolbar-dock-handles button { display: inline-flex; align-items: center; justify-content: center; height: 26px; border: 0; border-radius: 5px; padding: 3px; color: #625d76; background: transparent; cursor: pointer; }
+.toolbar-dock-panel > button:hover, .toolbar-dock-handles button:hover { background: #eeedf5; }
+.toolbar-dock-panel > button svg, .toolbar-dock-handles svg { width: 18px; height: 18px; }
+.toolbar-dock-handles .toolbar-grip { cursor: grab; touch-action: none; }
+.toolbar-dock-handles .toolbar-grip svg { width: 22px; height: 22px; stroke-width: 3.5; }
+.toolbar-dock-panel .toolbar-pin { position: absolute; right: 6px; top: 5px; }
+.toolbar-dock-panel button:focus-visible { outline: 2px solid #6960c7; outline-offset: 1px; }
+.toolbar-retracted .toolbar-dock-handles button:not(.toolbar-grip) { display: none; }
+.toolbar-dock-panel.toolbar-retracted { width: 34px !important; padding: 0; }
+
+/* Fixed single-row tool pages: narrow windows hide overflow instead of wrapping. */
+.toolbar-paged { position: relative; padding-right: 74px; }
+.toolbar-dock-panel .unified-toolbar-row { position: relative; flex-wrap: nowrap; overflow: hidden; height: 44px; }
+.toolbar-dock-panel .favorite-tools { display: contents; }
+.toolbar-dock-panel .unified-toolbar-row > *, .toolbar-dock-panel .favorite-tools > * { flex-shrink: 0; }
+.toolbar-page-controls { position: absolute; right: 0; top: 9px; display: flex; align-items: center; gap: 2px; font: 12px/20px system-ui; color: #625d76; }
+.unified-toolbar .toolbar-page-controls button { min-width: 20px; width: 20px; height: 26px; padding: 0; font-size: 18px; }
+@media (pointer: coarse) { .toolbar-dock-panel .unified-toolbar-row { height: 52px; } }
+/* Native mobile controls use App-toolbar-container outside shapes-section. */
+.app-shell:has(.unified-toolbar) .excalidraw .App-toolbar-container { visibility: hidden; pointer-events: none; }
+.app-shell:has(.unified-toolbar) .excalidraw .App-toolbar-container .dropdown-menu { visibility: visible; pointer-events: auto; }
+/* Mobile bottom actions have a different wrapper from the drawing tools. */
+.app-shell:has(.ribbon-toolbar) .excalidraw .App-bottom-bar > .Island:has(> .App-toolbar) { visibility: hidden; pointer-events: none; }
+.app-shell:has(.ribbon-toolbar) .excalidraw .App-bottom-bar .App-toolbar-content > button { visibility: hidden !important; pointer-events: none; }
+.app-shell:has(.ribbon-toolbar) .excalidraw .App-bottom-bar .App-toolbar .dropdown-menu { visibility: visible; pointer-events: auto; }
+body:has(.table-inline-editor) .app-shell .excalidraw .HintViewer { display: none; }
+.toolbar-dock-panel .unified-toolbar-row::after { content: ''; flex: 0 0 100%; height: 1px; }
+/* Ribbon owns one compact tool row. Native properties retain their React owner. */
+.ribbon-tabs { display:flex; gap:3px; border-bottom:1px solid #e7e5ee; overflow-x:auto; }
+.ribbon-tabs button { font-size:13px; white-space:nowrap; flex:none; }
+.ribbon-tabs button[aria-selected="true"] { color:#4941a2; background:#eeecfb; }
+.ribbon-toolbar .favorite-tools button { gap:6px; }
+.ribbon-labels .favorite-tools button { width:auto; font-size:12px; }
+.ribbon-label-toggle { display:flex; gap:8px; align-items:center; font-size:13px; padding-bottom:12px; }
+.ribbon-context-slot { height:64px; }
+.app-shell .excalidraw .App-bottom-bar:has(.ribbon-properties),
+.app-shell .excalidraw .layer-ui__wrapper:has(.ribbon-properties) { z-index:9; }
+.app-shell:has(.ribbon-toolbar) .excalidraw :is(.App-menu__left,.App-mobile-menu):not(.ribbon-properties) { display:none!important; }
+.app-shell:has(.ribbon-toolbar) .excalidraw .Island:has(> .App-mobile-menu):not(:has(.ribbon-properties)) { display:none; }
+.app-shell .excalidraw .ribbon-properties.movable-properties { z-index:9; border:0; border-radius:0; box-shadow:none; padding:4px 76px 4px 0; }
+.ribbon-property-pages { position:absolute; right:0; top:18px; display:flex; gap:4px; align-items:center; font:12px system-ui; }
+.ribbon-property-pages button { border:0; background:transparent; padding:4px; cursor:pointer; }
+.app-shell:has(.toolbar-retracted) .excalidraw .ribbon-properties { display:none!important; }
+.ribbon-intro { position:fixed; z-index:40; top:150px; right:24px; width:min(380px,calc(100vw - 48px)); padding:20px; border:1px solid #c9c6df; border-radius:12px; background:white; box-shadow:0 8px 32px #172b4030; color:#253b49; }
+.ribbon-intro h2 { font-size:17px; margin:0 0 12px; }
+.ribbon-intro p { line-height:1.7; }
+.ribbon-intro button { border:0; border-radius:6px; background:#5550b6; color:white; padding:8px 16px; cursor:pointer; }
+
+/* Keep categories separate from the one global customization entry. */
+.ribbon-header { display:flex; align-items:center; border-bottom:1px solid #e7e5ee; }
+.ribbon-header .ribbon-tabs { flex:1; min-width:0; border:0; }
+/* Anchor menus to the stable tab header, not the label-dependent tool row. */
+.ribbon-toolbar > .toolbar-popover { top:41px; z-index:1; }
+.toolbar-dock-panel:has(.toolbar-popover) { z-index:12; }
+.ribbon-toolbar .unified-toolbar-row button { font:12px/16px system-ui; gap:4px; }
+.ribbon-toolbar.ribbon-labels .unified-toolbar-row { height:68px; }
+.ribbon-toolbar.ribbon-labels .unified-toolbar-row button { flex-direction:column; height:60px; min-width:64px; padding:6px 8px; white-space:nowrap; }
+.ribbon-toolbar.ribbon-labels .unified-toolbar-row button svg { width:20px; height:20px; flex-shrink:0; }
+.ribbon-toolbar .zoom-value { display:flex; align-items:center; justify-content:center; height:20px; }
+.ribbon-labels .ribbon-context-slot { height:80px; }
+.app-shell .excalidraw .ribbon-properties.ribbon-labels { height:80px; max-height:80px!important; }
+.app-shell .excalidraw .ribbon-properties.ribbon-labels > .panelColumn { height:70px!important; min-height:70px; }
+.app-shell .excalidraw .ribbon-properties.ribbon-labels button[data-property-label]:not([hidden]) { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; height:52px; width:auto; min-width:64px; padding:6px 8px; border:0; border-radius:8px; background:transparent; color:#494752; font:12px/16px system-ui; transition:background-color 120ms,color 120ms; }
+.app-shell .excalidraw .ribbon-properties.ribbon-labels button[data-property-label]:hover { background:#f0f2fa; }
+.app-shell .excalidraw .ribbon-properties.ribbon-labels button[data-property-label]:focus-visible { outline:2px solid #665bdb; outline-offset:1px; }
+.app-shell .excalidraw .ribbon-properties.ribbon-labels button[data-property-label]:disabled { opacity:.35; cursor:default; }
+.app-shell .excalidraw .ribbon-properties.ribbon-labels button[data-property-label]::after { content:attr(data-property-label); font:12px/16px system-ui; white-space:nowrap; color:inherit; }
+.app-shell .excalidraw .ribbon-properties.ribbon-labels button[data-property-label] .ToolIcon__icon { height:20px; width:20px; background:transparent; color:inherit; }
+.app-shell .excalidraw .ribbon-properties.ribbon-labels button[data-property-label] svg { height:20px; width:20px; flex-shrink:0; }
+/* Native alignment SVGs reuse #a, also defined inside hidden font controls.
+   This clip is only the full 20x20 viewBox; the SVG viewport already clips it. */
+.excalidraw .ribbon-properties .ToolIcon__icon > svg[viewBox="0 0 20 20"] > g[clip-path="url(#a)"] { clip-path:none; }
+/* Native alignment inserts a row break and a second button wrapper. Flatten
+   those layout wrappers so all six actions participate in Ribbon pagination. */
+.excalidraw .ribbon-properties fieldset:has(> .buttonList > div > button.ToolIcon) { width:max-content; max-width:none; }
+.excalidraw .ribbon-properties .buttonList:has(> div > button.ToolIcon) { flex-wrap:nowrap; }
+.excalidraw .ribbon-properties .buttonList:has(> div > button.ToolIcon) > div:empty { display:none; }
+.excalidraw .ribbon-properties .buttonList > div:has(> button.ToolIcon) { display:contents!important; }
+.excalidraw .ribbon-properties .panelColumn > [style*="visibility: hidden"] *,
+.excalidraw .ribbon-properties .panelColumn > [style*="visibility: hidden"]::after,
+.excalidraw .ribbon-properties .panelColumn > [style*="visibility: hidden"] *::after { visibility:hidden!important; }
+.array-preview { display:block; width:100%; height:160px; margin-block:12px; border:1px solid #dedee8; border-radius:8px; }
+.table-dialog { max-width: min(900px, 90vw); }
+.table-grid-scroll { max-height: 50vh; overflow: auto; margin: 12px 0; }
+.table-grid-scroll table { border-collapse: collapse; }
+.table-grid-scroll td { padding: 2px; border: 1px solid #ccd2dc; }
+.table-grid-scroll textarea { width: 140px; min-height: 54px; resize: vertical; font: inherit; }
+.table-dimensions { display: flex; flex-wrap: wrap; gap: 8px; }
+.table-inline-editor { position: fixed; z-index: 2000; color: #222; }
+.table-inline-editor table { width: 100%; border-collapse: collapse; table-layout: fixed; background: white; }
+.table-inline-editor td { border: 1px solid #555; padding: 0; position: relative; }
+.table-inline-editor textarea { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; resize: none; border: 0; border-radius: 0; padding: 8px; background: white; color: #222; font-family: Arial, sans-serif; }
+.table-inline-editor textarea:focus { outline: 2px solid #6965db; outline-offset: -2px; }
+.table-inline-actions { display: flex; gap: 4px; flex-wrap: wrap; background: #f8f9fc; border: 1px solid #ccd2dc; padding: 4px; position: absolute; bottom: 100%; min-width: 300px; border-radius: 6px 6px 0 0; }
+.table-inline-actions button { border: 0; border-radius: 4px; padding: 6px 8px; background: #eae8ff; color: #32305f; cursor: pointer; }
+.table-inline-actions button:disabled { opacity: .4; cursor: default; }
+.table-inline-editor [role=alert] { background: #fff4dd; padding: 8px; }
+
+/* Table structure commands live in the same bounded ribbon as other tools. */
+.table-context-tools { min-width: 0; padding: 4px 0; }
+.table-context-tools .table-selection-status { display: block; font-size: 11px; color: #64748b; padding: 0 8px 3px; }
+.table-context-tools .unified-toolbar-row > button { flex: 0 0 auto; white-space: nowrap; padding: 8px; }
+.table-context-tools .table-split-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px; }
+.table-context-tools .table-split-form input { width: 64px; }
+.table-context-tools p[role="alert"] { margin: 4px 8px; }
+
+.table-context-tools .unified-toolbar-row > button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 36px; }
+.table-context-tools .unified-toolbar-row > button > span { display: none; }
+.ribbon-labels .table-context-tools .unified-toolbar-row > button > span { display: block; font-size: 12px; }
+
+.table-start-controls { display:flex; align-items:center; gap:4px; }
+.table-start-controls > .toolbar-paged { flex:1; min-width:0; }
+.table-edit-help { position:relative; flex:0 0 auto; }
+.table-edit-help > button { width:28px; min-width:28px; height:28px; padding:0; color:#64748b; }
+.table-edit-help > [role="tooltip"] { display:none; position:absolute; right:0; bottom:calc(100% + 6px); z-index:10; width:240px; padding:8px 10px; border-radius:6px; background:#203746; color:white; font-size:12px; line-height:1.5; box-shadow:0 2px 8px #0002; }
+.table-edit-help:hover > [role="tooltip"], .table-edit-help:focus-within > [role="tooltip"] { display:block; }
+
+.table-appearance { display:flex; align-items:center; gap:6px; width:max-content; padding:0; height:54px; }
+.table-appearance-host { flex:0 0 auto; width:max-content; }
+.table-appearance select { max-width:116px; }
+.table-appearance > * { flex-shrink:0; }
+.table-appearance select, .table-appearance input[type="number"] { height:28px; border:1px solid #dce2eb; border-radius:5px; background:var(--island-bg-color,#fff); color:inherit; font-size:12px; }
+.table-appearance input[type="number"] { width:56px; }
+.table-appearance label { display:flex; align-items:center; gap:3px; font-size:11px; color:#526172; }
+.table-appearance input[type="color"] { width:28px; height:26px; padding:2px; border:1px solid #dce2eb; border-radius:4px; background:transparent; }
+.table-appearance > button { width:28px; min-width:28px; height:28px; padding:0; }
+.table-appearance [aria-pressed="true"] { background:#e5e0ff; color:#5140b0; }
+
+.app-shell .excalidraw .ribbon-properties .panelColumn > .table-appearance-host { width:max-content; max-width:none; flex:0 0 auto; }
+.excalidraw .table-appearance > button { border:0; border-radius:6px; background:#f1f0f7; color:inherit; font-size:14px; cursor:pointer; }
+.excalidraw .table-appearance > button[aria-pressed="true"] { background:#e5e0ff; color:#5140b0; }
+
+.toolbar-preference[draggable="true"] { cursor:grab; }
+.favorite-drop-zone { padding:10px; margin-bottom:10px; border:1px dashed #8b85c7; border-radius:6px; color:#5c568b; }
+
+.toolbar-settings fieldset { min-width:0; margin:16px 0; padding:10px; border:1px solid #e5e3ee; border-radius:8px; }
+.toolbar-settings legend, .toolbar-settings h4 { font-size:13px; font-weight:600; color:#51488c; padding:0 6px; }
+.toolbar-settings h4 { margin:20px 0 0; padding:10px 0 0; border-top:2px solid #e5e3ee; }
+.toolbar-settings p { font-size:12px; line-height:1.5; color:#687080; margin:0 0 8px; }
+.toolbar-settings .favorite-order-list { max-height:160px; overflow:auto; }
+.favorite-order-name { flex:1; display:flex; align-items:center; gap:8px; font-size:13px; }
+.toolbar-settings .favorite-drop-zone { font-size:12px; margin:8px 0 0; }
+
+.toolbar-edit-status { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 8px; background:#f0edff; color:#51448a; font-size:12px; }
+.toolbar-edit-status button { border:1px solid #bfb7e1; border-radius:5px; padding:3px 8px; background:#fff; color:inherit; cursor:pointer; }
+.unified-toolbar .toolbar-edit-item { border:1px dashed #aaa2cd; cursor:grab; width:auto; min-width:60px; padding:5px 8px; }
+.unified-toolbar .toolbar-edit-item[draggable="false"] { cursor:default; border-style:solid; }
+.toolbar-edit-item { position:relative; }
+.toolbar-edit-item.toolbar-insert-before::before,
+.toolbar-edit-item.toolbar-insert-after::after { content:"";position:absolute;top:3px;bottom:3px;width:3px;background:#7861c5;border-radius:2px;pointer-events:none;z-index:2; }
+.toolbar-edit-item.toolbar-insert-before::before { left:0; }
+.toolbar-edit-item.toolbar-insert-after::after { right:0; }
+
+.toolbar-merge-ready { background:#d8f3df!important; outline:2px solid #43975c!important; }
+.toolbar-extract-zone { margin:4px 0; padding:5px 8px; border:1px dashed #aaa2cd; color:#645687; font-size:12px; }

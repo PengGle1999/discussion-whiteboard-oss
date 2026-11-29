@@ -1,0 +1,3601 @@
+{
+  "format": 1,
+  "scope": "Source snapshot only; excludes this manifest itself from the file hash list.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "9f8613bbf96748c716f6b5f58d0223ee22ada569ce5fbe7325190fb480fe5691",
+      "bytes": 27
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "sha256": "30dd30ac84cfec2f1b14808feb3ed1764d8bb2c6799342e25d9a7226b3e2a553",
+      "bytes": 540
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "sha256": "577451f44bdbe8100a630977ce809e5a6aa1222a38ec3e4d83e7615616deb6d3",
+      "bytes": 288
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "sha256": "5e9bb258df626cbe1385b8e79405844f49e0c0744b4911ceef610f379725be7a",
+      "bytes": 456
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "1ebe7268b151b4dcb1c729f47b1516dfd6f458a3ff03dfac337642fc58e4b11c",
+      "bytes": 385
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "5fa3bb700e91cd780d09a94737536091e18533e5063808ef0a2ae181c80b077b",
+      "bytes": 1241
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "64c864c2ca7002d92f7a442d054d731161b3c8a1f8845bfe3ab094f2feafd004",
+      "bytes": 2683
+    },
+    {
+      "path": "CURRENT.md",
+      "sha256": "e8874975d90596cf90f0a15ae27abe49a6e9db612c477031a4aed3a7302fa50f",
+      "bytes": 1785
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
+      "bytes": 34020
+    },
+    {
+      "path": "LICENSES/Excalidraw-MIT.txt",
+      "sha256": "1352d204fdb90d5e482c13139d848bc2c9300a9a7de358a0a558a23e72d0d8be",
+      "bytes": 1067
+    },
+    {
+      "path": "LICENSES/dependency-inventory.json",
+      "sha256": "ff1181b772cabed2ba440a4e34a1e6b2783309cf1d50b1589b30b308cf84c515",
+      "bytes": 266743
+    },
+    {
+      "path": "LICENSES/fonts/Assistant-OFL.txt",
+      "sha256": "7eaf6282cfab122b99ffd62a122fc27b6c3c8f2c65b56ff9b3a25badbc64887d",
+      "bytes": 4613
+    },
+    {
+      "path": "LICENSES/fonts/Cascadia-OFL.txt",
+      "sha256": "51882cd3cdba4e16f220f44ddb08a635c38c44ea6e0975db2574f4be6f958238",
+      "bytes": 4489
+    },
+    {
+      "path": "LICENSES/fonts/ComicShanns-license.txt",
+      "sha256": "bf1d50b38a04fdbcfe5e91b9a1eb0086ce1c402c23ddab8519adc0d87276f277",
+      "bytes": 1237
+    },
+    {
+      "path": "LICENSES/fonts/Excalifont-license.txt",
+      "sha256": "85fd929301bcd90926debd63a867608d7b3dafa3a15e78b058ef5d28ae54cbbd",
+      "bytes": 4549
+    },
+    {
+      "path": "LICENSES/fonts/Liberation-OFL.txt",
+      "sha256": "93fed46019c38bbe566b479d22148e2e8a1e85ada614accb0211c37b2c61c19b",
+      "bytes": 4414
+    },
+    {
+      "path": "LICENSES/fonts/Lilita-OFL.txt",
+      "sha256": "255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1",
+      "bytes": 4392
+    },
+    {
+      "path": "LICENSES/fonts/Nunito-OFL.txt",
+      "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+      "bytes": 4385
+    },
+    {
+      "path": "LICENSES/fonts/Virgil-OFL.txt",
+      "sha256": "a3ac9cdc65ef304ffb095d8cc877ee93bf1bffa88269693cd42ddf001650ffd0",
+      "bytes": 4304
+    },
+    {
+      "path": "LICENSES/fonts/Xiaolai-OFL.txt",
+      "sha256": "0df7e09be4c2c850a48bd8beb9cd64b343aad49cd5d3f6cfb2ad2e3d28a56ca4",
+      "bytes": 4432
+    },
+    {
+      "path": "LICENSES/fonts/assets.json",
+      "sha256": "2548bf18e0953a0909e34c7dc50dff6afe36be4476ebcc6b68748af873453f25",
+      "bytes": 91369
+    },
+    {
+      "path": "LICENSES/fonts/sources.json",
+      "sha256": "29487181d90f223f1daa6388fa5b1483462d19cd851e46d8b3a19a77db8d7ab0",
+      "bytes": 2017
+    },
+    {
+      "path": "README.en.md",
+      "sha256": "6730818f299b487c199ade1f41b7b94d6d031d23fc54a7fae05405e2b21ed275",
+      "bytes": 3938
+    },
+    {
+      "path": "README.md",
+      "sha256": "c7fb2bf7f0254e2c677c2d4ec6470f0465215bcc06fbda4a44a606de0023845d",
+      "bytes": 7020
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "fee4b6112af4ff0df0f8aa842411902623a14cc2cf76586033c3757ee71a8b8e",
+      "bytes": 2993
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "44a6669db3643c5308d063876fc90af37b260a739ef88c48fface2c2f7746fc6",
+      "bytes": 4043
+    },
+    {
+      "path": "docs/data-and-safety.md",
+      "sha256": "c4c61d48f553c5ccedd1f5d365a2328490d89c7d27b9b50674d3aa5566c7053d",
+      "bytes": 2968
+    },
+    {
+      "path": "docs/getting-started.md",
+      "sha256": "39c37088272b2223843b5780e40198a384a8d029eb30e20f56a9bdf66b62e403",
+      "bytes": 5172
+    },
+    {
+      "path": "docs/images/synthetic-board-en.jpg",
+      "sha256": "e5fe4785d67f0506b3fce4d70a1d81d949b6adcb9524a27b0779a92222da5393",
+      "bytes": 48058
+    },
+    {
+      "path": "docs/images/synthetic-board.jpg",
+      "sha256": "6eb1d941b2ddae8a38ac608d6ac9e66fde4fd617e8f645113997b3d6c15a79fc",
+      "bytes": 48816
+    },
+    {
+      "path": "docs/images/synthetic-library-en.jpg",
+      "sha256": "e337ce1a0ba92195e9badd17cb19862358e5347823060f88b7e34224f5361db4",
+      "bytes": 43941
+    },
+    {
+      "path": "docs/images/synthetic-library.jpg",
+      "sha256": "143a181467f1b0a2d5ee0642c4db39241d74d715e557ed251ecee442bd7fb51d",
+      "bytes": 37843
+    },
+    {
+      "path": "docs/images/synthetic-save-menu-en.jpg",
+      "sha256": "4da79f30e43c55bd69b21b892a8a130a456d7dab55049d8fc22292f52e5ccfda",
+      "bytes": 52858
+    },
+    {
+      "path": "docs/images/synthetic-save-menu.jpg",
+      "sha256": "5d901f947d63bb49dea774977f20e8d6d27430f340f03deeeed0ea76190a9e4f",
+      "bytes": 53727
+    },
+    {
+      "path": "docs/local-preview.md",
+      "sha256": "f422aa64aea0ad1fcef3e3bc282ac1895af2c906114ffc8329079579f55b278d",
+      "bytes": 1674
+    },
+    {
+      "path": "docs/security/publication-dependency-review.md",
+      "sha256": "3300708c172bb4a50b3bc106c5e9be12f5758b6db77ef1a99fdfb32cd30f64c0",
+      "bytes": 6118
+    },
+    {
+      "path": "docs/security/publication-review.md",
+      "sha256": "a88b0d60f37136d5dbcf156318115fba359741b87102635902b67471fccf1c8c",
+      "bytes": 3843
+    },
+    {
+      "path": "docs/testing/checkpoint-startup-tests.md",
+      "sha256": "aa52b2137315433c7279f8e084900c6f65e217940cb7aa9e8a2ada15711ed6ec",
+      "bytes": 2863
+    },
+    {
+      "path": "docs/testing/excalidraw-font-assets.sha256",
+      "sha256": "f5e4716ef94124f4c2f1780965159a0d90238fd015acfdc9a9b1defda30f13b8",
+      "bytes": 31759
+    },
+    {
+      "path": "docs/user-guide.md",
+      "sha256": "306bb1f5c026975c2432c31ca3493c89e48be3ca4466368348edb9f0c1bb8a33",
+      "bytes": 7399
+    },
+    {
+      "path": "index.html",
+      "sha256": "437518bf2667bf67bd6050b7d71dce84c46e33be169080d6acf3ecb35650268c",
+      "bytes": 304
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "cb9745aec5439fcf2ef9eed531688534741c03fe06f6ed35654ac0dfb2b9ba9f",
+      "bytes": 338321
+    },
+    {
+      "path": "package.json",
+      "sha256": "d6eec5d270092f2f7df451c0f6dcb4749c159e6f25e3ccee02b4cbe9a77134c8",
+      "bytes": 1627
+    },
+    {
+      "path": "public/fonts/Assistant/Assistant-Bold.woff2",
+      "sha256": "e0cdd332ce039770e93ec44336b6db65f931940f42b0342aad35a06e7f991d29",
+      "bytes": 20380
+    },
+    {
+      "path": "public/fonts/Assistant/Assistant-Medium.woff2",
+      "sha256": "81a9f280ce6a790f20ca8cd521183caa430f1f7fdc0752c36ef1cc6dc828ac57",
+      "bytes": 20320
+    },
+    {
+      "path": "public/fonts/Assistant/Assistant-Regular.woff2",
+      "sha256": "76945f09225aae65bdbd204cb4ac40d4caa4ff67150e5074bab1a04d1b778fc3",
+      "bytes": 20232
+    },
+    {
+      "path": "public/fonts/Assistant/Assistant-SemiBold.woff2",
+      "sha256": "bba47a7d1b185a4a2e0d265ec82aeac5dbc2dc9cb0f482a2ff57cbdfe4e5045d",
+      "bytes": 20212
+    },
+    {
+      "path": "public/fonts/Cascadia/CascadiaCode-Regular.woff2",
+      "sha256": "5bce041e0fcce617e35efbc335b1372d27a84acb65fb464c65ff80ab3424a885",
+      "bytes": 65732
+    },
+    {
+      "path": "public/fonts/ComicShanns/ComicShanns-Regular-279a7b317d12eb88de06167bd672b4b4.woff2",
+      "sha256": "fa930fceb529a4b51ba3055d590302722c27704f6a6357495873950136b1e2ea",
+      "bytes": 17488
+    },
+    {
+      "path": "public/fonts/ComicShanns/ComicShanns-Regular-6e066e8de2ac57ea9283adb9c24d7f0c.woff2",
+      "sha256": "782f24081b810b8de9f04da055007ce4f1445c18abbf096c831f8888d65935c1",
+      "bytes": 1292
+    },
+    {
+      "path": "public/fonts/ComicShanns/ComicShanns-Regular-dc6a8806fa96795d7b3be5026f989a17.woff2",
+      "sha256": "61c376d32e1773588f6163599aed24fe0387b5a5cb622bd200455f20c2b36a87",
+      "bytes": 2816
+    },
+    {
+      "path": "public/fonts/ComicShanns/ComicShanns-Regular-fcb0fc02dcbee4c9846b3e2508668039.woff2",
+      "sha256": "ee641c2e35730c3e6e3826855f1b6cc3b343a017c3e216e4e4a2e47010c53ad1",
+      "bytes": 9856
+    },
+    {
+      "path": "public/fonts/Excalifont/Excalifont-Regular-349fac6ca4700ffec595a7150a0d1e1d.woff2",
+      "sha256": "a0637cff365c7344d2f7a15905a1f74dceaf56b5ac2ff913d150358bed6921f0",
+      "bytes": 2656
+    },
+    {
+      "path": "public/fonts/Excalifont/Excalifont-Regular-3f2c5db56cc93c5a6873b1361d730c16.woff2",
+      "sha256": "18ea9be1dd6b5a67b057f44eba8e34cb290f88308c272bcf35c79c1a220d0d7b",
+      "bytes": 2104
+    },
+    {
+      "path": "public/fonts/Excalifont/Excalifont-Regular-41b173a47b57366892116a575a43e2b6.woff2",
+      "sha256": "c96649a5f96e2faa9143ee94e5b590b5afb08092f8d67c67f09cef332d66e4a7",
+      "bytes": 8712
+    },
+    {
+      "path": "public/fonts/Excalifont/Excalifont-Regular-623ccf21b21ef6b3a0d87738f77eb071.woff2",
+      "sha256": "b004007be100261e58188cf8a0f7e850e997702f35d57110915995cd880e49f1",
+      "bytes": 824
+    },
+    {
+      "path": "public/fonts/Excalifont/Excalifont-Regular-a88b72a24fb54c9f94e3b5fdaa7481c9.woff2",
+      "sha256": "e4423b318e11432aff2e6e865e300b7ca270f92321a3f56632268fede01c1b48",
+      "bytes": 24956
+    },
+    {
+      "path": "public/fonts/Excalifont/Excalifont-Regular-b9dcf9d2e50a1eaf42fc664b50a3fd0d.woff2",
+      "sha256": "b424d16da4398be3e9852857a54ff70e043c8e2ec5c4444dbf7f88d7469b9859",
+      "bytes": 13296
+    },
+    {
+      "path": "public/fonts/Excalifont/Excalifont-Regular-be310b9bcd4f1a43f571c46df7809174.woff2",
+      "sha256": "4fb8ad69be9aeac5664d99e5aa3a68a27ea40c98943b80387f7cd55c034fcc93",
+      "bytes": 12220
+    },
+    {
+      "path": "public/fonts/Liberation/LiberationSans-Regular.woff2",
+      "sha256": "006a2b28cbbeeaec937d1b367d0949f5f48ef4b2e7b4e1d8dc7a799d2d639be8",
+      "bytes": 70668
+    },
+    {
+      "path": "public/fonts/Lilita/Lilita-Regular-i7dPIFZ9Zz-WBtRtedDbYE98RXi4EwSsbg.woff2",
+      "sha256": "2b6568c7a0f16300bc6c8d292bd426c361fcdb40699c2cbfab2bd3e9e6993dea",
+      "bytes": 1416
+    },
+    {
+      "path": "public/fonts/Lilita/Lilita-Regular-i7dPIFZ9Zz-WBtRtedDbYEF8RXi4EwQ.woff2",
+      "sha256": "8d6cd0f298738a92ca9bf6e13f54a9191afd06ce04ea00ebbf24499c017191b7",
+      "bytes": 10676
+    },
+    {
+      "path": "public/fonts/Nunito/Nunito-Regular-XRXI3I6Li01BKofiOc5wtlZ2di8HDIkhdTA3j6zbXWjgevT5.woff2",
+      "sha256": "e512f2d7c9fe062b1acf8f6ea64d4bfd89a77d26728150977627e445c7b6e937",
+      "bytes": 8392
+    },
+    {
+      "path": "public/fonts/Nunito/Nunito-Regular-XRXI3I6Li01BKofiOc5wtlZ2di8HDIkhdTQ3j6zbXWjgeg.woff2",
+      "sha256": "6d1626aac658786e37e78e0adce3ffffddbd75abc923d72e45a7168bd80053da",
+      "bytes": 16476
+    },
+    {
+      "path": "public/fonts/Nunito/Nunito-Regular-XRXI3I6Li01BKofiOc5wtlZ2di8HDIkhdTk3j6zbXWjgevT5.woff2",
+      "sha256": "3e7f76fcc8798b8bba4d6bcc06bdb0d788f6e89706c1d6e64ac81d65ca683c14",
+      "bytes": 11104
+    },
+    {
+      "path": "public/fonts/Nunito/Nunito-Regular-XRXI3I6Li01BKofiOc5wtlZ2di8HDIkhdTo3j6zbXWjgevT5.woff2",
+      "sha256": "7928f47b21192cb6fdb2f46b71a474a3bd2fd608945c5ad7d7ed6bde8b0ae24c",
+      "bytes": 15476
+    },
+    {
+      "path": "public/fonts/Nunito/Nunito-Regular-XRXI3I6Li01BKofiOc5wtlZ2di8HDIkhdTs3j6zbXWjgevT5.woff2",
+      "sha256": "5117398298dd0dba3c95a406ff12fbeb88289fa4e913e3a5cf482cafe7f7071a",
+      "bytes": 6116
+    },
+    {
+      "path": "public/fonts/Virgil/Virgil-Regular.woff2",
+      "sha256": "2279cf7daf1c42a3a53b2c1437ad72f0050efb67ac263e0245f67612fd766714",
+      "bytes": 56156
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-019d66dcad46dc156b162d267f981c20.woff2",
+      "sha256": "7404ad8086cf238269c6f6aa3ecb754dac903c7b28be88d1f683b9eab7c463e6",
+      "bytes": 58580
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-04b718e5623574919c8b0dea5f301444.woff2",
+      "sha256": "cfdf67b97d5eee43f06d4fd6c8d8a1136d66e3391c3500341cef41bf39672559",
+      "bytes": 65928
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-069e77aac84590e2e991d0a0176d34f2.woff2",
+      "sha256": "9a8e521a24e531cbeadfbd2750108c48aef9c0f13b0c0840e2cc9fae3257aed4",
+      "bytes": 63964
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-06c77b8c66e51ed6c63ccb502dd8b8af.woff2",
+      "sha256": "cc2e553954218cc43f5f6f7cf54136d4d0a4317b88d670ae1940797545bdec61",
+      "bytes": 55108
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-08e0dc436ad0ad61ba5558db0674d762.woff2",
+      "sha256": "101960c709c4a146a181f002808861249fe13ede28fc2d9cff24175715191abc",
+      "bytes": 49736
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-093b9ef39a46ceae95a1df18a0a3a326.woff2",
+      "sha256": "819bbcac2468e1b44363442bca0a7a894883c32ce5cf9b28f707d94304a8a3ed",
+      "bytes": 55712
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-095c169f3314805276f603a362766abd.woff2",
+      "sha256": "7f05badb0edb31118c69aa6f9bd20b13e737b5719f816617d342a50dc51c9506",
+      "bytes": 69968
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-09850c4077f3fffe707905872e0e2460.woff2",
+      "sha256": "4cd090f380a82950208e5ff0b83b63f82d9a998881dfa12a8b8a8e6c7fd298bf",
+      "bytes": 65048
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-0986d134c05864f5025962eef9f994a0.woff2",
+      "sha256": "76cdc801e75369e01fe0907f0e603a699dccf1fa0d880a717b8dceb0c8751806",
+      "bytes": 53764
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-0b5d723fdc4e249c140f0909e87d03b4.woff2",
+      "sha256": "4a5ab634a6839e983344645d82d31d85a1786fd4e81d344f8544181158a86c45",
+      "bytes": 53672
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-0f626226ba1272e832aea87bafd9720e.woff2",
+      "sha256": "c261de5643a0b6fdfeb3fa6c43548dc6270f19756532c2953a4c8f74a1bb670d",
+      "bytes": 62820
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-0f7fb1e0d5015bb1371343153ecf7ce3.woff2",
+      "sha256": "7d92022e9005636c778ebccb89ca8ab3a17c7d99e17201c422ce833e4d4e0e04",
+      "bytes": 75564
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-0fa55a080fcd0f9dc2e0b0058b793df8.woff2",
+      "sha256": "a3531eb15218eca282196405dca5e502a0b0ce14d82824ee5c3104e241f12c56",
+      "bytes": 65884
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-0facdf1ea213ba40261022f5d5ed4493.woff2",
+      "sha256": "4692019d3f011ff2b8c012ef4d5bcb9d649259bb3e68b8d5eded06fd5f6948ff",
+      "bytes": 50660
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-10a7ae9a371830a80c3d844acf1c02d7.woff2",
+      "sha256": "343e81a0225cf0848a0c5c3df11589aba1386a8ea954fa549dd8749384e54c15",
+      "bytes": 68908
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-112c051027b2d766c19a519f6ee1f4f7.woff2",
+      "sha256": "64d5521ca4b191e41422c2a1e775aae43a831a720a96c64b42d70a2229e1bec7",
+      "bytes": 61160
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-11c345711937f0ba4b8f7b6b919c8440.woff2",
+      "sha256": "cb5cc5380aa885e6ea2d9502f15673ffe1e96d08a8e240cadc8a9a9e727a85d2",
+      "bytes": 62792
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-12b52b58eb3df36804b9a654ec9ee194.woff2",
+      "sha256": "d10137e035185e36212a9ec70ea8c2b0b10f30b175f9543f57412a6f48abfddf",
+      "bytes": 57152
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-13ae07ed2e272d26d59bc0691cd7117a.woff2",
+      "sha256": "4f0db89e7086b5eef3a83dc41d81ee3d46f9d7ae761e150e5689684e95ceb022",
+      "bytes": 56140
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-13d2887ec8ee73c43acdabc52a05af7b.woff2",
+      "sha256": "b8a3f1ac2323db2a1ef228f021be3d13b1190ed7c1f4af6b0d50d0c4d454adbc",
+      "bytes": 64436
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-145aa02cdd91946e67dc934e1acffe75.woff2",
+      "sha256": "96f696dd01f2534ceca68a6c9795f927c7c1dd276f7e97069cc7d76d85c9156c",
+      "bytes": 37412
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-15dc6d811c9cd078f9086a740d5a1038.woff2",
+      "sha256": "b62e88759e83e6898a7c7588f8587d064aba185b9e6b9b79c15c22c7b195225f",
+      "bytes": 53168
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-173945821411c09f70c95f98d590e697.woff2",
+      "sha256": "ef5693cd230dcc67a120cf627d59d9b66acab7b8f356f9a36c3a1e2edf479f0a",
+      "bytes": 73576
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-1b611157cd46bb184d4fa4dae2d6a2b8.woff2",
+      "sha256": "5b79154058f247d013a6561ba070b044911b3206e872ce8a2476392245f9de27",
+      "bytes": 64828
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-1e6fd68f1f3902ce48ce8c69df385622.woff2",
+      "sha256": "7a1db91b8de7dee60467eafa390af5aa6e8ad313e6b6fb62c31e7a03ea26f385",
+      "bytes": 57384
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-1ee544f0f1dac422545c505baa788992.woff2",
+      "sha256": "4c478c0638b0ede25838805d6f99badcc57fbf022e44562c9194c0c75118f1c1",
+      "bytes": 51728
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-1fdc0c67ed57263a80fd108c1f6ccf24.woff2",
+      "sha256": "cdc443c022e8300966f91ec8b3185953579979dd5bffbcc66b498fe6b71e6c39",
+      "bytes": 56004
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-203b0e569e3b14aac86a003dc3fa523e.woff2",
+      "sha256": "ddfc3cd617e83e271190a01fcfeb8625cd5ff9c105ca362c8804b7f762e595b2",
+      "bytes": 75216
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-20cc1bbf50e7efb442756cb605672c1f.woff2",
+      "sha256": "27dce6f37362f4ad1495da86e9aa9ec808237d41d69d3f2f13d54ccbfe504c83",
+      "bytes": 56932
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-20e7bf72fa05de9adf7dbcc7bf51dde6.woff2",
+      "sha256": "d9742a018d17fea1da72556502ef20d02b5cb80ddd571e539b60ce26cd19d4df",
+      "bytes": 72224
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-21430ee05a1248901da8d0de08744d47.woff2",
+      "sha256": "d7d7130ac4a5ce5cf5f0a01f408267133cde16ef2966dfb35a9fc5a37f762cf8",
+      "bytes": 56656
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-23686f7f29da6e8008c36dd3a80c83d6.woff2",
+      "sha256": "ab60b69500468e81eb3a6796b8e23560699e2de1be596956bd1832256fae9d44",
+      "bytes": 68952
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-23ad2d71b280f00b1363b95b7bea94eb.woff2",
+      "sha256": "e8dec71d8ede1b9b9f3d7325e1ea31432474a83095719bd2149852fef4794ed5",
+      "bytes": 68324
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-23f228f3999c01983860012330e4be08.woff2",
+      "sha256": "20a7232989878afcad6de84b68872facaf96fb85c6827f0457d532c1cbf6bbcc",
+      "bytes": 54732
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-24476a126f129212beb33f66853ea151.woff2",
+      "sha256": "c0c147e916a32a86306f2f9864982d87fdf41b6a0c3d1ed77c2aabd2ed772a94",
+      "bytes": 62844
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-24a21c1e4449222e8d1898d69ff3a404.woff2",
+      "sha256": "e49f1063fddb7928f50c6490912df4bce1042795bd372ce0673cc0d87beec559",
+      "bytes": 66072
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-25b7f38e18f035f96cb5e547bd2bd08c.woff2",
+      "sha256": "a6ec4baa25d737b49526c152b69a98e66373e3ab2a337ca1c7a895d7a6d8b45b",
+      "bytes": 65836
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-29cec36cd205b211da97acabaa62f055.woff2",
+      "sha256": "9ab470df6c456a0a376521f52fc8a857849ad15c640b6c8fae020fbdeb0cde0b",
+      "bytes": 66504
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-2a26d20a23b00898ce82f09d2ee47c3f.woff2",
+      "sha256": "d85471a49823e8757af9c1c7d920fbfb4ccdb9660e06f7b43ea2b2325b438d0f",
+      "bytes": 63388
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-2adbc89c11e65905393d3dfc468b9d5b.woff2",
+      "sha256": "896a9145f32c6db6eb6ccdff9986859f08e349f505628dd9eeff2139def675cc",
+      "bytes": 58256
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-2b7441d46298788ac94e610ffcc709b6.woff2",
+      "sha256": "d0493edd4b70aab6e7c4d78be1d5976d2fb0113c486f20bc2114d8d0f8256f5d",
+      "bytes": 46548
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-2b77e8ebfb2367ab2662396a60e7d320.woff2",
+      "sha256": "6cba567589067e182dd06054fa24e52ce5e8ac8d07278861125e3b6f6d2d2a31",
+      "bytes": 52492
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-2cf96d082d35ea3d8106851223ad0d16.woff2",
+      "sha256": "714626f97e78b4ee72f935408a48508e9f9855399429ba23dc0c9ef0f4074368",
+      "bytes": 59524
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-2d43040e86ff03ba677f6f9c04cd0805.woff2",
+      "sha256": "cb1ac8f87c3e4c2e3dd925480e2b6c659100acd59266e957065708c5c46d7385",
+      "bytes": 58088
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-2e33e8dc771ef5e1d9127d60a6b73679.woff2",
+      "sha256": "13941783dc59754f2bcdcd3c54e7bb665e433fc1ffe1cafa0e273ddcd4f62dbe",
+      "bytes": 69776
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-33432927cd87d40cfe393c7482bf221f.woff2",
+      "sha256": "9b2a6cb479d1b3d2966a5beb93ba63f30d6b05e83c2985b3f9aab447d802a4b5",
+      "bytes": 53216
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-353f33792a8f60dc69323ddf635a269e.woff2",
+      "sha256": "aee4567e54a8428067774cbcc9ca8faf2d9bbb10d0a780a374c950d286e1d8d3",
+      "bytes": 54160
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-36925dfe329a45086cbb7fc5c20d45ac.woff2",
+      "sha256": "542fd6f0fb2eabcd2cfd79b0cecafb376691aa74afcfbf718c8d26160d0cd9ab",
+      "bytes": 60896
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-3717077e38f98d89eae729b6c14e56dc.woff2",
+      "sha256": "34718d3ab2e153ea66994f9b20475c76bcbe61c73dcef6b7d4096f0eec2eef6b",
+      "bytes": 54628
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-3756e81d3e149cf6099163ee79944fec.woff2",
+      "sha256": "9db5961935f12cad41726aa81c08c9783b6c71ecaaf7dfea1e4b8f5768defb4d",
+      "bytes": 51596
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-395c35dd584b56b0789f58a0559beaf1.woff2",
+      "sha256": "8d6bb509725a27cd4cde2daaf743be8ec74114ad3719add4c805cd1c2fdd0f13",
+      "bytes": 73932
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-3c9de2ae0ea4bc91a510942dfa4be8d2.woff2",
+      "sha256": "9c4e535e741d6a13ec36bb2909058db1321919cb14561e661c62be8f0ffda7f9",
+      "bytes": 58040
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-3cc70dbb64df5b21f1326cc24dee2195.woff2",
+      "sha256": "71a3287e8998e47016b5159ae03f636939516b4f5b251ee71f0c5a5212e4df6b",
+      "bytes": 64936
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-3e1f8f654357353bf0e04ba5c34b5f7f.woff2",
+      "sha256": "8c3887fce9435759019e1ecba3ee315164d0f8a598ce24b94c8bfecebbb724a4",
+      "bytes": 69020
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-3e63ed8162808a9e425ed80a8bc79114.woff2",
+      "sha256": "cfafe77006c4bbd7ece2231a735f8c219a3faa6831d4d5733ab14bd91779157a",
+      "bytes": 73700
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-3eaa538115d76932653c21d8dc28f207.woff2",
+      "sha256": "04a7b1244c272a46ca740937e1a3e790e8ff142d6fcf53934be0e4a167eacdc9",
+      "bytes": 70944
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-4095eb84ef3874e2600247bee0b04026.woff2",
+      "sha256": "6ab6ac356c313d98d26c9a23e9b1d5239330974b090d8aba8184ce99c24fcf16",
+      "bytes": 76200
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-41521fade99856108931b4768b1b2648.woff2",
+      "sha256": "2c096e4a843896d2d735c8f19b8e2e8e1293202d2e0a41adfab16995e32ae07e",
+      "bytes": 68208
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-450da755d5bcb70906e1295e559b9602.woff2",
+      "sha256": "e07fdcb886eb2f90a49b22e3d369eb1f480fdef7c509249d0437ba95af3aedc6",
+      "bytes": 51332
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-452225341522a7942f0f6aab1a5c91a3.woff2",
+      "sha256": "a432715f6fed8499a420cb44acfe8f71e600afe0aa340ff2e63b741fa05f6fae",
+      "bytes": 71640
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-4535823663ad81405188a528d8f2b1a2.woff2",
+      "sha256": "f3c72f094659af2e6fbdbb0e5dba91089c4f5990d479dd9bbe5fa5ae4f95ab41",
+      "bytes": 68592
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-4806e761d750087c2d734fc64596eaff.woff2",
+      "sha256": "29aa32e6f5a6f5cee931aed56aaedb8d974b2913c71591c605ce5729842497ba",
+      "bytes": 50704
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-4a0fdb40036e87b40aa08dd30584cb85.woff2",
+      "sha256": "9be1f8a2fd341f5058d483304063535b6ac5be04294846c89a0a946f7fb33f9d",
+      "bytes": 59276
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-4a38cc3e9cf104e69ba246d37f8cf135.woff2",
+      "sha256": "b3aebf243c2be02360a1452ba3b0090d223faf7a76fde5f7495bf25cedfda5a1",
+      "bytes": 67888
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-4aca6a43e59aceee2166b0c7e4e85ef1.woff2",
+      "sha256": "cdf1f8c3ff1154762aa390d8babe5ee12450d7ad5cdc3a0b8e58a66dcb75b8ea",
+      "bytes": 62672
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-4bfaa8ffa64c5ee560aa2daba7c9cbd3.woff2",
+      "sha256": "0405baa428ee4175650f5ea85196d2e2950c3749da32c902f94381ee69b3b72c",
+      "bytes": 59832
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-4dc6d5f188d5c96d44815cd1e81aa885.woff2",
+      "sha256": "a206f427ff843dbdeaddc1509a92d7b69faebc24871c3138d94baf9b1922b335",
+      "bytes": 68580
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-4ddc14ed3eb0c3e46364317dfc0144a3.woff2",
+      "sha256": "033809b0d9848a6161681c8e9c5e7ee2bf10e0b639feb800eba43f87dd32a5c2",
+      "bytes": 66140
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-4ee10ae43505e2e0bc62656ced49c0fa.woff2",
+      "sha256": "a70dd8aa91b85b3a92f4edec64307dbeba67a3e829300abf38bb9ca206c318c5",
+      "bytes": 68764
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-4f50e5136e136527280bc902c5817561.woff2",
+      "sha256": "59f4770cf5df29b54036ca5f42e6eafdd70d2dd28acbdcea6e8275c30d2208f0",
+      "bytes": 56576
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-51502f1206be09c565f1547c406e9558.woff2",
+      "sha256": "27f0dd9bee1139710abf7ab0f51c0e37df058bef7f2e41a5f8f919dc0ce54fa7",
+      "bytes": 57744
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-51a0e808bbc8361236ac521a119758a3.woff2",
+      "sha256": "6f7d20f47fee620a9b6cfac10202ee7350a21667bacd5398084d6781841e9d4c",
+      "bytes": 81560
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-52a84a22fd1369bffeaf21da2d6158dc.woff2",
+      "sha256": "bb00bece144c8b55b92445e0bcf013c64eb7250588ebcd8d33d4e972feceba1d",
+      "bytes": 72436
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-5330a2119a716e4e7224ed108b085dac.woff2",
+      "sha256": "c3d926f24f41fa042951f940854f7094b394929ba2b393c1ad0f69b8ac1e18d7",
+      "bytes": 54600
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-543fa46ace099a7099dad69123399400.woff2",
+      "sha256": "dc52bcf986f21c5ecf4f95614edc3fb086008bc4589a606a5545d7be83c6aae7",
+      "bytes": 66364
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-544fc28abe2c5c30e62383fd4dac255f.woff2",
+      "sha256": "1822913d0e7128a0d6b8affd019c551f06023368ef8608aa3a9718320d16011c",
+      "bytes": 59884
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-54acdfc2166ad7fcbd074f75fd4a56ba.woff2",
+      "sha256": "7c5ee14e16e509b359baef1bc7aed848475cf6286bd449a56e9afaaa0b5d8c5d",
+      "bytes": 55292
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-5572b3513ba8df57a3d5d7303ee6b11b.woff2",
+      "sha256": "3faaa516fc74d539ca46940b392648c9e3cc4c031e9ad52242aa8b54f7d9e2f8",
+      "bytes": 57016
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-56467a5c8840c4d23a60b2f935114848.woff2",
+      "sha256": "0535fd40943797bebaab03292f269eeb09b9844e28ee0a9b20bafcfe6d6f253c",
+      "bytes": 62452
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-56a32a7689abd0326e57c10c6c069bb4.woff2",
+      "sha256": "0861a51a85640834a936afe816dc9262712a3b5fceb9d268c3ef013131b7f1c9",
+      "bytes": 57704
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-57862b464a55b18c7bf234ce22907d73.woff2",
+      "sha256": "2ab06e5e9dc995faad6240b1b1f6edee7e8865ecfd24aa041dad0bf71aab94f9",
+      "bytes": 63264
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-583d166e56ba0de4b77eabb47ef67839.woff2",
+      "sha256": "fbc085efd02787634c45076cfcd3f9a943919b1fd491953bd3199338d3655681",
+      "bytes": 70356
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-5882ffa04f32584d26109137e2da4352.woff2",
+      "sha256": "0bca2dd7bf9c581d3b9aa2485571f919272790e346a37ead6522d169b9af2d4a",
+      "bytes": 73288
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-58fd02350d0bc52cf1ca3bb32ce9766e.woff2",
+      "sha256": "3f843a854c82af7042965ae7f00b6f8698a05e87bbce715cbe087a3ec47899ff",
+      "bytes": 58968
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-5935a5775af3d5c6307ac667bd9ae74e.woff2",
+      "sha256": "c54f2d93aa1b89e19903c4abc3008742613dcc52b45055a058ec13de99d3a91f",
+      "bytes": 69344
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-59e9ff77b0efaf684bc09274fb6908c9.woff2",
+      "sha256": "57426b72fb5d6a406df24e2b60c9b3f8d09c095aade40ae55c23972e5b7d9e1c",
+      "bytes": 26052
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-5a1ce3117cfe90c48e8fb4a9a00f694d.woff2",
+      "sha256": "164d468fbdee79c04b3898c7e62959de3ff43729c407ba60f0f8f27974352292",
+      "bytes": 50220
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-5a45d991244d4c7140217e1e5f5ca4f4.woff2",
+      "sha256": "b7bc4c809953df9d0ed98cf11a9542ba959ed3c66a94d3090bb466395f945184",
+      "bytes": 73116
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-5a7fac4b8b23a6e4e5ba0c9bf1756c91.woff2",
+      "sha256": "2802ab8038ff5266fe6303d79665f0b6cf370361aa67b22639e10e1f4634726b",
+      "bytes": 58396
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-5b0ed6971aaab9c8ad563230bd5471a7.woff2",
+      "sha256": "ec7e47923ed16e54d1a25bf22ad0638846be78be6e8f46009649d9cf7727e58b",
+      "bytes": 58980
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-5d2898fbc097a7e24c6f38d80587621e.woff2",
+      "sha256": "9473d9ba649a6a614fb877bc6051590cb19da98e54ef6104d25f31f1ff52ed55",
+      "bytes": 56348
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-603aefd23e350ba7eb124273e3c9bcf1.woff2",
+      "sha256": "cdd0e13364c932bb3cb2c9ae58369716ce47c8d55cbabe86585bf742e710fb5e",
+      "bytes": 61512
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-60a3089806700d379f11827ee9843b6b.woff2",
+      "sha256": "d964d94147e46e90fd06f0e271a19aacde808acfffb23e66b896be7fcb359544",
+      "bytes": 73984
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-60a41c7e1c68f22424e6d22df544bc82.woff2",
+      "sha256": "0534b52a8dbb84d43b13773bba5cd15bb6d256aa4fb96c58a435ebe391904f66",
+      "bytes": 59584
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-642b26e2e5f5fb780b51b593dbc8c851.woff2",
+      "sha256": "961bf60030e7c8b4f5395cd8b748c6979d967b7629e6c582d68e5c11b5d2dfc8",
+      "bytes": 54540
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-66493ba5a8367f2928812f446f47b56a.woff2",
+      "sha256": "3b759c89aca9110eddc48220362b6e1113bf8e390f40ddeaccade9bec603028e",
+      "bytes": 64588
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-670ba603758d94268e8606f240a42e12.woff2",
+      "sha256": "1c0d75c27b530030e64e77d99967230f71d4ea9db40ecdc2e10a6f1eaf1f150d",
+      "bytes": 53524
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-671a2c20b1eb9e4ef8a192833940e319.woff2",
+      "sha256": "3dd77c6fa69a4f80de93433e2868e457b7d04d68662d8d042e6348e7b6ffaf15",
+      "bytes": 64872
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-684d65f1793cac449dde5d59cb3c47fb.woff2",
+      "sha256": "079d03e554628ed20a18018875b1bb5681ae892dd56604074969619ebd9f36f2",
+      "bytes": 56992
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-69c09cc5fa3e55c74fc4821f76909cc3.woff2",
+      "sha256": "dde445e5fe69c7ab363f034df157c89750b421f31e52757f7a642be3c5644f2a",
+      "bytes": 65168
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-6ae5b42180ad70b971c91e7eefb8eba2.woff2",
+      "sha256": "dc1eea8f0592ee505adb539566a9cebefa81ece39c3e70624afd06af0e323729",
+      "bytes": 64304
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-6e092f71c1e634059ada0e52abadce67.woff2",
+      "sha256": "9b771d7ec93aab9efc47096f33c16c724d57a462b99d54735080759cc56e749d",
+      "bytes": 72236
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-6f3256af8454371776bc46670d33cc65.woff2",
+      "sha256": "4d1cd583547d080c6b94552d1473685c60e6a96340c74a659616e16cdde6bbae",
+      "bytes": 56504
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-6fe5c5973cc06f74b2387a631ea36b88.woff2",
+      "sha256": "7142a02b00a992b9a57b75c05ddfaa28956c11f554fb9f1e3fe0333285dd6791",
+      "bytes": 55696
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-70c2eb8d64e71a42a834eb857ea9df51.woff2",
+      "sha256": "89474028dcdfc03b27f45d5adc112d9d53a4d810c7e8f0ebf95f599b50ae84ed",
+      "bytes": 63524
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-70e811fd7994e61f408c923de6ddd078.woff2",
+      "sha256": "e6818bb44f7d47d16cd8935ed9f5b29b8f10ac0e80043f85957b80501f85bcd9",
+      "bytes": 57028
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-7197d6fda6cba7c3874c53d6381ca239.woff2",
+      "sha256": "66b77ead39e2479ee3bf4911920fb5cf39217c6b60e3cd84080c7fe429432430",
+      "bytes": 59464
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-72252d73220fa3cd856677888cee1635.woff2",
+      "sha256": "1e34a49b238d61c6a723e79c2957f309687bcca89eeaebe99221883f302b80a2",
+      "bytes": 49972
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-72536a3d71b694a0d53dd90ddceae41e.woff2",
+      "sha256": "4058683136a7bf8ebaadc59aaba8644044eff3b91776f6b0206954bf805a3132",
+      "bytes": 67268
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-726303e0774b4e678bff8c2deb6ca603.woff2",
+      "sha256": "1ad344f682254b66d56187f673f817fe1ac8117d59cb26614796ebba9f2494aa",
+      "bytes": 62376
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-733171b4ffcd17ea1fe1c0ba627173bf.woff2",
+      "sha256": "af32f1c4a193d9866655c866d4067b190b121fdc538b380cd45e99f172b4355b",
+      "bytes": 52596
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-739bc1a567439c7cffcd1614644593d2.woff2",
+      "sha256": "9bbdcb718fa1010f13c0a6058cca89d75774371e766eb1edf319ac25dc057f0b",
+      "bytes": 49492
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-73e309718fd16cea44b4d54a33581811.woff2",
+      "sha256": "6507fb8092efc309d9fdcc301fab6c90330b89931e7007fe7ed7fd1e722a738b",
+      "bytes": 61808
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-7494dc504ae00ee9cd0505f990f88c5d.woff2",
+      "sha256": "df7f6131e265282b00981c86f4c8d0fbae08c8fa3b3464909609abdafebe5d03",
+      "bytes": 65456
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-74e2263a91439c25b91d5132ce9f4d62.woff2",
+      "sha256": "322645e0e2737aed64e43e45e97276930f67ce5aa1bfe845eb6090b27b0acc29",
+      "bytes": 47540
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-761d05e3cd968cf574166867998ef06a.woff2",
+      "sha256": "5da4dd830dbcb73f6228469f49b12a1cc3db1edf00e5875e3f530ba62c907538",
+      "bytes": 57276
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-7718fe60986d8b42b1be9c5ace5ccf25.woff2",
+      "sha256": "ed029431ebadd93a1ffae89347ced2b6835ed92703613d10f3dcd3d37c3ce19b",
+      "bytes": 54872
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-774d4f764a1299da5d28ec2f2ffe0d69.woff2",
+      "sha256": "6238cf7ea6f5e88177688f281f55c8d427f0110ca56a0786d8577ab748fb5f8e",
+      "bytes": 57500
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-79d494361ae093b69e74ee9dbe65bfd4.woff2",
+      "sha256": "6f78f52b32b85a686bae2602b6f4bd9197e508140a87c23eb38ced0fa501808e",
+      "bytes": 48736
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-79f007c1c6d07557120982951ea67998.woff2",
+      "sha256": "ecd5160dfe937d1e8271e2c7efe45569c2d3f53c94f5d7acaf600434c758a423",
+      "bytes": 64324
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-7a07ddc0f0c0f5f4a9bad6ee3dda66b5.woff2",
+      "sha256": "e1443444d7865b4650e51da424a02e2b58a75ce1d3b5d125b9d4424c0cc5cff7",
+      "bytes": 54716
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-7ab2bed91166a9dca83a5ebfbe2a7f38.woff2",
+      "sha256": "3d692c33792626f84eaf48e73fb2c9dfd237ffd3a5b8a882d0f1e4a7301949c7",
+      "bytes": 56228
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-7ccce86603f80a099ddb0cb21d4ae3e3.woff2",
+      "sha256": "ba4c2f8e126245571624eb841623e3a13a394fba39fc215c60786e786d4e4f35",
+      "bytes": 54436
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-7e4bde7e9c7f84cd34d8a845e384c746.woff2",
+      "sha256": "934ad4e8abe120c1dba1ff0427a04bfa431ecf61e8402d93965fdfc000198e66",
+      "bytes": 65004
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-7e929f262f30c8ee78bf398150b1a7cd.woff2",
+      "sha256": "03de58036f102830f522035221d660524c01ff4ad4240d6273d6cb0aa8ccbccc",
+      "bytes": 59984
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-7eb9fffd1aa890d07d0f88cc82e6cfe4.woff2",
+      "sha256": "ccf132ae51caa20dd14896b26c829b3e45f676d933bcf91f8068bf658a4f2860",
+      "bytes": 17252
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-7f855356ab893b0d2b9c1c83b8116f0e.woff2",
+      "sha256": "1060f535a62ceaa15c3709cc71d5ba65aa7b25ca9f175b039b692a2f36427c3a",
+      "bytes": 77420
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-829615148e6357d826b9242eb7fbbd1e.woff2",
+      "sha256": "4252a1dcca7da24ba065620e30429e9a2de3ee8b5ec7cbfb672c8a008779fefc",
+      "bytes": 80184
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-866fa7613df6b3fd272bcfd4530c0bb9.woff2",
+      "sha256": "a4a710432761544ce376c443375cd3c30212a7eac28fe3e02c38fb6a51b30808",
+      "bytes": 72996
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-87599f94b6cc129d505b375798d0d751.woff2",
+      "sha256": "3cb8e87a420ef7412eac2b1e7acd90557e3133f5926ab23b307cdd35d3293f7c",
+      "bytes": 56752
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-8c2f33cee3993174f7e87c28e4bf42ee.woff2",
+      "sha256": "6b01fcbbd25e0588b009efee8aa02c56315c13b071e42f27b3a1b9ded83b9f4b",
+      "bytes": 64164
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-8d3bcabb847b56243b16afe62adaaf21.woff2",
+      "sha256": "5a27b08a7634da4e22ef40981ff0b4376a5c667fe6d315013c8283660bb3c175",
+      "bytes": 50356
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-8de5b863cb50dfefdd07cb11c774d579.woff2",
+      "sha256": "8dc7c9aa8d7932d8a62b0d7e556cb7a94c1bb1728a84d50a7952d75b9f159ae0",
+      "bytes": 70716
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-8e9f97f01034820170065b2921b4fb5e.woff2",
+      "sha256": "e053872045b6e69fa2b374386a30985985700925ea09831eb411299d61cc48a5",
+      "bytes": 67728
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-8f476c4c99813d57cbe6eca4727388ad.woff2",
+      "sha256": "018d866b5eef3c096a75a56f53df14e4f3ed2b69fc546178b61095736a0cf92e",
+      "bytes": 65080
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-903bb6865f3452e2fda42e3a25547bc5.woff2",
+      "sha256": "4f9d77b306f63f69dc23f187858c688f20590a582f4d614f8934b8fcb31cc01b",
+      "bytes": 61532
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-91ddb2969bf2d31ba02ad82998d1314c.woff2",
+      "sha256": "b1c7f6ba934a56bb9ef3c85602de346d594654798004ebfed86cb68fdec23a9f",
+      "bytes": 56276
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-938d90c10ff8c20386af7f242c05d6b0.woff2",
+      "sha256": "3d4cb06a72e43dcee4114ca345cfbb93c3a037cc27164cad3ecd979b0affc62c",
+      "bytes": 52636
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-93fc8f28a33234bcadf1527cafabd502.woff2",
+      "sha256": "950ff7a9d636ca4b7684833ff898ca7b4c3d21072c322dd6ca482825aaf6f06d",
+      "bytes": 64544
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-95429962233afd82db1c27df1500a28c.woff2",
+      "sha256": "63474c129283d98a4426f2af09ce89e7e0fc0a8bf897a5423c3230d513a2816d",
+      "bytes": 58352
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-9544732d2e62d1a429674f8ee41b5d3a.woff2",
+      "sha256": "b67f74ffa8e1b8ea3b4617c3fa4c68408ec54e34cc532ec71031adc8b15c3343",
+      "bytes": 55048
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-9592bfc861f07bcb8d75c196b370e548.woff2",
+      "sha256": "aae1aaab500a71b28d1ec96380b49ccaf7550d06b57db71e75737d17715f5261",
+      "bytes": 51572
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-95bfd249da4902577b4b7d76ebdd0b44.woff2",
+      "sha256": "ce77aebaeee894d03a85f1d9ccecdb3447ab27f77eb8e3f685c961464119c5ef",
+      "bytes": 70936
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-968cffdc8ee679da094e77ebf50f58ef.woff2",
+      "sha256": "7af27211f5491341d85b051445a7ddbc9e28bec438b8124a18783708fef68667",
+      "bytes": 54956
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-97f7f48ce90c9429bf32ae51469db74d.woff2",
+      "sha256": "b61251e62c3ecd8d556201f75e5d46e48f1e7619e67ecad2c36690e8d5a9ed4f",
+      "bytes": 65024
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-982b630266d87db93d2539affb1275c6.woff2",
+      "sha256": "64ffc06d05e0eb263f161fc3ab45747bc09c916c92195450600576b0867a43cf",
+      "bytes": 62288
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-98f2ad84457de7f3740d9920b8fa8667.woff2",
+      "sha256": "20e0422c76332e759d6daabb96bfa9ccdc02be80b17e9928e3873683ae5b9995",
+      "bytes": 57784
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-99a16ef6a64934d5781933dbd9c46b2e.woff2",
+      "sha256": "8bdc8f9731f8730a61043729f403e06e6b9bcfed2fb65e71f7fc421ae51b37b7",
+      "bytes": 56296
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-9cfb2a77a4e45025105ad29a1748b90d.woff2",
+      "sha256": "8a83a1c27c1dc42db2653f37bb39fb95e3bb8180e99ea372766366c995248cee",
+      "bytes": 54720
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-9d81066dd2b337c938df6e90380a00dc.woff2",
+      "sha256": "3e7444c5704402da829c61e1cdeee82c1867939590d9b25290793c58de548867",
+      "bytes": 50168
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-9eb5a99df4e76ac3363453ac9ca288b1.woff2",
+      "sha256": "c464198e0903b1025c20e23e6df719933adbcea5f5e3b68fa67bd388e66dc738",
+      "bytes": 60796
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-a004ddfcb26e67bd6e678c8ed19e25ce.woff2",
+      "sha256": "429f417980fd11df51d1b7c6e2481e65e2f1a2bf3f16531b3d189556b22be20d",
+      "bytes": 66012
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-a0ca5df4258213d7fc9fce80f65ce760.woff2",
+      "sha256": "4577ce8d2f2161ddcbb02f1154a9899bc55a77d3a715a3650261c56839153ee6",
+      "bytes": 56840
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-a1f916d6039285c4ffb900cd654e418f.woff2",
+      "sha256": "355bbd7b9ccfe3501325f51a8b14fcbac0a784b72b5629f7e54d28ab00060ea9",
+      "bytes": 52880
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-a203b91dad570bf05a58c3c3ddb529bf.woff2",
+      "sha256": "664f032ffd3d67ac08c988cb9df5ed9e14ef1bd29b599085aae5ce019535b8f4",
+      "bytes": 65680
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-a365e82ed54697a52f27adcea1315fe8.woff2",
+      "sha256": "7431d7c929b66ddef73132026c17ba2bdd1c749a2733b12b15a2bd53da10cee9",
+      "bytes": 62772
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-a4c34be6d42152e64b0df90bc4607f64.woff2",
+      "sha256": "85c4fb4d97312f0260a0db861ddcd8e1f14cc031db4c0fa8bfff098114eed1a1",
+      "bytes": 62916
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-a7accba310e821da5505f71c03b76bdb.woff2",
+      "sha256": "a630539dbb8b53eeef26d3c14c65e8aa65056e6ee70ed55d02bad8c6e2cc34b1",
+      "bytes": 66148
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-aa0d470430e6391eca720c7cfa44446f.woff2",
+      "sha256": "9e7d4e67d3026e623581bbb8ffb9767e5cc8ae4208ea1ad9589e1c877a396ae0",
+      "bytes": 56532
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-aa5c9ca6cf4fba00433b7aa3fa10671a.woff2",
+      "sha256": "a612a4deee08c188d304a75acfaa1a5f606ec0e959ee36572585a21d63a05767",
+      "bytes": 54892
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-ac9ceb44437becc3e9c4dbfebab7fc2d.woff2",
+      "sha256": "88cdb98b8b47719cb34de6d927db93102845979729309ed7c9d81c2eca267d18",
+      "bytes": 55988
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-b1220a3c61f85cc0408deedb4c5f57a2.woff2",
+      "sha256": "0c5b4365bec5a439a325347b8e373ce2d733e69a31227d9be1a6bfb1a81f8339",
+      "bytes": 58924
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-b358f7a51ece39a3247942b1feabdb29.woff2",
+      "sha256": "da427d935e5286ddb7bc67bbddb53f19f21b1b22a08eb18b81202d6a0d7104ff",
+      "bytes": 67924
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-b57aaedfd8ebdf3931f25119dc6a5eb2.woff2",
+      "sha256": "489368f841681abe8c4a10d8c04eb1f3dd7ca0431866ee6d998738cb5d953e94",
+      "bytes": 71976
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-b5c1596551c256e0e9cf02028595b092.woff2",
+      "sha256": "53ddc8aec903cc6923e7bea4290f8c22748d8a9d3fef9310c8db45144b8602f5",
+      "bytes": 60132
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-b6d128682ee29e471486354d486a1b90.woff2",
+      "sha256": "6fec9175d81ae947476b6e3d23d8a952b3f6f2abf3a236a16d3b2030aec8ee2f",
+      "bytes": 61376
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-b6fd38ca30869792244804b04bc058da.woff2",
+      "sha256": "729394216762fa8e54dcf7d8a6623812c68ee868fa423cb150eb730fa142d5fe",
+      "bytes": 77468
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-b7d203b051eff504ff59ddca7576b6a9.woff2",
+      "sha256": "012348fc81bad86733c10d93edc49b31fa98d161162a7b9c7cbe2d02f184e684",
+      "bytes": 48148
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-b96d9226ce77ec94ceca043d712182e6.woff2",
+      "sha256": "55f3829b501cf10b929c86d8703be025941489012ae3a237a0f7d4bde532e316",
+      "bytes": 66240
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-ba3de316d63c7e339987b16f41a0b879.woff2",
+      "sha256": "204c98c6d957da9076afe9318003ced09bd3b44a4ce8365b555337fdd574a04b",
+      "bytes": 58728
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-bafff7a14c27403dcc6cf1432e8ea836.woff2",
+      "sha256": "16a0b6a3f5462fc87a5043bb89dfaeab6070f9b15bf7bb33d74c6f1f0e945d7e",
+      "bytes": 64204
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-bd77e3c7f9e0b072d96af37f73d1aa32.woff2",
+      "sha256": "762f6b930564a70639a89c41e38b55e4fe93753fe30063aee0577ee6a57b14ed",
+      "bytes": 71260
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-be549ab72f0719d606a5c01e2c0219b6.woff2",
+      "sha256": "51f88e333f2a5b2ed3b6670c7b7ff122d16e6b0a09d0297ae4dec70de721bcf3",
+      "bytes": 54436
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-c16ed9740b85badf16e86ea782a3062f.woff2",
+      "sha256": "2650a650f03c1d5736cc0f1d774f778639d4df2eee805766ec69410108996344",
+      "bytes": 56800
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-c1f94158256bb1f3bf665b053d895af9.woff2",
+      "sha256": "0d5a4da13c00111ae6e921de8a5d3e7e407773ceb415771997a9e08d490fc603",
+      "bytes": 62244
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-c40533fdf4cc57177b12803598af7e59.woff2",
+      "sha256": "bf57ac6c74823d2193e4fd637e0fef9f3cf65867dc573bf287cab541eee2862e",
+      "bytes": 56692
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-c4a687ac4f0c2766eefc9f77ed99cddf.woff2",
+      "sha256": "fbd978baf163d2cf637804b525e7df206e0657d217d3d4339aa204ec584460a0",
+      "bytes": 38416
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-c69f61a4ab18d0488c8d1fc12e7028e8.woff2",
+      "sha256": "1d7f8daeee505d3f7830d0c0c74af7af68abc2a0b01b2e92147a85239b72249f",
+      "bytes": 64316
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-c8b71798409ccc126ee264a00aadcf21.woff2",
+      "sha256": "5e78c653a12851d95e2754fd01052e65c952fa2cc603e6e40a7c1a104fe366e8",
+      "bytes": 63208
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-c99eda15fc26a2941579560f76c3a5cf.woff2",
+      "sha256": "234ca0a3ee22640185863709a91ed8574ee10cdc97103c74913ef9e7aae8b399",
+      "bytes": 76564
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-cb17fc3db95f6d139afc9d31a8e93293.woff2",
+      "sha256": "366d1d64220e84149380d851590fa86decac06ab04af7b5d6b84b1593fbc03a7",
+      "bytes": 74180
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-cbaaefaaf326668277aa24dfa93c4d28.woff2",
+      "sha256": "d912c56af1eb36e3cf58ee3fd05a54cfaa2474d721bf6ebbeafde0163c10d6b3",
+      "bytes": 63468
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-cd145ce4a0ea18469358df53c207bc1b.woff2",
+      "sha256": "3ef057732d62da9572e373f78d282b218e0f5cb8e003d275adaef15abd2d2cbf",
+      "bytes": 55960
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-cdbce89e82cc1ab53a2decbf5819278f.woff2",
+      "sha256": "fc2ac910be82739b996e39063360efcccc5b82f4c99a048d8655885afc3ef933",
+      "bytes": 51420
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-ce4884f96f11589608b76b726a755803.woff2",
+      "sha256": "ea1d4e3f3fa68c9193a72d5df249986350e892091e3edac9025baf7e1759cdee",
+      "bytes": 65548
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-cf2cc71752631e579e35b0e423bf2638.woff2",
+      "sha256": "ce5a8058ed21535db620e89a942f8d4fe33968cbb4557c26c4521c536d5e8c66",
+      "bytes": 57424
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-cf6ff4e0f491ca0cf3038187a997b9b4.woff2",
+      "sha256": "996fd1d3fe4f0783b30ffec0912ea858cadf71a077eef41bcbb6f488aa1853ed",
+      "bytes": 50608
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-cfb211578629b7e8153b37240de6a9d5.woff2",
+      "sha256": "d07bdf1bc149ae52b05fff010bf5a5c97da67d7bd612cd7975939102446da207",
+      "bytes": 44464
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-d0cf73942fea1c74edbdf0b3011f4656.woff2",
+      "sha256": "e802ce5eb6306d4272a9188ba65c41423894ccaa71e679d1b8f53df3acf7298f",
+      "bytes": 73392
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-d2666cbed13462c5dc36fa2f15c202ca.woff2",
+      "sha256": "6d157af83341041b1110824b12bcad95a1267c6088aadb7cfebc1fee77c81a27",
+      "bytes": 56820
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-d3716376641d615e2995605b29bca7b6.woff2",
+      "sha256": "9b9fa9f96d1ed9160912efab73c4883324225fe1096e6aa6c6f5a534fcac292b",
+      "bytes": 61636
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-dac48066b5883d8b4551fc584f0c2a3e.woff2",
+      "sha256": "50fd052c2e0b0ebf8f304eae64965486d1721da85fbbce115683055f05785bf0",
+      "bytes": 50232
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-dbea1af6dcd9860be40c3d18254338f5.woff2",
+      "sha256": "4bb0a8345e803f659aca813aadca25703c16bfddf5d89b82ddcec2a50e338471",
+      "bytes": 54472
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-e11567fd2accf9957cd0d3c2be937d87.woff2",
+      "sha256": "dc6a09381a42ce3aa802d029bc61ed01b4302f0303a1defa8234f130dafa5428",
+      "bytes": 56440
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-e2ead7ea7da0437f085f42ffc05f8d13.woff2",
+      "sha256": "b4648f5ae511c1d0d4b2aa75a72a547e8436aaa5f1ca15c042e722a9fa8c77f4",
+      "bytes": 58972
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-e3fcf5180fd466c8915c4e8069491054.woff2",
+      "sha256": "29a56eb3d183f71ddb753f000c8bd902d1b9a35ca08ff2d403c6af19934661fa",
+      "bytes": 60612
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-e480d9c614742d05f0e78f274f1e69e6.woff2",
+      "sha256": "0ceef1123d1f46d7c9434f5d7f1d3896ba4d1f1b0fe0076383d920ea8da94ec5",
+      "bytes": 58960
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-e4bca6cfa53e499cae0a6be4894a90e9.woff2",
+      "sha256": "3cc764666e9c2c6483c73c911b3823d74ee680bae209fb3ddee6b976c599f9f1",
+      "bytes": 59352
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-e51ef413167c6e14e0c0fdcc585f2fc9.woff2",
+      "sha256": "931c27e602508ea6d712803d5647dabb164438140e309fd0be4f15917943f480",
+      "bytes": 73904
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-e5f453bb04da18eed01675eeebd88bf8.woff2",
+      "sha256": "ab6c969a6b7c481d03f26f68e77eec932b55232608c9b86d710c48f5c200f259",
+      "bytes": 55832
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-e656f091b9dc4709722c9f4b84d3c797.woff2",
+      "sha256": "b90cfb35e64c7f9f5b7e1fb48d0c396c44f757349e5669e64a25d98806d642fc",
+      "bytes": 53564
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-ec181b795ac1fb5a50d700b6e996d745.woff2",
+      "sha256": "6b18e2adafaad34cf0544c53915d65af94806ab621f5de6a60f718ef60c9cb1e",
+      "bytes": 39516
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-ee8bae97908d5147b423f77ad0d3c1bb.woff2",
+      "sha256": "6ccb9581b563074b1e101d2f5ed1efe5c1c53e2406f23139543a139f81a4ae5f",
+      "bytes": 61720
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-f0f13b5c60e0af5553bd359f5513be1b.woff2",
+      "sha256": "75eac42c2d875a86029c0a684b728abb0dc8baa56e503aaaacb1c457f0a01aa6",
+      "bytes": 58780
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-f2b54d4e7be0eaefe1c2c56836fa5368.woff2",
+      "sha256": "da1a8fde33ea6a56d70b5c87b1a4030c3fe663772effcbe45019fde0b336d3dc",
+      "bytes": 55180
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-f56414bf9bced67990def8660e306759.woff2",
+      "sha256": "ffb6a7253b90f6f82b90619935ab41e063db09686921f6dace943f5ec183b16b",
+      "bytes": 69364
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-f5d079153c99a25b9be5b8583c4cc8a7.woff2",
+      "sha256": "b8ec5b4516ddc269a99f306b9d63ff0bdecd37a800736cd0eab28f254291b15e",
+      "bytes": 67660
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-f6032fc06eb20480f096199713f70885.woff2",
+      "sha256": "937b4d5222bb42c0e190a3f40a1aa9f984edcaa9e8d275e9d4bf1d88ef74754c",
+      "bytes": 84024
+    },
+    {
+      "path": "public/fonts/Xiaolai/Xiaolai-Regular-f8ee5d36068a42b51d0e4a1116cfcec1.woff2",
+      "sha256": "ae083037bfb691cf96205e109a287255f87a45a90848fe2a63cb0b3e7af3e904",
+      "bytes": 47276
+    },
+    {
+      "path": "scripts/build-meeting-broker.mjs",
+      "sha256": "ccab741a1ee0f5409873e864974197558d41b64947dbfccc7c20984e35f684a1",
+      "bytes": 1913
+    },
+    {
+      "path": "scripts/build-shared-storage.mjs",
+      "sha256": "63fb64989b9abe9fb69986e3e2d586a9420a89600de425e54ac9bfd9831a75e0",
+      "bytes": 578
+    },
+    {
+      "path": "scripts/dependency-compatibility.node-test.mjs",
+      "sha256": "09fe232f11bff0f216a3461812516ef33cf8fcbddb86e73595bf8b1f60641a24",
+      "bytes": 2144
+    },
+    {
+      "path": "scripts/start-whiteboard.ps1",
+      "sha256": "3c133a3b7154f4e6ca0fc32a6898b93283e4f2e18b93de494c278cd609770676",
+      "bytes": 2133
+    },
+    {
+      "path": "scripts/test-checkpoint-startup.mjs",
+      "sha256": "0b8d5ed9d0df5701b24a23979a8aed452dbf3f0e3a6339cfca83cd3c5b8b6eae",
+      "bytes": 1698
+    },
+    {
+      "path": "scripts/whiteboard-launcher.mjs",
+      "sha256": "f73cdac8f418d38d61af24fdcb168de366ca96cac18858a82d3f04eff471216b",
+      "bytes": 4806
+    },
+    {
+      "path": "scripts/whiteboard-launcher.node-test.mjs",
+      "sha256": "740416a913617986b78ddf58ca12f198e65e0e87878127c44a182066a96e6411",
+      "bytes": 3731
+    },
+    {
+      "path": "services/checkpoints/checkpointDrafts.mjs",
+      "sha256": "a1f934a6a353f460074ef9821556ef8849444c78bbdc58161fd7f68602839510",
+      "bytes": 3618
+    },
+    {
+      "path": "services/checkpoints/checkpointDrafts.node-test.mjs",
+      "sha256": "2709c5aeebbe877975d9c9522bb02abcc91b39dd6d2d3065cc26dea0f1837011",
+      "bytes": 8609
+    },
+    {
+      "path": "services/checkpoints/checkpointSessions.mjs",
+      "sha256": "e9135f1ce7069697c1af91cfea9c78327bc716e4d32d4d96c5f19972038c8c1f",
+      "bytes": 5656
+    },
+    {
+      "path": "services/checkpoints/checkpointSessions.node-test.mjs",
+      "sha256": "057c1a013c8ebde4d05b3a4e071ebc66efceef250072352a11274fdc33e17601",
+      "bytes": 8144
+    },
+    {
+      "path": "services/checkpoints/checkpointSidecar.mjs",
+      "sha256": "9ac2ae0d884cbb268acb8fb4d24ab71869a7134bdadf2f1929ed541680529b30",
+      "bytes": 15495
+    },
+    {
+      "path": "services/checkpoints/checkpointSidecar.node-test.mjs",
+      "sha256": "86952e11525606cbb198dacfbe1e0f2a72b4088f3ff2a435edf98da8e14634fa",
+      "bytes": 19820
+    },
+    {
+      "path": "services/checkpoints/checkpointVertical.node-test.mjs",
+      "sha256": "e0f6b5733a9d0083a43c0db9cef4e2d200e33dbc98236cbd0f071fc51e19face",
+      "bytes": 8679
+    },
+    {
+      "path": "services/checkpoints/cleanupImpact.mjs",
+      "sha256": "e0d03691186af6314df0efa02e45f4915ec2a520fc22906086708a0795fa198f",
+      "bytes": 6034
+    },
+    {
+      "path": "services/checkpoints/cleanupImpact.node-test.mjs",
+      "sha256": "709ce55ec73dc0d4a48cc7d42b2bb09160a9a305587059a43b7fa98ed76f8349",
+      "bytes": 4189
+    },
+    {
+      "path": "services/checkpoints/cleanupSuggestionState.mjs",
+      "sha256": "901926de7018663875262b71606525e795842f2b72da53bd927a414c1ff3676d",
+      "bytes": 5746
+    },
+    {
+      "path": "services/checkpoints/cleanupSuggestionState.node-test.mjs",
+      "sha256": "29700ed5beff6ad8cf0249bf622f2e7ca0fcfa0cac9012e10dcccb44711d32dc",
+      "bytes": 2103
+    },
+    {
+      "path": "services/checkpoints/cleanupSuggestions.mjs",
+      "sha256": "aba8c2370693dca93a9190e350da264cf842e9a049a4ffb717a5fb969e3e4c5d",
+      "bytes": 11515
+    },
+    {
+      "path": "services/checkpoints/cleanupSuggestions.node-test.mjs",
+      "sha256": "ed6b138f0d115080c70604bb5cfa3f33ef61558429a1dfeaed8176e2aedafe22",
+      "bytes": 7996
+    },
+    {
+      "path": "services/checkpoints/diskCheckpointStore.mjs",
+      "sha256": "096b6ae58ea5b12770f9373795b1ff43b8634a6fb3d895adca2425ab30262017",
+      "bytes": 31044
+    },
+    {
+      "path": "services/checkpoints/diskCheckpointStore.node-test.mjs",
+      "sha256": "1f0b41e18335fcd7d31cc50b32b4a8f9df92f7fd9344412327346681c28a89b8",
+      "bytes": 14925
+    },
+    {
+      "path": "services/checkpoints/diskFaults.node-test.mjs",
+      "sha256": "7c0a800626b553368fc96338635e7abe89da3b4c3b07c63ea868b68b5fc56bc3",
+      "bytes": 4233
+    },
+    {
+      "path": "services/checkpoints/diskPrimitives.mjs",
+      "sha256": "56285f8b5d40dc6643859279e4ff6e5a29225c88cf943760ed5d3edb368374ff",
+      "bytes": 2820
+    },
+    {
+      "path": "services/checkpoints/diskPrimitives.node-test.mjs",
+      "sha256": "7e820879a4c2601287683b48e97ef9448bb661fe0cd6087a84f73a5234e2c4f3",
+      "bytes": 1095
+    },
+    {
+      "path": "services/checkpoints/diskProcess.node-test.mjs",
+      "sha256": "d1aff479a8d2450b93d09392f93f553bc5ff3f08af7ea0ecd9e0661a74d4d44a",
+      "bytes": 5111
+    },
+    {
+      "path": "services/checkpoints/diskRecords.mjs",
+      "sha256": "efcb1e3e9fe760b4c087dc463d0c0ea2c921d686ff1e194082c1d3cb7c2f3537",
+      "bytes": 6925
+    },
+    {
+      "path": "services/checkpoints/diskUsage.mjs",
+      "sha256": "8d491a49a0d6392d857c0a91191004770d2dfeaaf44fcd61e45d2f0db1143177",
+      "bytes": 2682
+    },
+    {
+      "path": "services/checkpoints/diskUsage.node-test.mjs",
+      "sha256": "dd0554e54208aa6274725e8230f1db6ed20229490db714e0a42bd1589277b904",
+      "bytes": 1901
+    },
+    {
+      "path": "services/checkpoints/guardedFiles.mjs",
+      "sha256": "33ca048c923fa2a5eb6ce3f6538ceac4251bcf5715560c90b224b473c1d84281",
+      "bytes": 9860
+    },
+    {
+      "path": "services/checkpoints/guardedFiles.node-test.mjs",
+      "sha256": "f86eb1b8d21867485e9c0036cdcba42d01e10a7eb9be36d1c5d8ccd84a61577c",
+      "bytes": 3300
+    },
+    {
+      "path": "services/checkpoints/guardedRemoval.node-test.mjs",
+      "sha256": "e1f1cfa2e921d00326229a305ce84cfaa69ad9e9d5ae03686b5717216b93a280",
+      "bytes": 2569
+    },
+    {
+      "path": "services/checkpoints/projectIdentity.mjs",
+      "sha256": "63ca00fe120b9f932749eeeeb13107b4cc5c275c5e7b7f1f7935b67b69a1941b",
+      "bytes": 3621
+    },
+    {
+      "path": "services/checkpoints/projectIdentity.node-test.mjs",
+      "sha256": "98be356ad3f02a2ad264f384e26fc3e801806cf0ea67f653a8d548361cd55de9",
+      "bytes": 2324
+    },
+    {
+      "path": "services/checkpoints/projectRegistry.mjs",
+      "sha256": "d89a818ae4eea1fca6bf2d24588edf767c9ab3aa7cdde413594bce4172514862",
+      "bytes": 8340
+    },
+    {
+      "path": "services/checkpoints/projectRegistry.node-test.mjs",
+      "sha256": "1ee4bdf921bb9c95d96f8d929f4669ca296a4c231ff309b3d4729cfdb15e633f",
+      "bytes": 7593
+    },
+    {
+      "path": "services/checkpoints/purgeDiskStore.node-test.mjs",
+      "sha256": "bd49914ef3cf7366176d5d7cc7a9a3c28aeb0707950af291fb776fd19761299e",
+      "bytes": 22336
+    },
+    {
+      "path": "services/checkpoints/purgeGrant.mjs",
+      "sha256": "7378b020a7a9472e5834eaa2a36b0a534e41ec2548924f8f621f2864d2d9ffe2",
+      "bytes": 11641
+    },
+    {
+      "path": "services/checkpoints/purgeTransaction.mjs",
+      "sha256": "659d1e0617ab790a997f83d151b8957253a23417ede41df33cc83faec8ecfbe0",
+      "bytes": 2648
+    },
+    {
+      "path": "services/checkpoints/purgeTransaction.node-test.mjs",
+      "sha256": "250813689a9f52c47056f348272c41e49fa684a34d46d03fd21253ebf1eb6359",
+      "bytes": 1048
+    },
+    {
+      "path": "services/checkpoints/registeredProjectOverview.mjs",
+      "sha256": "2404afab352d2304b6688afe595d02a03f9b286774596276abf891fd57df9cf8",
+      "bytes": 5354
+    },
+    {
+      "path": "services/checkpoints/registeredProjectOverview.node-test.mjs",
+      "sha256": "77108d9269145d336a9a1b8909382ca4fedda436d9c191d7f8b9813493a2ae62",
+      "bytes": 5010
+    },
+    {
+      "path": "services/checkpoints/registryCoordinator.mjs",
+      "sha256": "b76f869b3ca404e16aff907943bed0f23439d7e98b2c60d83b004231899ebfb5",
+      "bytes": 5930
+    },
+    {
+      "path": "services/checkpoints/sharedCodec.node-test.mjs",
+      "sha256": "cf12fdd324ef22226fccb0f176eaa59010c24e8e6ac7ac0f69dc729d38b9d049",
+      "bytes": 521
+    },
+    {
+      "path": "services/checkpoints/sqliteWriterGate.mjs",
+      "sha256": "e43a5bedd1542d0bffc389e3049a59c40dd7b733e89b8cb32c2b11dfffb1e8da",
+      "bytes": 7112
+    },
+    {
+      "path": "services/checkpoints/sqliteWriterGate.node-test.mjs",
+      "sha256": "e70ddce0052c92a496fc89e973e011ede070e2de118f84b9385e535373421adf",
+      "bytes": 8846
+    },
+    {
+      "path": "services/checkpoints/sqliteWriterGate.process.node-test.mjs",
+      "sha256": "880c06f3d9fbaa36db9e5e6be9fcd9f75a66ff4fc697670deb96cf4d1bed211d",
+      "bytes": 3394
+    },
+    {
+      "path": "services/checkpoints/startCheckpointSidecar.mjs",
+      "sha256": "8586c54f4db0f74ac4703380ce124508481ec82bc8ac9b43fee28cc8439a3d33",
+      "bytes": 5089
+    },
+    {
+      "path": "services/checkpoints/startCheckpointSidecar.node-test.mjs",
+      "sha256": "8b9a289b6d60656d988a814664e09568b858dd6e8f056082fb19fd521a38aae7",
+      "bytes": 1517
+    },
+    {
+      "path": "services/checkpoints/test-support/checkpointCoordinatorProcess.mjs",
+      "sha256": "ff851e816495160519ecec0e85e8d23d4d8148f586aeb0a3bca6fc35b4a19e62",
+      "bytes": 577
+    },
+    {
+      "path": "services/checkpoints/test-support/diskFaultWorker.mjs",
+      "sha256": "378023a1f124a94d09776c7df4499d65225dc855ae322bb62b42aa447dc89e4d",
+      "bytes": 1179
+    },
+    {
+      "path": "services/checkpoints/test-support/diskFixture.mjs",
+      "sha256": "e95ec6812a6601cb9b622624149bf81b44f197bc406adab4365331a4f215f6c7",
+      "bytes": 4675
+    },
+    {
+      "path": "services/checkpoints/test-support/fixture.mjs",
+      "sha256": "c6ddc97d44cd31c5491cc74b44e29198ead1cf5cae80b1e19d705cfeba0dba18",
+      "bytes": 1625
+    },
+    {
+      "path": "services/checkpoints/test-support/projectPaths.mjs",
+      "sha256": "3c362fce04b92ded7351aa4a00ee8e5fc1c47b6a3e0e008d2a076181bf602cf7",
+      "bytes": 436
+    },
+    {
+      "path": "services/checkpoints/test-support/projectPaths.node-test.mjs",
+      "sha256": "b25629374e77d308fb1969774f4cf790964da61d7dc9e537919fb044ece75831",
+      "bytes": 902
+    },
+    {
+      "path": "services/checkpoints/test-support/registryProcess.mjs",
+      "sha256": "2471c88521b45dfede8bcf2700058360b0e7fd314a739aa59a14dbdd1110ae36",
+      "bytes": 986
+    },
+    {
+      "path": "services/checkpoints/test-support/writerChild.mjs",
+      "sha256": "2b472a697d70d6d686fdff5d821ff7a6dd4dca2fa9dbd649c7bb3a097a26bdbb",
+      "bytes": 1225
+    },
+    {
+      "path": "services/checkpoints/windowsMetadataProbe.mjs",
+      "sha256": "aef1fda18a048c60f3b01ccf79f945115178888511d09ea66b56224fd531c7ac",
+      "bytes": 3613
+    },
+    {
+      "path": "services/checkpoints/windowsMetadataProbe.node-test.mjs",
+      "sha256": "0798dd64dc97575fa6185909c72f98c0ffd2552cd6e981ba9912d99c39c32dbc",
+      "bytes": 1555
+    },
+    {
+      "path": "services/checkpoints/windowsMetadataProbe.protocol.node-test.mjs",
+      "sha256": "0b7bdcf20953887767a2f072f966a66cac495947c3785cba08e064fc4c8bcd34",
+      "bytes": 3437
+    },
+    {
+      "path": "services/checkpoints/windowsMetadataProbe.ps1",
+      "sha256": "649f7f8bf5b390294ff7250e148bddf4c84cc751bf69699dc36ffcae1e1419a3",
+      "bytes": 3483
+    },
+    {
+      "path": "services/meeting/browserChannel.mjs",
+      "sha256": "3d4acbe3ef2971bb00cae099ff66d126d89427dc6f4cf2fbb603845a025e9222",
+      "bytes": 9850
+    },
+    {
+      "path": "services/meeting/browserChannel.node-test.mjs",
+      "sha256": "cc4c05ed8be1436ef60d279371ec8a835990e23d762c33ad2d29b48300b97c1a",
+      "bytes": 10196
+    },
+    {
+      "path": "services/meeting/codexConsentRelay.mjs",
+      "sha256": "48b2f8ccb80626a24d0dcf08af5dd6f598d7d649e866e817940c7e5f99ccfeaa",
+      "bytes": 5529
+    },
+    {
+      "path": "services/meeting/codexConsentRelay.node-test.mjs",
+      "sha256": "0ace16f3c4176c6b8a41527785cba07b3b72b05d25acc09ea686bcf07b0a75a4",
+      "bytes": 7966
+    },
+    {
+      "path": "services/meeting/consentRelay.mjs",
+      "sha256": "6e32db0f3dfcb86fe2d68f80c7235b3e03a0ead13703c9d1690f8faa44435f92",
+      "bytes": 4028
+    },
+    {
+      "path": "services/meeting/consentRelay.node-test.mjs",
+      "sha256": "f144fda54db967dae590e41480792a3a0e5bd737f30865b23622baeea9fd5cc5",
+      "bytes": 5986
+    },
+    {
+      "path": "services/meeting/launchPolicy.mjs",
+      "sha256": "8dcc477513d62d26e278bc313b3052112212e13d074ea3de803c3d7694722b0f",
+      "bytes": 5873
+    },
+    {
+      "path": "services/meeting/launchPolicy.node-test.mjs",
+      "sha256": "4ddfb381a2f1b00bf9fe0ba8cb4e877ee4b4eae4bb90869bf32b5043bb3180cf",
+      "bytes": 4123
+    },
+    {
+      "path": "services/meeting/mcpServer.mjs",
+      "sha256": "c8b43f9bff908b9f9bcff8b03e7d0170315f707580747654e10c2978f1ff9f69",
+      "bytes": 52168
+    },
+    {
+      "path": "services/meeting/mcpServer.node-test.mjs",
+      "sha256": "a148b04b28db16cdf849d023f710a930e04351d43a716709341613e37aebd3c2",
+      "bytes": 23449
+    },
+    {
+      "path": "services/meeting/mcpServer.profile.node-test.mjs",
+      "sha256": "a229ac88875eab3d4bf029d5e5c6901ff5a035b76734ce19de1beba11ad5b487",
+      "bytes": 18789
+    },
+    {
+      "path": "services/meeting/mcpServer.stdio.node-test.mjs",
+      "sha256": "f0afb982823abb953929b03030023b55ac43cf6e4e6381f68d58733b64cc9932",
+      "bytes": 3159
+    },
+    {
+      "path": "services/meeting/notificationBudget.mjs",
+      "sha256": "c8d5707906a93e40729a2a62036ac32d5fd487701d37a2635a1ea4cbca7dfc34",
+      "bytes": 3150
+    },
+    {
+      "path": "services/meeting/notificationBudget.node-test.mjs",
+      "sha256": "b9f3c720a04ced9138e053aa8b922d19cfa5857f4fc30971787b24244242ce86",
+      "bytes": 1797
+    },
+    {
+      "path": "services/meeting/profileProof.mjs",
+      "sha256": "1686f19d8f20784998de0246f0fbf6fef27a0e9fcbab9bab1356dcbf6f82d121",
+      "bytes": 15442
+    },
+    {
+      "path": "services/meeting/profileProof.node-test.mjs",
+      "sha256": "37bd2a3887203a051bee70aded66b6498b0c633426d46ac13f903db655c718ac",
+      "bytes": 11998
+    },
+    {
+      "path": "services/meeting/requestRouter.mjs",
+      "sha256": "218f6fc88e85fb2e08f4ae5e489f617b9c30efdc929bda5c479d8a17eff7faf8",
+      "bytes": 14631
+    },
+    {
+      "path": "services/meeting/requestRouter.node-test.mjs",
+      "sha256": "42995719df15c637c1408b79f5de6fb504e4cf5991a8497083716ed6b2259394",
+      "bytes": 16676
+    },
+    {
+      "path": "services/meeting/sessionRegistry.mjs",
+      "sha256": "e7a97b12cac2b66d10796c32dc54073c7ef577bac149b6f1d33fa09a5246099d",
+      "bytes": 27658
+    },
+    {
+      "path": "services/meeting/sessionRegistry.node-test.mjs",
+      "sha256": "1d00752700a82a3b9e9fa0f2887411c571d0766c80051a01b450d3943d24a553",
+      "bytes": 35715
+    },
+    {
+      "path": "services/shared/sharedHttp.d.mts",
+      "sha256": "12b8bb2ed143eaae0a821bcad9505fd8d59deff7f62f65afc793e349742adb19",
+      "bytes": 98
+    },
+    {
+      "path": "services/shared/sharedHttp.mjs",
+      "sha256": "d4d73c55afada26c81af50fc474337e48d887f0811514eb981fc3e2cc11b6c43",
+      "bytes": 6452
+    },
+    {
+      "path": "services/shared/sharedHttp.test.ts",
+      "sha256": "da770924ceb7cc3c1c138ace2c03e7f2c43c6c3a069471aa6816d4842fc56006",
+      "bytes": 5120
+    },
+    {
+      "path": "services/shared/sharedStore.mjs",
+      "sha256": "34fda556cd6c965164af9764bcddd134a2b9c1abb8fc3a198a881d44131b1dee",
+      "bytes": 24924
+    },
+    {
+      "path": "services/shared/sharedStore.test.ts",
+      "sha256": "9f0b27cb6d9079cefdbd71f567272191cd86343d44a37e20e7dc9f9ab478b74c",
+      "bytes": 19523
+    },
+    {
+      "path": "src/App.test.tsx",
+      "sha256": "01cdcfa3a592a0f7f4a88ab188fb61f8faf4c2f18806da6dbf7313cddaf0ef90",
+      "bytes": 144276
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "7019547e393c305a077ab56dae9cfd9358a9aa8d110c573cfd40cd9c69ba94c3",
+      "bytes": 100322
+    },
+    {
+      "path": "src/App.undo.test.tsx",
+      "sha256": "e3dc157c47eec208b30da7b083ba910b1a724c3ab85384aed2aaa2b82a96cbf7",
+      "bytes": 8866
+    },
+    {
+      "path": "src/attachments/SourceCardPanel.test.tsx",
+      "sha256": "6872b3bc71ef45b4597ffbe7db623977e722a0e8fbfeff118213efcba40c68c2",
+      "bytes": 18473
+    },
+    {
+      "path": "src/attachments/SourceCardPanel.tsx",
+      "sha256": "537af218f1a2887023817c004ce181aea68ccbdbb3c42c65eeabf94832de4045",
+      "bytes": 8547
+    },
+    {
+      "path": "src/attachments/attachmentRepository.test.ts",
+      "sha256": "ca57b016fcb782a5efa83ca3f5fe0cb08a2d5e6cbbab9314ff22f5f373457b25",
+      "bytes": 5881
+    },
+    {
+      "path": "src/attachments/attachmentRepository.ts",
+      "sha256": "cdd28d190a88dc0905e9a078589a42125e1d68fc0af860e7cb9a6ce390d11d8a",
+      "bytes": 1003
+    },
+    {
+      "path": "src/attachments/attachmentTypes.test.ts",
+      "sha256": "032b730d2546e279b003e19d66ccb5706bccae2320e0063ecf3d60489a81c3e3",
+      "bytes": 1625
+    },
+    {
+      "path": "src/attachments/attachmentTypes.ts",
+      "sha256": "721414bc73e35c30653165fdd8598aa26c0f5e0a62227224c030c64798be81ee",
+      "bytes": 1499
+    },
+    {
+      "path": "src/attachments/generationAttachmentRepository.test.ts",
+      "sha256": "5da65e5bc3e89b7e2c9b0a8fdde764ba9d7884a68065bd50efd30d67bce23e4d",
+      "bytes": 7298
+    },
+    {
+      "path": "src/attachments/generationAttachmentRepository.ts",
+      "sha256": "6456b4e0ae11232e04f6e2363044ac960b9cfbd11c40eea5026ffcfeb105ea95",
+      "bytes": 868
+    },
+    {
+      "path": "src/attachments/importAttachment.test.ts",
+      "sha256": "bc688ba2b5733841c9d150480a9051691e16250476e65457746ad665f056cb9b",
+      "bytes": 14560
+    },
+    {
+      "path": "src/attachments/importAttachment.ts",
+      "sha256": "4ab82843320cb390dd09527ef9a064231f674799d9006a17c09f0488965b5607",
+      "bytes": 2287
+    },
+    {
+      "path": "src/attachments/indexedDbAttachmentRepository.ts",
+      "sha256": "abd521e6f5b524708e9f0a06360c5eaea3bb5ceae89f3dbe6d4d9374851d52a9",
+      "bytes": 3795
+    },
+    {
+      "path": "src/attachments/safeDisplayFileName.test.ts",
+      "sha256": "7783db468b60641fe466d3dcb5b074e3446f65f77c2aa69ab73dffe1be99f603",
+      "bytes": 1166
+    },
+    {
+      "path": "src/attachments/safeDisplayFileName.ts",
+      "sha256": "a02c02d40146fd131301933ef96ba27e13ce4ae0860187e81fbb990f618d7963",
+      "bytes": 729
+    },
+    {
+      "path": "src/attachments/sourceCardAcceptance.test.ts",
+      "sha256": "5a004729bebc2ebd4dd4fcd2beb479ff1bdeed424dfde71c3142e6fd3d4cb95e",
+      "bytes": 1068
+    },
+    {
+      "path": "src/board/autosaveController.test.ts",
+      "sha256": "4640e4327b1b9e4a0a23205dd3e92776ae425397bd95f5d20edb65c5510d6391",
+      "bytes": 32732
+    },
+    {
+      "path": "src/board/autosaveController.ts",
+      "sha256": "29a5c61809e4c8e67c10c9663f1a9a20a6ab65f64b8c55977703f77fa7cc52ec",
+      "bytes": 12171
+    },
+    {
+      "path": "src/board/boardPersistence.test.ts",
+      "sha256": "fd43b4e0b7942310ec8916e7f7a772dd56621ec035f98b457c8b8257e520aaa1",
+      "bytes": 24839
+    },
+    {
+      "path": "src/board/boardPersistence.ts",
+      "sha256": "bdf9a539a4f850b04d84452f9d1266d843b27d72bf6d30501eae3bbd3dc7e97a",
+      "bytes": 12141
+    },
+    {
+      "path": "src/board/boardStore.test.ts",
+      "sha256": "88a61ff580d8989b0ded49ce0a19d484eefe2379d67ff28834630b6a94662834",
+      "bytes": 17472
+    },
+    {
+      "path": "src/board/boardStore.ts",
+      "sha256": "e082130c89f4c04453713ae1baa75cacc67462bd42185a9effe5c8ea79313fa9",
+      "bytes": 8818
+    },
+    {
+      "path": "src/board/generationMigration.test.ts",
+      "sha256": "46ebd61e4b0a8142221d496a0804aab0a39c22768794bbfccfb6ca8b524317d7",
+      "bytes": 7555
+    },
+    {
+      "path": "src/board/generationMigration.ts",
+      "sha256": "d48a3ee68deae50a0522682cd1289399795790a5277acd5dadff23d7b6ae7a84",
+      "bytes": 2999
+    },
+    {
+      "path": "src/board/generationRepository.test.ts",
+      "sha256": "3ee5a47edbc4df47b9f566d67c471c7bc6ca631f6e65f2401b86802514f000ee",
+      "bytes": 22316
+    },
+    {
+      "path": "src/board/generationRepository.ts",
+      "sha256": "80a29d9cbfa4c775494c0efe20a2db838aba89a3aeeddb934bbc59108e6b317b",
+      "bytes": 17162
+    },
+    {
+      "path": "src/board/generationTypes.ts",
+      "sha256": "a8595f929c90676b855099199dfaef984255f1d4fe6a62426239ea5ad7e26a0c",
+      "bytes": 2565
+    },
+    {
+      "path": "src/board/generationWorkspaceRepository.test.ts",
+      "sha256": "b2fd00c50c98b5b7efdc8d2e8ee44a2b59e3d79e7951c7941cbf9fdea45c900e",
+      "bytes": 4518
+    },
+    {
+      "path": "src/board/generationWorkspaceRepository.ts",
+      "sha256": "a510068e6469d3185c83faf26d591177c4f88b4dcb743a1d0189ae4e56b9f065",
+      "bytes": 781
+    },
+    {
+      "path": "src/board/indexedDbGenerationRepository.test.ts",
+      "sha256": "ecb04aa1f2c21562d7bdb293e3686df46febbc5435f660ac819c43671cf7602b",
+      "bytes": 22941
+    },
+    {
+      "path": "src/board/indexedDbGenerationRepository.ts",
+      "sha256": "249f78faef9b4160c6f0564ca9e812077587eb8d27482a921bb7b4dc432f8011",
+      "bytes": 16513
+    },
+    {
+      "path": "src/board/indexedDbWorkspaceRepository.ts",
+      "sha256": "d95e03c66101187dce2d3ed58509db7286d21385642c6dd180421560298a8e81",
+      "bytes": 3750
+    },
+    {
+      "path": "src/board/tableData.ts",
+      "sha256": "253c7b278997cbe3691575a105b86622c32d8af4ed4248bd35fb043d0c06bb5c",
+      "bytes": 4112
+    },
+    {
+      "path": "src/board/tableStyle.test.ts",
+      "sha256": "5ad003bb49763ed0b8d6b063e66469c556aa233970a8af015e48c2bdaf20da8a",
+      "bytes": 2092
+    },
+    {
+      "path": "src/board/workspaceAcceptance.test.ts",
+      "sha256": "b3eb967f67ac051d2dc09bb9854e223e1914f203d9bee1d1954dcbd2caae4c6c",
+      "bytes": 54185
+    },
+    {
+      "path": "src/board/workspaceCodec.test.ts",
+      "sha256": "3625affffa85ffaff979ceb60d5228d711d9d27be73b8a4004b1a0c23c74950e",
+      "bytes": 35979
+    },
+    {
+      "path": "src/board/workspaceCodec.ts",
+      "sha256": "d32d71103255af83f47a0d851fa9d18f3fadcb33aaaaedbf9800652164fa5fe4",
+      "bytes": 35818
+    },
+    {
+      "path": "src/board/workspaceRecovery.test.ts",
+      "sha256": "ed5e0d545bf8e80a43eaaf3941b18066f02c38dc5bd76e83309f5dd56eb17f27",
+      "bytes": 9463
+    },
+    {
+      "path": "src/board/workspaceRecovery.ts",
+      "sha256": "c00f70146f961e2cf649843bafbc832b1b6f67bd005f0f75cec260a4b3ee3534",
+      "bytes": 4937
+    },
+    {
+      "path": "src/board/workspaceRepository.test.ts",
+      "sha256": "7fc78db755703ffbc9455f601b619665b477c0378b69ddbb9c50aa833ec75443",
+      "bytes": 13315
+    },
+    {
+      "path": "src/board/workspaceRepository.ts",
+      "sha256": "910ee8a2ccb425ff3af9a620da03d5cbec9463aa8b9d1b7076fbe502f7ea09b0",
+      "bytes": 1443
+    },
+    {
+      "path": "src/board/workspaceTypes.ts",
+      "sha256": "813fab8ab0b43c0935d82377139475353b4fa07861190daaa7f4d89d3cfff534",
+      "bytes": 2193
+    },
+    {
+      "path": "src/checkpoints/AutomaticCheckpointStatus.test.tsx",
+      "sha256": "a70514aacd55adabbe5392eb6a68a7e018ccc1cd3d56a8a03ae730214545c99a",
+      "bytes": 1323
+    },
+    {
+      "path": "src/checkpoints/AutomaticCheckpointStatus.tsx",
+      "sha256": "1878237cb2f691102e88e2e2e496ae751bbe40c5c39f94227c55c3066d9c0312",
+      "bytes": 1535
+    },
+    {
+      "path": "src/checkpoints/CheckpointConnectionPanel.test.tsx",
+      "sha256": "0ae7afe04732728e6102a8d8032b51a1aa3e2763dd5adbecc1402dea18947d79",
+      "bytes": 12789
+    },
+    {
+      "path": "src/checkpoints/CheckpointConnectionPanel.tsx",
+      "sha256": "0ff6cbb443e104f73762b257029f7df5f8e31ce181f7b9e0955b1d7b9d82eff7",
+      "bytes": 9140
+    },
+    {
+      "path": "src/checkpoints/CleanupSuggestionPanel.test.tsx",
+      "sha256": "261b4f95f005b1ddeca649349449b5ab653cff1611bc8451f2b45b977f6bdea3",
+      "bytes": 8052
+    },
+    {
+      "path": "src/checkpoints/CleanupSuggestionPanel.tsx",
+      "sha256": "141fb276874013e4a8c5076aa65ffdd8149a90a78032c03c59c825160615ee78",
+      "bytes": 5788
+    },
+    {
+      "path": "src/checkpoints/HistoryPanel.test.tsx",
+      "sha256": "a031b2e2c1fb18a0ef6b62a63e31dc01160ffa18592e9a9377cb2cdbbbf8ce6d",
+      "bytes": 8964
+    },
+    {
+      "path": "src/checkpoints/HistoryPanel.tsx",
+      "sha256": "c34f92940b487356f7f7d1f3535eaa27a1328730c3f2970105875c8471f8f13e",
+      "bytes": 11368
+    },
+    {
+      "path": "src/checkpoints/ProjectRegistryPanel.test.tsx",
+      "sha256": "ddc87df7ffd35087c800797c9570d77497f89834026b211d94ba61426a026fe0",
+      "bytes": 3712
+    },
+    {
+      "path": "src/checkpoints/ProjectRegistryPanel.tsx",
+      "sha256": "6f97a882075f5c558312855c538db7ad6619da1974474d937eeab50251009e8e",
+      "bytes": 4271
+    },
+    {
+      "path": "src/checkpoints/StorageUsagePanel.test.tsx",
+      "sha256": "e2b3f11b54bf8d28bc4c8db59c88df39cd3bbeef925c0c90cb5aa3e334d21fae",
+      "bytes": 3679
+    },
+    {
+      "path": "src/checkpoints/StorageUsagePanel.tsx",
+      "sha256": "7f345f7818d1d6f59fe7cb5373e766e40d3f2e70af28bd29c5bde89ef7a65fa8",
+      "bytes": 1726
+    },
+    {
+      "path": "src/checkpoints/automaticCheckpointPendingStore.test.ts",
+      "sha256": "e5815ef8d0a404054ff4677f7c0a902249594878e450d737719e39abb6496fd4",
+      "bytes": 1577
+    },
+    {
+      "path": "src/checkpoints/automaticCheckpointPendingStore.ts",
+      "sha256": "917a09b5d7fec59a95d2eef2734b42e065eefc0a9135d7f78c87a2dc541ccb81",
+      "bytes": 1921
+    },
+    {
+      "path": "src/checkpoints/automaticCheckpointScheduler.test.ts",
+      "sha256": "50ec387370164de34ca01787a2255365fe2d4e1182c506f14437c00d32b1fd6a",
+      "bytes": 8570
+    },
+    {
+      "path": "src/checkpoints/automaticCheckpointScheduler.ts",
+      "sha256": "25052326803217b8ca1896825d4c8edfe63f197b607c071f1c0dd72ff3b58805",
+      "bytes": 9557
+    },
+    {
+      "path": "src/checkpoints/checkpointClient.test.ts",
+      "sha256": "137dab0cf468a99a02c600d166801e60d35aaa439b3e834be44a0b5eb2288c19",
+      "bytes": 20335
+    },
+    {
+      "path": "src/checkpoints/checkpointClient.ts",
+      "sha256": "1f23979cf0966d4e1b77da440499dec4bbd09809365c99a425e5dea9656f00e2",
+      "bytes": 15689
+    },
+    {
+      "path": "src/checkpoints/checkpointCoordinator.test.ts",
+      "sha256": "40d87739f17423ba307938d7099aec035cf98409dadcea51e073dd49838e57a1",
+      "bytes": 15675
+    },
+    {
+      "path": "src/checkpoints/checkpointCoordinator.ts",
+      "sha256": "fd22b38cb77430e54e8cf74a92b1b7935ac023db433f6742515ea884e6ad03fe",
+      "bytes": 10694
+    },
+    {
+      "path": "src/checkpoints/checkpointEnvelope.test.ts",
+      "sha256": "eafc208cf558e2ab2e6b9bfd3cebd8703843721b2160ffadbebaf5c2af9ad898",
+      "bytes": 16310
+    },
+    {
+      "path": "src/checkpoints/checkpointEnvelope.ts",
+      "sha256": "a9a45be73e62d3ee316790e08b9ed7f790228e7cf6cae860483034338fd2c00c",
+      "bytes": 8670
+    },
+    {
+      "path": "src/checkpoints/checkpointEnvelopeTypes.ts",
+      "sha256": "5b4ecdf6df2fbbca150e3852ca4b037e89745ee2652b384ad876a80993cd94d9",
+      "bytes": 1865
+    },
+    {
+      "path": "src/checkpoints/checkpointMime.test.ts",
+      "sha256": "1fd814bbb111b930338ac3686f8fd5f1c9f56cc5ab7af262c0fdb08aee53cb50",
+      "bytes": 886
+    },
+    {
+      "path": "src/checkpoints/checkpointMime.ts",
+      "sha256": "552a487f80c684b19fe9f062ba96e019f8c5534e6a22523c327f11db4ee1bb3d",
+      "bytes": 388
+    },
+    {
+      "path": "src/checkpoints/checkpointPreview.test.ts",
+      "sha256": "8602fdab30d228eb77ba717513b6e2b5bb20de0939ab715ed3bb787703ac1424",
+      "bytes": 4852
+    },
+    {
+      "path": "src/checkpoints/checkpointPreview.ts",
+      "sha256": "69407e798b3767d2f6545ec3848763817605430446666e7b50c03ed49cd6f82a",
+      "bytes": 1792
+    },
+    {
+      "path": "src/checkpoints/checkpointSemanticState.test.ts",
+      "sha256": "9669a45fd606aae2010fa23791a9bc6898320503e37c178da3e8c33bc124aea3",
+      "bytes": 6065
+    },
+    {
+      "path": "src/checkpoints/checkpointSemanticState.ts",
+      "sha256": "2d2c05a9b7d45539b751b528fb8b8df47b1d2556d56b55992f0ef17fbe14fe29",
+      "bytes": 5186
+    },
+    {
+      "path": "src/checkpoints/checkpointSidecarProtocol.test.ts",
+      "sha256": "cd9df99bd23b91c0233092c7475fc1637311deeb53976bd5cdf0c78bd42f6396",
+      "bytes": 13361
+    },
+    {
+      "path": "src/checkpoints/checkpointSidecarProtocol.ts",
+      "sha256": "72116c787e7e0b67397b739119f76afdf33c4c77e84030da961dbd50a79f68d4",
+      "bytes": 22433
+    },
+    {
+      "path": "src/checkpoints/historyPolicyAcceptance.test.ts",
+      "sha256": "c56b00fc743f3aa7749c4db57b4e209f038cbefb64430e735916b3cadaf7cd48",
+      "bytes": 1585
+    },
+    {
+      "path": "src/checkpoints/historyPolicyTypes.test.ts",
+      "sha256": "be27d9245fca3c02fe987c53ca8c53921f3631b8ee584cbe8ff9468b64f6ea02",
+      "bytes": 1260
+    },
+    {
+      "path": "src/checkpoints/historyPolicyTypes.ts",
+      "sha256": "066ba2b9c4f1e8d8275dd71a3ed70ec7543172ba3f7d2067309e73908b1687b3",
+      "bytes": 1750
+    },
+    {
+      "path": "src/checkpoints/restoreCoordinator.test.ts",
+      "sha256": "b1c4d9f1f5624c2a2d2b0c34804bf904195050078a96a773f27f013914c6de52",
+      "bytes": 14926
+    },
+    {
+      "path": "src/checkpoints/restoreCoordinator.ts",
+      "sha256": "11377e21cc116672129f323f463aa6d27dc316e5d9905d659a89e6948a884745",
+      "bytes": 5857
+    },
+    {
+      "path": "src/checkpoints/retentionPolicy.test.ts",
+      "sha256": "0ca5c38e89769ac3db01bc1ff37f3b659c4053598c4492afa54b77c2f063af6b",
+      "bytes": 5309
+    },
+    {
+      "path": "src/checkpoints/retentionPolicy.ts",
+      "sha256": "775f0ad9ba7020c721593f22ab3025a1c560dca71cd1df3013bea99bab97cda0",
+      "bytes": 2670
+    },
+    {
+      "path": "src/checkpoints/returnAvailabilityRefresh.test.ts",
+      "sha256": "f98a23995ca8fa5963535b46c58e09dd7ce97a617a24175e92bae31cd580ee4e",
+      "bytes": 2825
+    },
+    {
+      "path": "src/checkpoints/returnAvailabilityRefresh.ts",
+      "sha256": "faaa552fef82d00a71d6fb19b620a4c279c9bdf6bf30c3f6512fa7ebbd5e454f",
+      "bytes": 964
+    },
+    {
+      "path": "src/checkpoints/storagePolicy.test.ts",
+      "sha256": "6fce864a64902f466165ad9e3db971972cc911e213287198629ec6265617dc54",
+      "bytes": 4960
+    },
+    {
+      "path": "src/checkpoints/storagePolicy.ts",
+      "sha256": "7e82b62b33fefd1fb84f38b427a5c9b2be0e1345b5dc83731fbe98c2ab4be0aa",
+      "bytes": 3700
+    },
+    {
+      "path": "src/checkpoints/storageUsageViewModel.test.ts",
+      "sha256": "683c7785889a2c2afd17adfeb1396f8c14421b8ed0f3056b33f39b0b32187a20",
+      "bytes": 5267
+    },
+    {
+      "path": "src/checkpoints/storageUsageViewModel.ts",
+      "sha256": "c1b622c1769353e31b55279a7822e3dcb9513ea264fce1d5dc4aea41f0084da7",
+      "bytes": 9461
+    },
+    {
+      "path": "src/diagnostics/DevelopmentDiagnosticsPanel.test.tsx",
+      "sha256": "e4b1dfb9ae6d885db07aee8a665bf55f6211abf20416a50d5fdcef7e561c3a4a",
+      "bytes": 15050
+    },
+    {
+      "path": "src/diagnostics/DevelopmentDiagnosticsPanel.tsx",
+      "sha256": "27245b1029247107df35d153385896b061ed8bfd0f61a35df4f1f1da88d34871",
+      "bytes": 9158
+    },
+    {
+      "path": "src/diagnostics/developmentDiagnostics.test.ts",
+      "sha256": "af305ab4daf30589d61903f8e03e6ada4c144610aad0187d00ad2bb71ca2cc75",
+      "bytes": 14814
+    },
+    {
+      "path": "src/diagnostics/developmentDiagnostics.ts",
+      "sha256": "3084bce4e6890f2c4d4fd91f2fc3ba844e460e4e4b1c8a2532c226caefa0f896",
+      "bytes": 15523
+    },
+    {
+      "path": "src/editor/ArrangeTools.test.tsx",
+      "sha256": "7cc95c8187af4c7a470b32d7eb51e87218c210a5f6c4755098a1ff5e2272130a",
+      "bytes": 2232
+    },
+    {
+      "path": "src/editor/ArrangeTools.tsx",
+      "sha256": "640fd7e96317201685fcfe629b91b34f57d986920f457a2d3c228f4bde0bf532",
+      "bytes": 4657
+    },
+    {
+      "path": "src/editor/ArrayArrange.test.tsx",
+      "sha256": "ec6bf46736c59c1400460995bcb243fb5e9d10eb1888530f93598d0e55cfcaf1",
+      "bytes": 2794
+    },
+    {
+      "path": "src/editor/ArrayArrange.tsx",
+      "sha256": "f4fd2dd504142b3ab9cac946878fcf08e3e23932b59257f8ea8261f4971db994",
+      "bytes": 6361
+    },
+    {
+      "path": "src/editor/CtrlSelection.test.tsx",
+      "sha256": "81453b6737925af7ebdad1ca1eed38babdf36c2379f42fa968d641b2bc891b1c",
+      "bytes": 3078
+    },
+    {
+      "path": "src/editor/CtrlSelection.tsx",
+      "sha256": "d7902b903d96104287968be211819573b83ab8c83c887b9e77d48145391bdfde",
+      "bytes": 2550
+    },
+    {
+      "path": "src/editor/DocumentAnchorControls.test.tsx",
+      "sha256": "fb66cd7cc2efac1bad2a358bf30fa6c79b7a5b2437f2f49f9e318a4f57265ba2",
+      "bytes": 2170
+    },
+    {
+      "path": "src/editor/DocumentAnchorControls.tsx",
+      "sha256": "a3e94db5e807bf9908e2538c2c08918f6d2dc41377a029c8b2168bd316de3d01",
+      "bytes": 5691
+    },
+    {
+      "path": "src/editor/EditorHelp.test.tsx",
+      "sha256": "a57622028a7e37d3a158a0fbfc65586ecdf11a511393bbf16e26a8729e89cab7",
+      "bytes": 3039
+    },
+    {
+      "path": "src/editor/EditorHelp.tsx",
+      "sha256": "01abf83533fe0af45f69efc421fe8981396633b6dc92e004b7860ed310169e31",
+      "bytes": 5733
+    },
+    {
+      "path": "src/editor/EditorLayout.test.tsx",
+      "sha256": "f16d24f4a53e669f7ad3e4a54d796f762440b92ca9eade20549aeb5850b4575f",
+      "bytes": 9488
+    },
+    {
+      "path": "src/editor/EditorLayout.tsx",
+      "sha256": "3cd36f7662ac28d6412187a961c3b51db6c443a3e41fa8fc7fabf8279fa90833",
+      "bytes": 12876
+    },
+    {
+      "path": "src/editor/EditorRibbon.test.tsx",
+      "sha256": "db5ddffead0f17f31fbcd6a9a6fb3b7c8bb9672d870cefa02ba5fc16ff2dc0e7",
+      "bytes": 23455
+    },
+    {
+      "path": "src/editor/EditorToolbar.css",
+      "sha256": "6a3bf125e9a241700cf4fc1d971e7ebff246f4a888cc1e6fe398fe315ce09885",
+      "bytes": 26536
+    },
+    {
+      "path": "src/editor/EditorToolbar.test.tsx",
+      "sha256": "499b4f8cb657deca0993be8c1aba8dc20347d58a17bae985eeda5c5fb24122e6",
+      "bytes": 6008
+    },
+    {
+      "path": "src/editor/EditorToolbar.tsx",
+      "sha256": "7c68f3de0a714b48d064ce5a364e26a14e16ede291c879955fb0e2458f97169c",
+      "bytes": 30098
+    },
+    {
+      "path": "src/editor/FlowConnect.test.tsx",
+      "sha256": "ee3827029e7f3b79395c3a5af556780abedeed134fab1ba2e37769c21ab8d204",
+      "bytes": 2373
+    },
+    {
+      "path": "src/editor/FlowConnect.tsx",
+      "sha256": "5266bcd01533ea98bcf6346bb63f08791352839955aced12145c124642ddb329",
+      "bytes": 5790
+    },
+    {
+      "path": "src/editor/FontControlLabels.test.tsx",
+      "sha256": "2f327d78f0590f45d859f73c8dba48f09ddbce954039d40738eb5da26529125d",
+      "bytes": 1639
+    },
+    {
+      "path": "src/editor/FontControlLabels.tsx",
+      "sha256": "ec37d3abba350f0c8248219a81157372872f321c4977f9768c29549631fa16f9",
+      "bytes": 1984
+    },
+    {
+      "path": "src/editor/HandPan.tsx",
+      "sha256": "bb526f776c71075d6a98b723c7f189daab04e3e1e0cc00b9cebc17bc87ecabdd",
+      "bytes": 2988
+    },
+    {
+      "path": "src/editor/HistoryControls.test.tsx",
+      "sha256": "689a9bef382cec7c18bfb42238698d813bbc3a4b26b5c0d678f42df96b3ea6fe",
+      "bytes": 3820
+    },
+    {
+      "path": "src/editor/HistoryControls.tsx",
+      "sha256": "cea033d55d1a83e9b02b08a54926f089928c8c11c04f45de10437b519b0425be",
+      "bytes": 8023
+    },
+    {
+      "path": "src/editor/ImageBatchSize.test.tsx",
+      "sha256": "e531f9b1141ce8fa28bbfeecc6515ddab4ce7c26207330d3c3caf2de12b7a942",
+      "bytes": 2934
+    },
+    {
+      "path": "src/editor/ImageBatchSize.tsx",
+      "sha256": "2393744862adaa77fe196855f1a4116e943870493afc9926b11ae7227c474e42",
+      "bytes": 7239
+    },
+    {
+      "path": "src/editor/MouseGuide.tsx",
+      "sha256": "6b6b745157ef75203173dede70d1ef75999a0deb50d96bd677d7da521f344bf8",
+      "bytes": 3813
+    },
+    {
+      "path": "src/editor/MousePreferences.test.tsx",
+      "sha256": "bb2ab105ab4873dd434c960cef95227d16ad03ac913bda0fe132472bf3367575",
+      "bytes": 1334
+    },
+    {
+      "path": "src/editor/MousePreferences.tsx",
+      "sha256": "569a6c993ea41680fe6db47ee43fedf6551ce013ab31868594d5401ec6fdda0c",
+      "bytes": 2423
+    },
+    {
+      "path": "src/editor/NumericFontSize.test.tsx",
+      "sha256": "aea35087007669f9d110e4394a7a7021c1508fac4aeb6e1f4d22692845ac0c92",
+      "bytes": 1035
+    },
+    {
+      "path": "src/editor/PdfCanvasControls.test.tsx",
+      "sha256": "2cebd43e40547a49d35516eb02710831f22d0356c6303f81f8c8a4872a5900de",
+      "bytes": 1951
+    },
+    {
+      "path": "src/editor/PdfCanvasControls.tsx",
+      "sha256": "5c6ade5e8258098128f24c64973e8381ad016edc143b61ffc757c6c005719af3",
+      "bytes": 5877
+    },
+    {
+      "path": "src/editor/PdfTextTools.css",
+      "sha256": "7dd690a28adfdc5a77de90ecffe7f611dce93d256a1ae83bbedf80184f927a92",
+      "bytes": 2338
+    },
+    {
+      "path": "src/editor/PdfTextTools.test.tsx",
+      "sha256": "1f2d6a6e3a50824f2ed48dd3025d7ba155892a5b3b9c95661347ce7827d2f5e4",
+      "bytes": 3655
+    },
+    {
+      "path": "src/editor/PdfTextTools.tsx",
+      "sha256": "2366936636ddf7f95a6748470f349265ed920dcc62001d3f979c3c303960e502",
+      "bytes": 5778
+    },
+    {
+      "path": "src/editor/RibbonGuide.css",
+      "sha256": "76e851b1b9c873f582248220d728e3f73f64b8bd01a3283268993cd2e28ff364",
+      "bytes": 3244
+    },
+    {
+      "path": "src/editor/RibbonGuide.test.tsx",
+      "sha256": "2f10569b698d357baa3a6320eb82977199ddad16d67a6ad1e5ada65822f152f4",
+      "bytes": 729
+    },
+    {
+      "path": "src/editor/RibbonGuide.tsx",
+      "sha256": "e4c10085b9602ec598dff89ccc36ef64492f3acf14ae1d1c57eb92c25f95c8c0",
+      "bytes": 15523
+    },
+    {
+      "path": "src/editor/SpreadsheetCanvas.css",
+      "sha256": "10f8c025932b31f4d5857c47e838ab88f27ebb3d6e8dec325e913c3f1d136273",
+      "bytes": 563
+    },
+    {
+      "path": "src/editor/SpreadsheetCanvas.test.tsx",
+      "sha256": "b2b05c43c42f5fbcb4f59dabe8f1ad67785dbbd23b73b32d814987651a8f29e1",
+      "bytes": 2199
+    },
+    {
+      "path": "src/editor/SpreadsheetCanvas.tsx",
+      "sha256": "9765a68bf40355a8c5c8274c43a15c24113378f30eaea31fffedcfaaa922759b",
+      "bytes": 9016
+    },
+    {
+      "path": "src/editor/TableAppearance.test.tsx",
+      "sha256": "81a2832027500c8a0bb64f98a6c3bf853c91ff367b5beec90d4a32b9c8536c38",
+      "bytes": 2840
+    },
+    {
+      "path": "src/editor/TableAppearance.tsx",
+      "sha256": "ecbb40bb4fb1a0185cddb64881aba25dc93245e2314ea367e62802193e0f593a",
+      "bytes": 6589
+    },
+    {
+      "path": "src/editor/TableCanvas.test.tsx",
+      "sha256": "afdb92926f6e1676114f6b12014c9142d1aa053c4a6387623d91a2f881a7db09",
+      "bytes": 6450
+    },
+    {
+      "path": "src/editor/TableCanvas.tsx",
+      "sha256": "e1d943ebe434a6259871ea8e9159313748c3d670ad258728f0c3654a48355326",
+      "bytes": 12366
+    },
+    {
+      "path": "src/editor/TableCommandIcon.tsx",
+      "sha256": "d5dc2f183bd5184fc656f8442c8624497305e6d41fd2c135a6ce4f7845487131",
+      "bytes": 1146
+    },
+    {
+      "path": "src/editor/TableGridEditor.test.tsx",
+      "sha256": "466dcc63bd58331e011f9d6334472f032a00926b1016638b04bd1bbe65cd7e7c",
+      "bytes": 4613
+    },
+    {
+      "path": "src/editor/TableGridEditor.tsx",
+      "sha256": "92f6772c53599f1ac267ba7f0419f8cc7868929f4d87a36a7c959ac73a39eab6",
+      "bytes": 10788
+    },
+    {
+      "path": "src/editor/TableInsertPicker.tsx",
+      "sha256": "8ef8b44729794136373aa83304758517b675404d626e4ff15712420445742d3a",
+      "bytes": 2624
+    },
+    {
+      "path": "src/editor/TableTools.test.tsx",
+      "sha256": "a07bcde198744b92131cd7b7bfaffbc9f45855a9625a39ba4e3a995e310f79fe",
+      "bytes": 5820
+    },
+    {
+      "path": "src/editor/TableTools.tsx",
+      "sha256": "7db1388db9cfb207eb6593b02242e090e9d1c29f8e458530ad21204119aa421e",
+      "bytes": 7397
+    },
+    {
+      "path": "src/editor/ToolIcon.tsx",
+      "sha256": "209807d01164ee8107c3a823260cc292292313d06e60aeb10df8892e3ca56fe5",
+      "bytes": 2041
+    },
+    {
+      "path": "src/editor/ToolbarDock.test.tsx",
+      "sha256": "45fe2475d3353ffa6679cae9658321aaefe6428ab7f2b50e51bc87a52263598b",
+      "bytes": 1647
+    },
+    {
+      "path": "src/editor/ToolbarDock.tsx",
+      "sha256": "6ebe2cf7e80598b4a86b915e9cf09f17caf004c03d9c9d687f300356d1042fcd",
+      "bytes": 5338
+    },
+    {
+      "path": "src/editor/ToolbarPages.drag.test.tsx",
+      "sha256": "d6ae99cbc5fffc1168f5f1cb6331b313d9adeb39749d91b743de54f23d52ab7b",
+      "bytes": 1378
+    },
+    {
+      "path": "src/editor/ToolbarPages.test.ts",
+      "sha256": "0690f62f7f33d1e9d94224fcfd2e97c33122a9fc804f0c64ea63df7665a79c42",
+      "bytes": 440
+    },
+    {
+      "path": "src/editor/ToolbarPages.tsx",
+      "sha256": "d4bc1508da3255bfb0c1daedd140b85e3a8af44d0b2790cfc1c79b3130fb63a2",
+      "bytes": 3903
+    },
+    {
+      "path": "src/editor/ToolbarSettings.tsx",
+      "sha256": "27f12085553b6d48d3b6c73b7b03d9a58a9a3feb2cfe665667e88b58b7fe5f56",
+      "bytes": 4654
+    },
+    {
+      "path": "src/editor/ToolbarToolGlyph.tsx",
+      "sha256": "c40d71ea559cf13b3298827dde06a05f7cdda89e0871332a20db0790d0d8d516",
+      "bytes": 1366
+    },
+    {
+      "path": "src/editor/TriangleDrawing.tsx",
+      "sha256": "5a7c9a908a1a156d99406d7e432dbfc4cb96f664feab33945d82d057a2ecdfcb",
+      "bytes": 3285
+    },
+    {
+      "path": "src/editor/UndoConflictDialog.test.tsx",
+      "sha256": "1612252a352f197b948c6bce57d1c41ed72cf2fe318ff15865bd9deb92c10ad1",
+      "bytes": 5784
+    },
+    {
+      "path": "src/editor/UndoConflictDialog.tsx",
+      "sha256": "91506fdac220aa2c043f397114cf4bfbcdaf328b707fcae4a342504514b584fc",
+      "bytes": 4013
+    },
+    {
+      "path": "src/editor/arrayPlan.test.ts",
+      "sha256": "e8e80f0312f445d7184e05d4ce9be0dabd30fe419b871f526b52c16337650e04",
+      "bytes": 1867
+    },
+    {
+      "path": "src/editor/arrayPlan.ts",
+      "sha256": "17f967506d9a954532764203e230467d86385e531a834acb575287622830a572",
+      "bytes": 3153
+    },
+    {
+      "path": "src/editor/canvasPan.test.tsx",
+      "sha256": "1667705732b4ac83892878873c11e7ecbcc2363a2bd6e5177a2ab7cd689a8cdb",
+      "bytes": 4390
+    },
+    {
+      "path": "src/editor/documentAnchor.test.ts",
+      "sha256": "ec964c6bc27a24172bf12018042cf86f8e0fd13ee2c7991eca84f2076e079449",
+      "bytes": 1975
+    },
+    {
+      "path": "src/editor/documentAnchor.ts",
+      "sha256": "21ecfd75816265a8a3e92af2e90988ffbb02cab6240716fd7367aca45d32f7c2",
+      "bytes": 2688
+    },
+    {
+      "path": "src/editor/documentAnchorNative.test.tsx",
+      "sha256": "947c60426772704367b5b16b3f28229223f31fb5945e73baac7c20c3cf1d01c5",
+      "bytes": 3818
+    },
+    {
+      "path": "src/editor/editorHistoryAdapter.test.ts",
+      "sha256": "2ebc2485db9936f5dd266336c65d3dfdee1edf1d4513b928269c1240561f969e",
+      "bytes": 14213
+    },
+    {
+      "path": "src/editor/editorHistoryAdapter.ts",
+      "sha256": "93eb101ed036775c07ac78f0ad8a92c27e20d446947c9124390769d7e26456cb",
+      "bytes": 8036
+    },
+    {
+      "path": "src/editor/editorHistoryTypes.ts",
+      "sha256": "03454bce07b7d9ffe4a48cc9b3e8726fff3d034f5b1e8ab5b251f519190cc314",
+      "bytes": 1639
+    },
+    {
+      "path": "src/editor/editorSession.test.ts",
+      "sha256": "9966c59736d6d61d51285bd25ca7508dc8bba88292f7f37da25b924b1fa14c7d",
+      "bytes": 7168
+    },
+    {
+      "path": "src/editor/editorSession.ts",
+      "sha256": "0efdd7bcf5f77ff0c805c464b38ee048fe9f02af3b6c87e117dd353815a61569",
+      "bytes": 5975
+    },
+    {
+      "path": "src/editor/flowPlan.test.ts",
+      "sha256": "6ef9444665309b424593b7ec50bda214575ce681d0f8d2547e47125908f8d0ac",
+      "bytes": 3265
+    },
+    {
+      "path": "src/editor/flowPlan.ts",
+      "sha256": "b8c8db31d31ae8bdd769eb7ba2df8de0e87a0206c64c93d6116375fa5a7ddd21",
+      "bytes": 2985
+    },
+    {
+      "path": "src/editor/historyImpact.ts",
+      "sha256": "ff1eb545735ddf7168a1bdc4d1e9491ed032bc194f25d0745e87c33a09e39b5e",
+      "bytes": 1119
+    },
+    {
+      "path": "src/editor/historyPresentation.ts",
+      "sha256": "e365032c529a475feb70f696b9f05441efe0c56b17a46efa23d845d5a94dc98a",
+      "bytes": 2779
+    },
+    {
+      "path": "src/editor/imageBatchSize.test.ts",
+      "sha256": "efe0c245c5f036d0a330d98e12a31c1ac50846f30bab47534f060cdf58cda2cb",
+      "bytes": 2115
+    },
+    {
+      "path": "src/editor/imageSizePlan.ts",
+      "sha256": "612c49231163a24fdf3bb54dfbad2789017a6ddd0e69fee3ab37eb1057267fd9",
+      "bytes": 2214
+    },
+    {
+      "path": "src/editor/insertPdfPage.test.ts",
+      "sha256": "54e95c08f76568c4a70b60821ac206e5eb3b2dec480d9c5c540092b3eb76ed21",
+      "bytes": 2779
+    },
+    {
+      "path": "src/editor/insertPdfPage.ts",
+      "sha256": "9218311386b999ed577fbe47fb187dea075a03b69eebe97502f6fadc6e3cdee5",
+      "bytes": 4600
+    },
+    {
+      "path": "src/editor/insertPdfText.ts",
+      "sha256": "92aef4aebe8c8ab35ce2b4ec6240706b316f7ef4527037b235a8d22ad102e147",
+      "bytes": 1357
+    },
+    {
+      "path": "src/editor/layoutPreferences.test.ts",
+      "sha256": "1205169d77d111b7ad388c6879981c9c19b6e63bea6e20d947aa7fc4769a1ce6",
+      "bytes": 1407
+    },
+    {
+      "path": "src/editor/layoutPreferences.ts",
+      "sha256": "c2a308dfd32a5007d1b8fb129fa4953257939f107199276fed50d7f5db28394b",
+      "bytes": 905
+    },
+    {
+      "path": "src/editor/nativeUiTranslations.test.ts",
+      "sha256": "c103444e0fcd13d9f2bc458721b386473e841f4d2ef55247fce3e46f1656df64",
+      "bytes": 697
+    },
+    {
+      "path": "src/editor/nativeUiTranslations.ts",
+      "sha256": "8985afa846e485ffab83f736516faaa50ac178b5c86384354af9baa63b75a97b",
+      "bytes": 1381
+    },
+    {
+      "path": "src/editor/pdfHistoryPersistence.test.tsx",
+      "sha256": "09e92559c0b8b1ffeece4ddafa193e910c7a4f05d9447ce7249c989231d97bf2",
+      "bytes": 8604
+    },
+    {
+      "path": "src/editor/pdfInteractionGeometry.test.ts",
+      "sha256": "be384e2c0522198b6f6f40e31d0dedf1191aad482426b4f9edbef82ff576f5dc",
+      "bytes": 960
+    },
+    {
+      "path": "src/editor/pdfInteractionGeometry.ts",
+      "sha256": "177e6e5d7f8ac874a7f1b8b948fe1269056a237bd8b05be83c56bbdc5b79d080",
+      "bytes": 661
+    },
+    {
+      "path": "src/editor/pdfPointerSelection.test.ts",
+      "sha256": "cd1f64cd85d523ff1e10dc87e88e4a0d0e20aaba9bf9ff4b637f2b6b696a32f1",
+      "bytes": 1821
+    },
+    {
+      "path": "src/editor/pdfPointerSelection.ts",
+      "sha256": "9ae64523ff46220bc97d2ef718ead1d75999b07f196c44c52b2cebd038d333e7",
+      "bytes": 2674
+    },
+    {
+      "path": "src/editor/sceneChangeKind.test.ts",
+      "sha256": "a76fb5b6cd9f8acf6b55a15c64c69484bb9dc1abc1ee87f4a9775d349974554d",
+      "bytes": 1311
+    },
+    {
+      "path": "src/editor/sceneChangeKind.ts",
+      "sha256": "fc2fd5848ca6902bc04ea7979f47c408d1682c948771006ff3cf9ffdf25d8d84",
+      "bytes": 2052
+    },
+    {
+      "path": "src/editor/spreadsheetElement.ts",
+      "sha256": "bd65e61e4cc6d5576754de4b430e7752495b3a329482c51baebabb3e5ed64bb0",
+      "bytes": 3096
+    },
+    {
+      "path": "src/editor/spreadsheetHistory.test.tsx",
+      "sha256": "a0c7cd841cda8ccbef6521f5f6ee6f9b8fa75eb417a01a630610c97842ad9ee0",
+      "bytes": 4763
+    },
+    {
+      "path": "src/editor/spreadsheetLayout.ts",
+      "sha256": "dbd38c14b5cc35318642a7f7c034ed1c2ac9391ffda34a1b613d77e1c447791a",
+      "bytes": 582
+    },
+    {
+      "path": "src/editor/spreadsheetRaster.test.ts",
+      "sha256": "7e1113abbb42ebb03439bdeafc13e2d53cd892639009bfeb761acf2c4727da27",
+      "bytes": 1438
+    },
+    {
+      "path": "src/editor/spreadsheetRaster.ts",
+      "sha256": "9441a6881024fc81ffdab1dd712e4be866b9c323dae925cca9fe6c166598ebbb",
+      "bytes": 1681
+    },
+    {
+      "path": "src/editor/tableFiles.test.ts",
+      "sha256": "0ba7c025f0906645fdc1d4d9f3bac87a7e7222b1dd031455f586eeafe1a749f4",
+      "bytes": 1572
+    },
+    {
+      "path": "src/editor/tableFiles.ts",
+      "sha256": "a21c43fde9f98fd8923f962459e7ca2930420aaca9db49e7b0ef910fcee1097e",
+      "bytes": 1523
+    },
+    {
+      "path": "src/editor/tableOperations.test.ts",
+      "sha256": "e685d1b378e2d117474f1bfbf09057cbf4e47aacae5cc7b8d257c38c2c7314bc",
+      "bytes": 1868
+    },
+    {
+      "path": "src/editor/tableOperations.ts",
+      "sha256": "c5a741567dcf7ff45f79da89c74248f566032f4bda0b82376d3bb5ba7459d581",
+      "bytes": 5792
+    },
+    {
+      "path": "src/editor/tablePlan.test.ts",
+      "sha256": "c5aa99f822d7a33e312c95ac3216f41ff5a61bf498b75306de29457491e97627",
+      "bytes": 1933
+    },
+    {
+      "path": "src/editor/tablePlan.ts",
+      "sha256": "f0340903bb5d0c287f3bbcf709b0ab0abb7d41fcdc72b30bc2eb5ad5811bb1ee",
+      "bytes": 5070
+    },
+    {
+      "path": "src/editor/tableRaster.ts",
+      "sha256": "13d647ad8a6e5b3c9c733c70fbafbfd1ed7665765aeae2b2364d91e3db9fd3a2",
+      "bytes": 2474
+    },
+    {
+      "path": "src/editor/toolbarGroups.test.ts",
+      "sha256": "01c93d0c539352cbb1dba2882ce21614ead9022955fd3ecc458dab3c8bc5c1e3",
+      "bytes": 3093
+    },
+    {
+      "path": "src/editor/toolbarGroups.ts",
+      "sha256": "7a1caf64c81dc993fd90487e7635ccdb3af34d75ce8aa656d007c4d38ebada30",
+      "bytes": 4053
+    },
+    {
+      "path": "src/editor/toolbarPreferences.test.ts",
+      "sha256": "6260962be9bda44d22cc264a321a57f0a6838e0775f57ea8ddee3df750e745ee",
+      "bytes": 1852
+    },
+    {
+      "path": "src/editor/toolbarPreferences.ts",
+      "sha256": "f1aaf389bb1d4c80acab4b3e31ac7107d295a8323bc58a40e3cf65638448ef72",
+      "bytes": 6271
+    },
+    {
+      "path": "src/editor/undoConflictController.test.ts",
+      "sha256": "33d557f8a6da8731336431d0aecd2f3d7223e09ec54b80a6fbd6a1a7fff232b6",
+      "bytes": 10372
+    },
+    {
+      "path": "src/editor/undoConflictController.ts",
+      "sha256": "4d6393112ba552634b714ac47e7375d9ce778857d1f2d106a0492d2a7845f176",
+      "bytes": 10520
+    },
+    {
+      "path": "src/excalidrawAssets.ts",
+      "sha256": "46798c291a346a840a89400e9f0a135b042cb57d0315199f6f53fc2fb4dd00e2",
+      "bytes": 251
+    },
+    {
+      "path": "src/main.test.tsx",
+      "sha256": "2119e9df752c2affc732f421cd72c77dd356073eecec1dbb0c1d641745061ddf",
+      "bytes": 1424
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "1e32ebb508baa2865d27f448a964b3d3c29b14da4f20d4cf17312412862d37a3",
+      "bytes": 3478
+    },
+    {
+      "path": "src/mcp/boardBridge.test.ts",
+      "sha256": "a3154ae67715cf00d24af64737a1cb18d7ae6533d1319bc49993ce709377db6c",
+      "bytes": 771
+    },
+    {
+      "path": "src/mcp/boardBridge.ts",
+      "sha256": "b24116d792bfb01d66f935e73162079690c7c4a7493f2e5b31f5b9b28688a5fb",
+      "bytes": 484
+    },
+    {
+      "path": "src/mcp/sourceCardBridge.test.ts",
+      "sha256": "6c2f148b1c61a7d7f2dcc141c1e916281e81f09cf05bba296d709d77558068ef",
+      "bytes": 8648
+    },
+    {
+      "path": "src/mcp/sourceCardBridge.ts",
+      "sha256": "6c1e29cda6779272024e2f06f42f798a922b61dfcb492e02b57578221086da6c",
+      "bytes": 3224
+    },
+    {
+      "path": "src/meeting/CollaborationPermissionInfo.tsx",
+      "sha256": "1f6152558d9c7bd02b567d175ee12953a5df6b96841bcd8c0cba33ab6ee88906",
+      "bytes": 995
+    },
+    {
+      "path": "src/meeting/MeetingPanel.test.tsx",
+      "sha256": "065bc3965c88dd2964f6723f52787ac6b9dd4d543c72cb263530d83733dc1a3b",
+      "bytes": 6018
+    },
+    {
+      "path": "src/meeting/MeetingPanel.tsx",
+      "sha256": "589b16fb3fa8b23a58dc7e900d371f3e6cef5d656b2ed70a7d331125ef6cdf21",
+      "bytes": 5843
+    },
+    {
+      "path": "src/meeting/MeetingUndoPanel.test.tsx",
+      "sha256": "1f7f723265d95b43bf451da8723fdb48dc790eb9aba1367c845170d62aeaf403",
+      "bytes": 2632
+    },
+    {
+      "path": "src/meeting/MeetingUndoPanel.tsx",
+      "sha256": "51f4bad81c56f91dd4b9fb8faf67a46753993fc0c41da0efc1f15e191f3ec3d6",
+      "bytes": 4561
+    },
+    {
+      "path": "src/meeting/RequestReviewButton.test.tsx",
+      "sha256": "07b0cb64d93271043df173f7e49aadcf8b3fd56c53258b3da0ad11eeb7741758",
+      "bytes": 1505
+    },
+    {
+      "path": "src/meeting/RequestReviewButton.tsx",
+      "sha256": "a8795c5ca951aa777d25f177769070e5f36505f399b9e8e5052c114230c00ca2",
+      "bytes": 1507
+    },
+    {
+      "path": "src/meeting/meetingAddController.test.ts",
+      "sha256": "0ee972897f1df7b87dc6640afc8f443e68aac796c720ae7d7ff977ba9309b2d3",
+      "bytes": 4847
+    },
+    {
+      "path": "src/meeting/meetingAddController.ts",
+      "sha256": "794454b995c41f148b60bb73e05b83eb18b2dcca3564d7a7ee0cbfe15155341d",
+      "bytes": 5273
+    },
+    {
+      "path": "src/meeting/meetingAddElements.test.ts",
+      "sha256": "9743e3aa232a39c362e5ff86f19c42b3eaf8855f42103c768709d56389743496",
+      "bytes": 6022
+    },
+    {
+      "path": "src/meeting/meetingAddElements.ts",
+      "sha256": "fd4aa77c814022fabc2b5e19ab37b362e6f6632cfa7f015b7581114ca5c0020a",
+      "bytes": 3334
+    },
+    {
+      "path": "src/meeting/meetingAddLedger.test.ts",
+      "sha256": "4d284b69eef84c1a5133548e3204e9df9ae9dcf75f2dc70809cba6bd87e83190",
+      "bytes": 1247
+    },
+    {
+      "path": "src/meeting/meetingAddLedger.ts",
+      "sha256": "a8bcd19574316594461446b8f70a65adbd1a8dca5c74b97d368af47530410e39",
+      "bytes": 2707
+    },
+    {
+      "path": "src/meeting/meetingAddMaterials.test.ts",
+      "sha256": "cd9e096425085979b9f05d31cb7c5a0bde0c869f8b77d05724784bb11bb66c26",
+      "bytes": 2483
+    },
+    {
+      "path": "src/meeting/meetingAddMaterials.ts",
+      "sha256": "fa95a36e4407c457d34646db5dda27248dc98a5bfe5e258fcfd177d90c6412f4",
+      "bytes": 5705
+    },
+    {
+      "path": "src/meeting/meetingAddRuntime.ts",
+      "sha256": "7250cedc164c65dd479ae6357d55d1bf76c99c3f4c7f4a410b124bb5f1843245",
+      "bytes": 7853
+    },
+    {
+      "path": "src/meeting/meetingAddTypes.test.ts",
+      "sha256": "4ab2d1ca74bb22acf65688030737c99f83733b1213f125ff11fc146f9a92caad",
+      "bytes": 5573
+    },
+    {
+      "path": "src/meeting/meetingAddTypes.ts",
+      "sha256": "36ef71adf381ac70c8e644fe33b063b142cfc192ba62f0e67dbd95182c55da02",
+      "bytes": 10996
+    },
+    {
+      "path": "src/meeting/meetingAdditionFence.test.ts",
+      "sha256": "d3ab9ff6404b160c7f47ac198814c88529a47785375ecb2abe30f9281cef718e",
+      "bytes": 3148
+    },
+    {
+      "path": "src/meeting/meetingAdditionFence.ts",
+      "sha256": "1b0329c35685b64420307249c28de5942aed7987f16fc5d84cf10adaf58f93df",
+      "bytes": 1891
+    },
+    {
+      "path": "src/meeting/meetingAdditionHost.test.ts",
+      "sha256": "4bc1c781a1243d39c6cd158596a166fba41b12939af75882345246fc2cc559eb",
+      "bytes": 3787
+    },
+    {
+      "path": "src/meeting/meetingBootstrap.test.ts",
+      "sha256": "fe78d34ffcd335a385a38b264faecaabfd5a6fbba4c26cb9805acc3b10c78f19",
+      "bytes": 1831
+    },
+    {
+      "path": "src/meeting/meetingBootstrap.ts",
+      "sha256": "c4dd0f07033e36c734043c96d3939b7af610cf549c14cbaa61a9015d3d62df88",
+      "bytes": 1609
+    },
+    {
+      "path": "src/meeting/meetingClient.integration.test.ts",
+      "sha256": "fb494f11fe051b8e8eac14aaf36c2b0f504f90a701c0f9a18737683dc9ea666b",
+      "bytes": 19652
+    },
+    {
+      "path": "src/meeting/meetingClient.test.ts",
+      "sha256": "099ed70a7484dfb368b620b1a19a43e0ba23fd964c5989f469bbd62a05d2b142",
+      "bytes": 76333
+    },
+    {
+      "path": "src/meeting/meetingClient.ts",
+      "sha256": "33a0a0e6e33f38472e9b3f6ed12a16e149e43cec749b9e5e0a469ac65292cc9a",
+      "bytes": 87488
+    },
+    {
+      "path": "src/meeting/meetingDocumentText.test.ts",
+      "sha256": "b3e2f2b606444746bb12749d63b74ff05fe1d666d311adf86bf69c49f08eca8c",
+      "bytes": 2842
+    },
+    {
+      "path": "src/meeting/meetingDocumentText.ts",
+      "sha256": "470cdebcee08d0ddd63995587ef450183bf018f87ceb3d4fed3c7a8bb8f03102",
+      "bytes": 2805
+    },
+    {
+      "path": "src/meeting/meetingIdentity.test.ts",
+      "sha256": "d19270abdab9a923f5e9ce094aefa7e70976ca9d1e3f7bf45c75141041cf44aa",
+      "bytes": 837
+    },
+    {
+      "path": "src/meeting/meetingIdentity.ts",
+      "sha256": "0038999820b8ac237826761a8d91808230e219b9164ce3374a8453979221627e",
+      "bytes": 2985
+    },
+    {
+      "path": "src/meeting/meetingModify.test.ts",
+      "sha256": "ef441dbecd1620395e7bb621df6e2e387eea9046d7a1917e7a451365ff7fe950",
+      "bytes": 1935
+    },
+    {
+      "path": "src/meeting/meetingModifyElements.test.ts",
+      "sha256": "89aeeb761a1e160c00308466a21d68f50128bba915e0343e8514af84a0da82f2",
+      "bytes": 2983
+    },
+    {
+      "path": "src/meeting/meetingModifyElements.ts",
+      "sha256": "31e75dd7372f8f573b84e80b68c15449ab4f2d159088ed6ab5ee5540a7ea93ff",
+      "bytes": 6486
+    },
+    {
+      "path": "src/meeting/meetingModifyRuntime.test.ts",
+      "sha256": "b37346b724dab266e84b384b3efc427a55e429113f62299dc3ed40cbb02cf14c",
+      "bytes": 5313
+    },
+    {
+      "path": "src/meeting/meetingModifyRuntime.ts",
+      "sha256": "60a31dd95bb4764ef8ac1f2c1efd2dc6dd8814310859b960ba6394803244ba9b",
+      "bytes": 7883
+    },
+    {
+      "path": "src/meeting/meetingModifyTypes.ts",
+      "sha256": "ca84f9b8e91d37bc730aa39efb79759b206148be6280fc8dce8e335c7e896bf0",
+      "bytes": 4562
+    },
+    {
+      "path": "src/meeting/meetingModifyWaiter.ts",
+      "sha256": "f2cb6912c26c45b4f31583ad1b5e523d59aab24bfacc46e2c79b43268eb793de",
+      "bytes": 1237
+    },
+    {
+      "path": "src/meeting/meetingProfile.test.ts",
+      "sha256": "9b94fac6c123352cd393eea06ef3cbc64edd964a8e968c8ff9a98ea4df702204",
+      "bytes": 2696
+    },
+    {
+      "path": "src/meeting/meetingProfile.ts",
+      "sha256": "84c443af5164c5dd60d1382bc0a779a48e820e09a1b12c1312fdd6aab1a0e406",
+      "bytes": 7973
+    },
+    {
+      "path": "src/meeting/meetingReadAssets.test.ts",
+      "sha256": "2ddf94c9ab080c74d243c46508845bd29407e48e30cd1e07bb2249f67cd6502e",
+      "bytes": 15396
+    },
+    {
+      "path": "src/meeting/meetingReadAssets.ts",
+      "sha256": "8c1a459853ac3c18ee8f5d28eee21abf3fdd8833f07fa8d848b20a6ba66b72eb",
+      "bytes": 15497
+    },
+    {
+      "path": "src/meeting/meetingReadDependencies.test.ts",
+      "sha256": "8108c9c4d40b95b84177cba8bf3809f5ffb01c9083dffa633d5433420eafe032",
+      "bytes": 21251
+    },
+    {
+      "path": "src/meeting/meetingReadDependencies.ts",
+      "sha256": "1767e4b2ad91175933fb57077981c723fe12195c25e198e08f035250355a0c5f",
+      "bytes": 18048
+    },
+    {
+      "path": "src/meeting/meetingReadHost.test.ts",
+      "sha256": "cd685e398302dc32c0898d33d6673fe3948e8aabc988954630d32ad81f1e96ff",
+      "bytes": 21763
+    },
+    {
+      "path": "src/meeting/meetingReadHost.ts",
+      "sha256": "ff877b8070fa22d29e66bd27d9df794ca9628d5e1e32b2b042aee26d444d009e",
+      "bytes": 32236
+    },
+    {
+      "path": "src/meeting/meetingReadLimits.test.ts",
+      "sha256": "0fa6004d8deee3176423d32c2f4e0adfe594fbb4afb553fd3c9202e5e0aceebe",
+      "bytes": 2155
+    },
+    {
+      "path": "src/meeting/meetingReadLimits.ts",
+      "sha256": "07beb97f96ff5c5aefa8a004c85a3fc9466fdb0d77e91c548a35102b13a8232c",
+      "bytes": 1966
+    },
+    {
+      "path": "src/meeting/meetingReadPagination.test.ts",
+      "sha256": "d9f4161aa3c17a7f9083b53d4354a1b5cf8dec6dbfaa7ca80ed6a99a7e01c62f",
+      "bytes": 10704
+    },
+    {
+      "path": "src/meeting/meetingReadPagination.ts",
+      "sha256": "a5ed1d4505ce9345f306e03ee796db8fa7fdbf2d3a88648b72bbb79d32c3be2c",
+      "bytes": 19884
+    },
+    {
+      "path": "src/meeting/meetingReadProjection.test.ts",
+      "sha256": "dc3404c64e0c351198566dc4750cb94c90eca3fec8ad177a8b7c4a95b094d918",
+      "bytes": 15071
+    },
+    {
+      "path": "src/meeting/meetingReadProjection.ts",
+      "sha256": "f640170c31887690d0e93a2272ef8ff2fce51f704b7e7df4afdeb36a0ed33863",
+      "bytes": 20146
+    },
+    {
+      "path": "src/meeting/meetingReadRenderer.svg-contract.test.ts",
+      "sha256": "28e378ffc960526c7e87ae0fc63829fd62a2904196ea99c0bb061a4849545793",
+      "bytes": 6541
+    },
+    {
+      "path": "src/meeting/meetingReadRenderer.test.ts",
+      "sha256": "fc71bd25b8437203d0ea369a1fba36d6f3576bef5fe7039e666f86bded6d6d8f",
+      "bytes": 18156
+    },
+    {
+      "path": "src/meeting/meetingReadRenderer.ts",
+      "sha256": "33287257ff1aef4ed16ec241aeaef3680fe85a37172d0f84509c11eca36f7ef6",
+      "bytes": 15915
+    },
+    {
+      "path": "src/meeting/meetingReadSession.test.ts",
+      "sha256": "f5271c7861a90a0abcc9d54da574d8fbfb34a27f1f831d6bad2380678341a1ae",
+      "bytes": 7870
+    },
+    {
+      "path": "src/meeting/meetingReadSession.ts",
+      "sha256": "8cdc86cdf0894b1621ee092ecefc4cdfcee37e673bbd7e7b4c48fbeefd48c3cd",
+      "bytes": 6786
+    },
+    {
+      "path": "src/meeting/meetingReadSnapshot.test.ts",
+      "sha256": "d633b8ba2c9cf50d76b18be07066e52c448604b94cc4024bbecf0a0e4133d035",
+      "bytes": 12469
+    },
+    {
+      "path": "src/meeting/meetingReadSnapshot.ts",
+      "sha256": "be58c2dc2f0a1964bab84a00ee50128426294cc2872bffc5cf12b60057e2b6cd",
+      "bytes": 20042
+    },
+    {
+      "path": "src/meeting/meetingReadTypes.test.ts",
+      "sha256": "e968faf4ddeab20c6f726ab52b49f09bf2a4852bd17f35b0d90ef974f13dc4c7",
+      "bytes": 8783
+    },
+    {
+      "path": "src/meeting/meetingReadTypes.ts",
+      "sha256": "e73f4d6f72aa7bc180b4e0c9d52e5ce964f4c69329800bc25d7810af50775c07",
+      "bytes": 20949
+    },
+    {
+      "path": "src/meeting/meetingResumeStore.test.ts",
+      "sha256": "ea4107bcbf9698cc07d27d9b26848d04794911a20784a73d6d8ad8a75a391f48",
+      "bytes": 4747
+    },
+    {
+      "path": "src/meeting/meetingResumeStore.ts",
+      "sha256": "c57d378b951d0864fc211f5ce5b9504b55912420a2ebc9fb3ac09f1d9d659075",
+      "bytes": 6599
+    },
+    {
+      "path": "src/meeting/meetingRouterContract.test.ts",
+      "sha256": "50729f952e2850cf55f2416558fe6605b08606c9173e372e85f34fccab213bf3",
+      "bytes": 3204
+    },
+    {
+      "path": "src/meeting/meetingTools.ts",
+      "sha256": "c5ece0fc94a040945e855cace7634161cd1659a9a36ef75fe900e1e002129939",
+      "bytes": 3364
+    },
+    {
+      "path": "src/meeting/meetingUndoJournal.test.ts",
+      "sha256": "b3f3eac815ae5f13bc6555b674a09da20700b9c6cdd72bb23501e3918ac5b8c2",
+      "bytes": 4718
+    },
+    {
+      "path": "src/meeting/meetingUndoJournal.ts",
+      "sha256": "d503bcaa69ff7139c23bc4bb2647fbef7997a04a4d35d973921fbbffde6be33d",
+      "bytes": 9953
+    },
+    {
+      "path": "src/meeting/meetingUndoRecorder.ts",
+      "sha256": "13d841c37030ac8477ad0aa22014aa4a018b9793a9f37c4acbf84dbe76b9ecfa",
+      "bytes": 1609
+    },
+    {
+      "path": "src/meeting/meetingUndoRuntime.test.ts",
+      "sha256": "0c9d395e022316f8cde89156f2c2a989e0e73af708de88e705d55e4b33441c6d",
+      "bytes": 4887
+    },
+    {
+      "path": "src/meeting/meetingUndoRuntime.ts",
+      "sha256": "378d3734508c644bf6d96730452d67b25fa22cccdc442f871d30183eaf8488c3",
+      "bytes": 5324
+    },
+    {
+      "path": "src/preview/PdfPreview.test.tsx",
+      "sha256": "7aac76c36768b65dad49f8c5fa911e493702e5192e35ec205aaec3b3a60e4c27",
+      "bytes": 1997
+    },
+    {
+      "path": "src/preview/PdfPreview.tsx",
+      "sha256": "076e8726df0d2edad304846f3984fa2386c98b0173cc2ebfc37ddbf54dbe301a",
+      "bytes": 3030
+    },
+    {
+      "path": "src/preview/PreviewPane.test.tsx",
+      "sha256": "098af477dd5500159c4e7674a78c17920e334e847b34ab9a516d69e91603832f",
+      "bytes": 1310
+    },
+    {
+      "path": "src/preview/PreviewPane.tsx",
+      "sha256": "ef6f09fc663c0cc6f00a7b7edf63f85f3237689abb0ec2cdd59cc299455f23c0",
+      "bytes": 1581
+    },
+    {
+      "path": "src/preview/contentClassifier.test.ts",
+      "sha256": "4af5b340f3f6c059e6d89345a8dc49bbcab42041414dd0010ddcca1ca2063c81",
+      "bytes": 5415
+    },
+    {
+      "path": "src/preview/contentClassifier.ts",
+      "sha256": "15c3c698a3f083074ce4adb4b5e6947d96811f15e1edb976d1deb5881e04428d",
+      "bytes": 5212
+    },
+    {
+      "path": "src/preview/documentFormat.ts",
+      "sha256": "7eecb749a8e24b403dde7eab19f9bbfcc60f72bb1dfcf2704aebc842ec96d3a1",
+      "bytes": 709
+    },
+    {
+      "path": "src/preview/documentRuntime.ts",
+      "sha256": "000b2914ecbc979aeb3d83d189aa8a72c5413b0fd9fe987e7a2b9a371793ba30",
+      "bytes": 448
+    },
+    {
+      "path": "src/preview/docxPagination.test.ts",
+      "sha256": "f1338d943b899c2ae72ca85e5182c90f516f0e6a0743218e1603309830a77cef",
+      "bytes": 1717
+    },
+    {
+      "path": "src/preview/docxPagination.ts",
+      "sha256": "5aa4903c093b1a2a8703c11df83ad69f6e06441cf998738d46a4e1f4b356547c",
+      "bytes": 3799
+    },
+    {
+      "path": "src/preview/imagePreviewAdapter.ts",
+      "sha256": "96c984d0e4a5568fb04093399f5d894922aa6ce8d56b6b6c49f13e3bbe61473c",
+      "bytes": 1070
+    },
+    {
+      "path": "src/preview/nativeAdapters.test.ts",
+      "sha256": "bf869558bd172ac2744882ed4eedf6b7946ea93fc462c075a60d4f77267fa20e",
+      "bytes": 10435
+    },
+    {
+      "path": "src/preview/officeFixtures.ts",
+      "sha256": "76b61e881815cf74e6b05e0807898da7fdf7f6b39a3e13bdf58022ee243cbba2",
+      "bytes": 3015
+    },
+    {
+      "path": "src/preview/officeGuard.worker.ts",
+      "sha256": "4fc453c3a31dc7702fe83b105ac8404725e56f9ad854ba4f18ef018161130dba",
+      "bytes": 417
+    },
+    {
+      "path": "src/preview/officePackage.test.ts",
+      "sha256": "61c50953d55dcd3eec55ff5714a53a944a3ba0772f7b620eadaae48e5902f96d",
+      "bytes": 3319
+    },
+    {
+      "path": "src/preview/officePackage.ts",
+      "sha256": "62b9e5a1abfd132cd04727ef7ff3642cf91187c45759b72fedc4750cbfa04728",
+      "bytes": 8278
+    },
+    {
+      "path": "src/preview/officeParser.test.ts",
+      "sha256": "d478eca005076b38ec335aad75cc4c189bf947524c14e86a4aca6cc44c47afab",
+      "bytes": 1689
+    },
+    {
+      "path": "src/preview/officePreviewAdapter.ts",
+      "sha256": "928acbb7af02c6ed466051c62e3adc8990b76b8ad7cd8fa75bd5aa6ad65972c2",
+      "bytes": 623
+    },
+    {
+      "path": "src/preview/officeRegistry.test.ts",
+      "sha256": "5114f7b1d88976cf8bdefd334d88a58edc81d392e3298e4d2a36afc3b692c626",
+      "bytes": 768
+    },
+    {
+      "path": "src/preview/officeRuntime.test.ts",
+      "sha256": "d3e77cfb37a2f56d3cd729af5395e372f5b2cdb64e7258ad3d1db6e1cd4f5519",
+      "bytes": 5094
+    },
+    {
+      "path": "src/preview/officeRuntime.ts",
+      "sha256": "6ef10b330cfe9111fc04eddd8cf5354dc12906ec70e46ce72d4c77ecff8078ea",
+      "bytes": 10219
+    },
+    {
+      "path": "src/preview/pdfLimits.ts",
+      "sha256": "f80d1884a9925139fb7fc81b5efdb9fc504b261fe5d334ec6e52e0f6216359b2",
+      "bytes": 1869
+    },
+    {
+      "path": "src/preview/pdfParser.test.ts",
+      "sha256": "0903162de1537cc25d621d7cd4e0149839eac86164eccf06e7090759fc904ab0",
+      "bytes": 2895
+    },
+    {
+      "path": "src/preview/pdfPreview.test.ts",
+      "sha256": "324969ea37491168cd794653fbbc771c4b92f59b7cd8207cfadb6fcbd056e916",
+      "bytes": 1941
+    },
+    {
+      "path": "src/preview/pdfPreviewAdapter.ts",
+      "sha256": "013826501609d6755a02acfbf7eab82e2b8fb7d3b2529fde44d72cbb049be97d",
+      "bytes": 527
+    },
+    {
+      "path": "src/preview/pdfRuntime.test.ts",
+      "sha256": "c07a3b69b4d0aeddf5507beb4bfbdcd73331181468def5ba2b385b6beb34f715",
+      "bytes": 3631
+    },
+    {
+      "path": "src/preview/pdfRuntime.ts",
+      "sha256": "1dac5aa137dc38b296d1478488706339b61d5bee0bebe4cdc938eb43c871a1be",
+      "bytes": 4860
+    },
+    {
+      "path": "src/preview/pdfText.test.ts",
+      "sha256": "f65096c1ce78e38c18b0d016b31d427c12cd22fd53cd7ad67da3a15ce5512729",
+      "bytes": 1068
+    },
+    {
+      "path": "src/preview/pdfText.ts",
+      "sha256": "d603ceea67f9f38ad82bf73bc6f43add38dc177dd60d4051b01fd7fbd5197907",
+      "bytes": 1266
+    },
+    {
+      "path": "src/preview/pdfTextLayer.ts",
+      "sha256": "c6e9a12e9658f1304a552a63857d83c0bfe6c6976b9d3ef4a9bcd0b2e9e5f65a",
+      "bytes": 462
+    },
+    {
+      "path": "src/preview/pptxFallback.test.ts",
+      "sha256": "bb4a059063ec3531b4be2c44f40f2e0f2e1be7d4449d8e5703d6b89ea4cf08e3",
+      "bytes": 3464
+    },
+    {
+      "path": "src/preview/pptxFallback.ts",
+      "sha256": "f8d9ec8d10d5204857cb2d584cf5322c8ccfcbcb933056eac5e43a668f0e2daf",
+      "bytes": 3323
+    },
+    {
+      "path": "src/preview/previewAcceptance.test.ts",
+      "sha256": "a5643fcbd424d8851e5d3dd28c75e843d55a338236f0a104e0edc6a6294793ec",
+      "bytes": 3262
+    },
+    {
+      "path": "src/preview/previewRegistry.test.ts",
+      "sha256": "45f3c3b6ee877d1f44ce8cf5ce7a6797166547182eaeb12add98630b394ef75e",
+      "bytes": 12242
+    },
+    {
+      "path": "src/preview/previewRegistry.ts",
+      "sha256": "4ffc38d5a389d712e846654c43b92f83f6c3f3e8a91cfd1b8bdc464bf7842dab",
+      "bytes": 6164
+    },
+    {
+      "path": "src/preview/previewTypes.test.ts",
+      "sha256": "6c2daefc3355ea5e9f101c7465b00ef95f032343d16ebaee03d1da7bc954bf64",
+      "bytes": 1864
+    },
+    {
+      "path": "src/preview/previewTypes.ts",
+      "sha256": "6cb1b5a282b1909ea051959fdd5fa609f573d3ab120277ade8f4a300c26792fa",
+      "bytes": 2139
+    },
+    {
+      "path": "src/preview/spreadsheet.test.ts",
+      "sha256": "db6ad11198e0a7f584088d796a1ad87eceb17845d674e3e5032e8417f4dc75a1",
+      "bytes": 3233
+    },
+    {
+      "path": "src/preview/spreadsheet.ts",
+      "sha256": "58a5596b8eb76de7e32dc3e8152535ca5960394f5e38c2f0e182bcddd6526f65",
+      "bytes": 3460
+    },
+    {
+      "path": "src/preview/spreadsheet.worker.ts",
+      "sha256": "d71494515cde5705bfe02b99e07c8912be046e41b70175625092a9a4cfc237b0",
+      "bytes": 343
+    },
+    {
+      "path": "src/preview/spreadsheetError.test.ts",
+      "sha256": "2e1f45fb87bb4344f0ff8392510b8688a916d7f5b7c6d322aa9168a66dd920c6",
+      "bytes": 589
+    },
+    {
+      "path": "src/preview/spreadsheetError.ts",
+      "sha256": "746b9bac9db0e3ba0b4e5d11a3d3daa008f2afdf51a1e9efeac2fbece2f2d207",
+      "bytes": 1235
+    },
+    {
+      "path": "src/preview/spreadsheetFormat.ts",
+      "sha256": "3fb38eb12fba889500a391ce37d6a7f36176c10af7d6cddac47e6eb8e891a4db",
+      "bytes": 241
+    },
+    {
+      "path": "src/preview/spreadsheetRuntime.test.ts",
+      "sha256": "0a1464a244595063d389e3293cac99f96e3c4431dc392b551af2393e828b1cc8",
+      "bytes": 989
+    },
+    {
+      "path": "src/preview/spreadsheetRuntime.ts",
+      "sha256": "5aae6abebf50c5776ff4ca0ebddf232fa086f1f24bac29c2d479b3c9222b00db",
+      "bytes": 1016
+    },
+    {
+      "path": "src/preview/textPreviewAdapter.ts",
+      "sha256": "268716c68b06a4a61c49eb3ef065d7c2694951f0800832edeef1fa43c1ca989a",
+      "bytes": 1406
+    },
+    {
+      "path": "src/shared/ProfileSettings.test.tsx",
+      "sha256": "0befc5c7fe47aad92ec0607a3355d2f623873827c15dfb45bdb7fa8184e946a5",
+      "bytes": 5118
+    },
+    {
+      "path": "src/shared/ProfileSettings.tsx",
+      "sha256": "182e223240351801dd6448111318ef1d02164dd94eccf15fdc431fca265c43e9",
+      "bytes": 5670
+    },
+    {
+      "path": "src/shared/SharedFileMenu.tsx",
+      "sha256": "e50529429ab2a08791fe4bc1c0b3d89f5cb971cdb94153049fcd1ef37f6a4946",
+      "bytes": 213
+    },
+    {
+      "path": "src/shared/SharedLibrary.test.tsx",
+      "sha256": "86038ad540ed8c25b7bcb78d4a575982946145e44d386c24eb7eec2ec952f3c6",
+      "bytes": 8315
+    },
+    {
+      "path": "src/shared/SharedLibrary.tsx",
+      "sha256": "acd2b9e864506c5e371b8f91ac5aee80fcf5e3a5603e9299abf564b4f384acba",
+      "bytes": 15471
+    },
+    {
+      "path": "src/shared/legacyImport.ts",
+      "sha256": "3adfa4061c698e41758f067fce29792e6a8e5e0bcc04034b2d7d6406b80a3bea",
+      "bytes": 4024
+    },
+    {
+      "path": "src/shared/libraryOrder.test.ts",
+      "sha256": "89df195de164edbbc2cec636af6b006410a3f65e4fe006e08d319cd160560cd0",
+      "bytes": 924
+    },
+    {
+      "path": "src/shared/libraryOrder.ts",
+      "sha256": "edef7173448038d48d439d44f00e07d811c1542f97a9c8e28df1333cc9130e86",
+      "bytes": 689
+    },
+    {
+      "path": "src/shared/personalProfile.test.ts",
+      "sha256": "caf169cbc97d35dd7318b47ec511457041c38b63941136f197bc5fac2dc38aeb",
+      "bytes": 1316
+    },
+    {
+      "path": "src/shared/personalProfile.ts",
+      "sha256": "c64f257f89839527df4fb0409748e4bf6bf4548336230a1a307b6cd409c4267c",
+      "bytes": 2041
+    },
+    {
+      "path": "src/shared/preferenceStorage.ts",
+      "sha256": "2af8fbcc11cc5cb92b1e86c792257d68c95ba391254fb0763213f1ee602d695f",
+      "bytes": 1092
+    },
+    {
+      "path": "src/shared/sharedClient.test.ts",
+      "sha256": "36aa5b5b29037d2c10f29bd3da3aff0a8978e3fa35bf22980d265301a5397208",
+      "bytes": 8480
+    },
+    {
+      "path": "src/shared/sharedClient.ts",
+      "sha256": "64e3d9d75db3a32430ed4af974a0aa95e511c4c05d22bd00e6239f3fcd326c04",
+      "bytes": 11262
+    },
+    {
+      "path": "src/shared/sharedLibrary.css",
+      "sha256": "a20924779d7cdb965a8ad0c9c3fcf390d0577b87a312f06d4fccd5393fc8f35c",
+      "bytes": 3170
+    },
+    {
+      "path": "src/shared/sharedProtocol.ts",
+      "sha256": "34fe9204235cec77cd9aa92e83f06c245addafc451c0df3701c28a7dc0ac7aae",
+      "bytes": 3720
+    },
+    {
+      "path": "src/styles.css",
+      "sha256": "f4347b9dbc940cdc8a08c8f07a5397eed0950c4b153a6e28c4dc48d942998ae8",
+      "bytes": 22256
+    },
+    {
+      "path": "src/test/setup.ts",
+      "sha256": "32d468695231404649428ccaf10ba6ad3886e95d1804816562e6219d1eb552e8",
+      "bytes": 1694
+    },
+    {
+      "path": "src/test/workspaceEncodingObserver.test.ts",
+      "sha256": "d5c5fce1236c1b266ab6c5f102ab1b1693b3f3e4dd41883798c9d22a0f2c3ed5",
+      "bytes": 4772
+    },
+    {
+      "path": "src/test/workspaceEncodingObserver.ts",
+      "sha256": "de34077f770a1c9d4ab6d747e122b192b1b62d186a97299a18e8300e913f0120",
+      "bytes": 1437
+    },
+    {
+      "path": "src/vite-env.d.ts",
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "bytes": 38
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "fe57591602171fccdf134c6e344eb449669fbe697607001db20696629988746e",
+      "bytes": 565
+    },
+    {
+      "path": "vendor/excalidraw/PUBLIC-REBUILD.md",
+      "sha256": "3d7245eefd33664bcf4fc4ce54221b8f334be775141b4324e56ca0f5149bd2e3",
+      "bytes": 5078
+    },
+    {
+      "path": "vendor/excalidraw/build-tools/package-lock.json",
+      "sha256": "3b2ff148b0602a4d7575b94bfd853d63a87f200a0bb20ee8e289fcfd8fe95e34",
+      "bytes": 47067
+    },
+    {
+      "path": "vendor/excalidraw/build-tools/package.json",
+      "sha256": "02839fa03906f524692c3879e8523661a70d53bd81fbb672499306450adec8d5",
+      "bytes": 294
+    },
+    {
+      "path": "vendor/excalidraw/excalidraw-0.18.1-public.20261121.tgz",
+      "sha256": "1e5ca7a6d9db862b0ab0af86aaa6cbe8f4f8b1ce5b8ca1e2c6a80f667460de94",
+      "bytes": 31301462
+    },
+    {
+      "path": "vendor/excalidraw/maintenance/NumericFontSize.tsx",
+      "sha256": "297c12df33ba98d779837707089321784a933064daec3561a1246e848256d920",
+      "bytes": 1524
+    },
+    {
+      "path": "vendor/excalidraw/maintenance/rebuild-package.mjs",
+      "sha256": "6a4ec84f5f33a6ec3ac59c518cd8e7c416ce1c156273a8e36f838fade23b98b2",
+      "bytes": 7723
+    },
+    {
+      "path": "vendor/excalidraw/maintenance/rebuild-package.test.mjs",
+      "sha256": "f18f8929e015e7f22d20a2336a8d24de2f0a7efacac5bf29ecdc0b879acb5450",
+      "bytes": 1292
+    },
+    {
+      "path": "vendor/excalidraw/public-source.json",
+      "sha256": "9945da697d643d2a47766128658175cca71b3bb13ad21049be6bd1f08f58643a",
+      "bytes": 5389
+    },
+    {
+      "path": "vendor/excalidraw/public-source.patch",
+      "sha256": "b2bef04e48f97c7610180fcce77decebd56cbd2e7a5e40f4085b68d33158fd95",
+      "bytes": 99767
+    },
+    {
+      "path": "vite.config.test.ts",
+      "sha256": "4c90b469317a750034f4dde294ed337749a16e7bf55246100f2e8f60e0334b32",
+      "bytes": 354
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "146a9de98d669b763281a514f1ccfd5f0ef9873859cfe6fd7c435dbf03f43aaa",
+      "bytes": 1182
+    },
+    {
+      "path": "開啟白板.cmd",
+      "sha256": "b1e9d9f6990695d325dc908e64da228cc0100460b6e75c968b118b9cac05878c",
+      "bytes": 482
+    }
+  ]
+}

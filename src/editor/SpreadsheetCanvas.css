@@ -1,0 +1,5 @@
+.spreadsheet-view{background:white;color:#172e3c;box-sizing:border-box;border:1px solid #c8d3dd;font-family:Arial,sans-serif;overflow:hidden}
+.spreadsheet-view header{height:38px;box-sizing:border-box;padding:6px 10px;display:flex;gap:12px;align-items:center;background:#eef4f8;font-size:13px}
+.spreadsheet-view header select{max-width:60%;font:inherit}
+.spreadsheet-scroll{overflow:auto;overscroll-behavior:contain;background:white}
+.spreadsheet-scroll [role=cell]{box-sizing:border-box;border:1px solid #dde2e7;padding:2px 4px;overflow:hidden;user-select:text}

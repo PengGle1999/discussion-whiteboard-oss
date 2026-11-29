@@ -1,0 +1,31 @@
+import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react'
+import {afterEach,expect,it,vi} from 'vitest'
+import {PdfPreview} from './PdfPreview'
+const mocks=vi.hoisted(()=>({open:vi.fn()}))
+vi.mock('./pdfRuntime',()=>({openPdf:mocks.open}))
+afterEach(()=>{cleanup();vi.restoreAllMocks();mocks.open.mockReset()})
+it('navigates pages, inserts the displayed page, and releases the preview on close',async()=>{
+ const close=vi.fn(),renderPage=vi.fn(async(page:number)=>({blob:new Blob(['png'],{type:'image/png'}),width:100,height:200,page}))
+ mocks.open.mockResolvedValue({pages:2,render:renderPage,close})
+ vi.spyOn(URL,'createObjectURL').mockReturnValue('blob:pdf-preview')
+ const revoke=vi.spyOn(URL,'revokeObjectURL').mockImplementation(()=>{})
+ const insert=vi.fn(async()=>{})
+ const view=render(<PdfPreview blob={new Blob(['%PDF-'])} fileName="test.pdf" onInsert={insert}/> )
+ await screen.findByRole('img',{name:'test.pdf 第 1 頁'})
+ expect(screen.getByRole('button',{name:'上一頁'})).toBeDisabled()
+ fireEvent.click(screen.getByRole('button',{name:'下一頁'}))
+ await screen.findByRole('img',{name:'test.pdf 第 2 頁'})
+ expect(screen.getByRole('button',{name:'下一頁'})).toBeDisabled()
+ fireEvent.click(screen.getByRole('button',{name:'將此頁加入畫布'}))
+ await waitFor(()=>expect(insert).toHaveBeenCalledWith(expect.objectContaining({page:2,width:100,height:200})))
+ await screen.findByText(/已將第 2 頁加入畫布/)
+ view.unmount()
+ expect(close).toHaveBeenCalled();expect(revoke).toHaveBeenCalledTimes(2)
+ expect(mocks.open.mock.calls[0][1].aborted).toBe(true)
+})
+it('shows a bounded parse error and never enables insertion',async()=>{
+ mocks.open.mockRejectedValue(new Error('pdf-password'))
+ render(<PdfPreview blob={new Blob(['%PDF-'])} fileName="locked.pdf" onInsert={vi.fn()}/> )
+ expect(await screen.findByRole('alert')).toHaveTextContent('需要密碼')
+ expect(screen.getByRole('button',{name:'將此頁加入畫布'})).toBeDisabled()
+})

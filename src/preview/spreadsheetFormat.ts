@@ -1,0 +1,1 @@
+export const isSpreadsheet=(file:{name?:string;fileName?:string;type?:string;mimeType?:string})=>/\.xlsx$/i.test(file.name??file.fileName??'')||(file.type??file.mimeType)==='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'

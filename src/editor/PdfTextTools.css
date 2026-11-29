@@ -1,0 +1,18 @@
+.pdf-text-panel{position:fixed;right:16px;bottom:16px;z-index:24;width:min(380px,calc(100vw - 32px));max-height:60vh;overflow:auto;padding:12px;background:white;border:1px solid #dbe1e8;border-radius:10px;box-shadow:0 4px 20px #172b4020;font:14px/1.5 system-ui;color:#263747}
+.pdf-text-panel header,.pdf-text-panel footer{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.pdf-text-panel button{padding:6px 10px;border:1px solid #dbe1e8;border-radius:6px;background:#f7f8fc;cursor:pointer}
+.pdf-text-panel button:disabled{opacity:.4;cursor:default}
+.pdf-text-panel textarea{box-sizing:border-box;width:100%;height:200px;max-height:35vh;margin:10px 0;resize:vertical;font:14px/1.5 system-ui}
+.pdf-text-clip{position:fixed;z-index:18;overflow:hidden;pointer-events:none}
+.pdf-text-overlay{position:absolute;pointer-events:auto;transform-origin:center;cursor:text;overflow:hidden;user-select:text}
+/* Scoped PDF.js TextLayer layout (pdfjs-dist, Apache-2.0). The visible PDF
+   stays the raster; only browser selection is painted on this transparent layer. */
+.pdf-selectable-text{position:absolute;inset:0;line-height:1;letter-spacing:normal;word-spacing:normal;text-align:initial;text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0;--total-scale-factor:1;--min-font-size:1;--text-scale-factor:calc(var(--total-scale-factor)*var(--min-font-size));--min-font-size-inv:calc(1/var(--min-font-size))}
+.pdf-selectable-text :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0;user-select:text}
+.pdf-selectable-text > :not(.markedContent),.pdf-selectable-text .markedContent span:not(.markedContent){z-index:1;--font-height:0;font-size:calc(var(--text-scale-factor)*var(--font-height));--scale-x:1;--rotate:0deg;transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv))}
+.pdf-selectable-text .markedContent{display:contents}
+.pdf-selectable-text ::selection{background:#6d88d480;color:transparent}
+.pdf-selectable-text{--scale-round-x:1px;--scale-round-y:1px}
+.pdf-selectable-text[data-main-rotation="90"]{transform:rotate(90deg) translateY(-100%)}
+.pdf-selectable-text[data-main-rotation="180"]{transform:rotate(180deg) translate(-100%,-100%)}
+.pdf-selectable-text[data-main-rotation="270"]{transform:rotate(270deg) translateX(-100%)}

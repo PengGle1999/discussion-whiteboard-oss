@@ -1,0 +1,27 @@
+# 安全回報 / Security reporting
+
+## 回報管道 / Reporting channel
+
+一般問題使用 Issues。漏洞使用 GitHub 的 **Security → Advisories → Report a vulnerability** 私密回報；公開倉庫建立後須由維護者確認此功能已啟用。若按鈕尚未提供，只在一般 Issue 詢問私密聯絡方式，不公開漏洞細節。
+Use Issues for ordinary problems. Report vulnerabilities privately through **Security → Advisories → Report a vulnerability**. This channel must be enabled and verified when the public repository is created. If unavailable, ask for a private contact route without posting vulnerability details.
+
+請提供受影響版本、重現條件、影響及合成範例。不要提供有效憑證、私人文件或其他人的資料。尚無回覆時限或付費獎勵承諾。
+Include affected versions, reproduction conditions, impact and synthetic examples. Do not send active credentials, private documents or other people's data. No response-time or bounty commitment is currently offered.
+
+## 支援範圍 / Support scope
+
+目前只有開發中的本機版本，尚無正式長期支援版本。不要把服務對外開放；不宣稱同帳號惡意程式隔離。維護者會依可重現證據處理，不以歷史測試取代當前安全評估。
+Only the local development version is maintained; there is no stable LTS release. Do not expose the service publicly. It does not provide isolation from malicious software running as the same OS user. Historical tests do not replace current security assessment.
+
+請只在自己的隔離資料與環境進行測試。授權撤銷不能收回已交付給 AI 的內容，也不能收回已送出的通知。
+Test only in your own isolated environment. Revocation cannot recall data already delivered to an AI or notifications already queued.
+
+See [data and safety](docs/data-and-safety.md). Update when supported versions, reporting channels or security boundaries change.
+
+## 公開準備中的相依通報 / Pre-publication dependency findings
+
+2026-11-21：應用與 Excalidraw 獨立建置工具的鎖檔掃描均為 **0 critical／0 high／0 moderate／0 low**。這是指定版本、指定日期的已知通報結果，不代表沒有未知漏洞，也不是安全認證。正式執行環境的套件未由候選驗證自動替換。
+On 2026-11-21, both the application and separate Excalidraw build-tool lockfiles reported **0 critical / 0 high / 0 moderate / 0 low** known advisories. This is a dated result for specific versions, not proof of no vulnerabilities or a security certification. Candidate validation did not replace the existing runtime installation.
+
+完整驗證範圍、歷史修補與未完成事項見 [相依與重建驗證](docs/security/publication-dependency-review.md)。
+See [publication candidate verification](docs/security/publication-dependency-review.md) for remediation, evidence and remaining limitations.

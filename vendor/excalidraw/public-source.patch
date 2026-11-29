@@ -1,0 +1,2873 @@
+--- a/packages/excalidraw/actions/actionHistory.tsx
++++ b/packages/excalidraw/actions/actionHistory.tsx
+@@ -6,9 +6,7 @@
+ import { HistoryChangedEvent } from "../history";
+ import type { AppClassProperties, AppState } from "../types";
+ import { KEYS, matchKey } from "../keys";
+-import { arrayToMap } from "../utils";
+ import { isWindows } from "../constants";
+-import type { SceneElementsMap } from "../element/types";
+ import type { Store } from "../store";
+ import { CaptureUpdateAction } from "../store";
+ import { useEmitter } from "../hooks/useEmitter";
+@@ -16,7 +14,7 @@
+ const executeHistoryAction = (
+   app: AppClassProperties,
+   appState: Readonly<AppState>,
+-  updater: () => [SceneElementsMap, AppState] | void,
++  direction: "undo" | "redo",
+ ): ActionResult => {
+   if (
+     !appState.multiElement &&
+@@ -27,19 +25,9 @@
+     !appState.selectionElement &&
+     !app.flowChartCreator.isCreatingChart
+   ) {
+-    const result = updater();
+-
+-    if (!result) {
+-      return { captureUpdate: CaptureUpdateAction.EVENTUALLY };
+-    }
+-
+-    const [nextElementsMap, nextAppState] = result;
+-    const nextElements = Array.from(nextElementsMap.values());
+-
+     return {
+-      appState: nextAppState,
+-      elements: nextElements,
+       captureUpdate: CaptureUpdateAction.NEVER,
++      historyDirection: direction,
+     };
+   }
+ 
+@@ -54,14 +42,8 @@
+   icon: UndoIcon,
+   trackEvent: { category: "history" },
+   viewMode: false,
+-  perform: (elements, appState, value, app) =>
+-    executeHistoryAction(app, appState, () =>
+-      history.undo(
+-        arrayToMap(elements) as SceneElementsMap, // TODO: #7348 refactor action manager to already include `SceneElementsMap`
+-        appState,
+-        store.snapshot,
+-      ),
+-    ),
++  perform: (_elements, appState, _value, app) =>
++    executeHistoryAction(app, appState, "undo"),
+   keyTest: (event) =>
+     event[KEYS.CTRL_OR_CMD] && matchKey(event, KEYS.Z) && !event.shiftKey,
+   PanelComponent: ({ updateData, data }) => {
+@@ -93,14 +75,8 @@
+   icon: RedoIcon,
+   trackEvent: { category: "history" },
+   viewMode: false,
+-  perform: (elements, appState, _, app) =>
+-    executeHistoryAction(app, appState, () =>
+-      history.redo(
+-        arrayToMap(elements) as SceneElementsMap, // TODO: #7348 refactor action manager to already include `SceneElementsMap`
+-        appState,
+-        store.snapshot,
+-      ),
+-    ),
++  perform: (_elements, appState, _value, app) =>
++    executeHistoryAction(app, appState, "redo"),
+   keyTest: (event) =>
+     (event[KEYS.CTRL_OR_CMD] && event.shiftKey && matchKey(event, KEYS.Z)) ||
+     (isWindows && event.ctrlKey && !event.shiftKey && matchKey(event, KEYS.Y)),
+--- a/packages/excalidraw/actions/actionProperties.tsx
++++ b/packages/excalidraw/actions/actionProperties.tsx
+@@ -640,6 +640,35 @@
+   ),
+ });
+ 
++// Mirrored verbatim into the vendored action by the font-live build driver.
++// Publish while the original selection exists; blur may occur after unmount.
++const NumericFontSize = ({value,onChange,label}:{value:number|null;onChange:(value:number)=>void;label:string}) => {
++  const [draft,setDraft]=useState(value===null?'':String(value))
++  const applied=useRef(value)
++  useEffect(()=>{applied.current=value;setDraft(value===null?'':String(value))},[value])
++  const change=(raw:string)=>{
++    setDraft(raw)
++    const next=Number(raw)
++    if(raw.trim()&&Number.isFinite(next)&&next>=1&&next<=512&&next!==applied.current){
++      applied.current=next
++      onChange(next)
++    }
++  }
++  const reset=()=>setDraft(applied.current===null?'':String(applied.current))
++  return <div style={{display:'flex',gap:4}}>
++    <input aria-label={label} type="number" min="1" max="512" step="1" value={draft} placeholder="—" style={{width:60,height:30}}
++      onChange={e=>change(e.target.value)} onBlur={reset} onKeyDown={e=>{
++        e.stopPropagation()
++        if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur()}
++        if(e.key==='Escape'){e.preventDefault();reset()}
++      }}/>
++    <select aria-label={label+' presets'} value="" style={{width:36,height:30}} onChange={e=>{if(e.target.value)change(e.target.value)}}>
++      <option value="">▾</option>{[8,10,12,14,16,18,20,24,28,32,36,48,64,72,96].map(n=><option key={n} value={n}>{n}</option>)}
++    </select>
++  </div>
++}
++
++
+ export const actionChangeFontSize = register({
+   name: "changeFontSize",
+   label: "labels.fontSize",
+@@ -650,34 +679,7 @@
+   PanelComponent: ({ elements, appState, updateData, app }) => (
+     <fieldset>
+       <legend>{t("labels.fontSize")}</legend>
+-      <ButtonIconSelect
+-        group="font-size"
+-        options={[
+-          {
+-            value: 16,
+-            text: t("labels.small"),
+-            icon: FontSizeSmallIcon,
+-            testId: "fontSize-small",
+-          },
+-          {
+-            value: 20,
+-            text: t("labels.medium"),
+-            icon: FontSizeMediumIcon,
+-            testId: "fontSize-medium",
+-          },
+-          {
+-            value: 28,
+-            text: t("labels.large"),
+-            icon: FontSizeLargeIcon,
+-            testId: "fontSize-large",
+-          },
+-          {
+-            value: 36,
+-            text: t("labels.veryLarge"),
+-            icon: FontSizeExtraLargeIcon,
+-            testId: "fontSize-veryLarge",
+-          },
+-        ]}
++      <NumericFontSize label={t("labels.fontSize")}
+         value={getFormValue(
+           elements,
+           appState,
+@@ -1775,3 +1777,4 @@
+     );
+   },
+ });
++
+--- a/packages/excalidraw/actions/types.ts
++++ b/packages/excalidraw/actions/types.ts
+@@ -11,6 +11,7 @@
+   UIAppState,
+ } from "../types";
+ import type { CaptureUpdateActionType } from "../store";
++import type { PreparedHistoryTransition } from "../history";
+ 
+ export type ActionSource =
+   | "ui"
+@@ -27,6 +28,10 @@
+       files?: BinaryFiles | null;
+       captureUpdate: CaptureUpdateActionType;
+       replaceFiles?: boolean;
++      /** Internal App-only handle. It never exposes the candidate delta. */
++      historyTransition?: PreparedHistoryTransition;
++      /** Native Undo/Redo request. The App prepares and owns its token. */
++      historyDirection?: "undo" | "redo";
+     }
+   | false;
+ 
+--- a/packages/excalidraw/change.ts
++++ b/packages/excalidraw/change.ts
+@@ -143,11 +143,11 @@
+   }));
+ 
+ /** Produces immutable, deterministic, discussable current-to-candidate data. */
+-export const calculateHistoryImpact = (
++export const calculateHistoryImpactFromObserved = (
+   beforeElements: ReadonlyMap<string, ExcalidrawElement>,
+   afterElements: ReadonlyMap<string, ExcalidrawElement>,
+-  beforeAppState: AppState,
+-  afterAppState: AppState,
++  beforeAppState: ObservedAppState,
++  afterAppState: ObservedAppState,
+ ): HistoryImpact => {
+   const ids = [...new Set([...beforeElements.keys(), ...afterElements.keys()])].sort();
+   const elements = ids.flatMap((id) => {
+@@ -167,11 +167,23 @@
+     return [Object.freeze({ id, kind, fields })];
+   });
+   const appState = impactFields(
+-    getObservedAppState(beforeAppState),
+-    getObservedAppState(afterAppState),
++    beforeAppState,
++    afterAppState,
+   );
+   return Object.freeze({ elements: Object.freeze(elements), appState });
+ };
++
++export const calculateHistoryImpact = (
++  beforeElements: ReadonlyMap<string, ExcalidrawElement>,
++  afterElements: ReadonlyMap<string, ExcalidrawElement>,
++  beforeAppState: AppState,
++  afterAppState: AppState,
++): HistoryImpact => calculateHistoryImpactFromObserved(
++  beforeElements,
++  afterElements,
++  getObservedAppState(beforeAppState),
++  getObservedAppState(afterAppState),
++);
+ 
+ /**
+  * Represents the difference between two objects of the same type.
+@@ -642,6 +654,19 @@
+ 
+   public isEmpty(): boolean {
+     return Delta.isEmpty(this.delta);
++  }
++
++  /** Selection is navigation, not an independently undoable document edit. */
++  public isSelectionOnly(): boolean {
++    const keys = [
++      ...Object.keys(this.delta.deleted),
++      ...Object.keys(this.delta.inserted),
++    ];
++    return keys.length > 0 && keys.every((key) =>
++      key === "selectedElementIds" ||
++      key === "selectedGroupIds" ||
++      key === "selectedLinearElementId"
++    );
+   }
+ 
+   /**
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -47,6 +47,7 @@
+   Action,
+   ActionExecutionContext,
+   ActionResult,
++  ActionSource,
+ } from "../actions/types";
+ import { trackEvent } from "../analytics";
+ import {
+@@ -197,6 +198,7 @@
+   MagicGenerationData,
+   ExcalidrawNonSelectionElement,
+   ExcalidrawArrowElement,
++  OrderedExcalidrawElement,
+ } from "../element/types";
+ import { getCenter, getDistance } from "../gesture";
+ import {
+@@ -209,6 +211,11 @@
+   selectGroupsForSelectedElements,
+ } from "../groups";
+ import { History } from "../history";
++import type { PreparedHistoryTransition } from "../history";
++import {
++  calculateHistoryImpact,
++  calculateHistoryImpactFromObserved,
++} from "../change";
+ import { defaultLang, getLanguage, languages, setLanguage, t } from "../i18n";
+ import {
+   CODES,
+@@ -235,6 +242,7 @@
+   RenderInteractiveSceneCallback,
+   ScrollBars,
+ } from "../scene/types";
++import type { SceneElementsMap } from "../element/types";
+ import { getStateForZoom } from "../scene/zoom";
+ import {
+   findShapeByKey,
+@@ -252,6 +260,7 @@
+   BinaryFileData,
+   DataURL,
+   ExcalidrawImperativeAPI,
++  HistoryRequestHandler,
+   BinaryFiles,
+   Gesture,
+   GestureEvent,
+@@ -266,6 +275,8 @@
+   CollaboratorPointer,
+   ToolType,
+   OnUserFollowedPayload,
++  PublicHistoryPreview,
++  HistoryCommittedSourceEvent,
+   UnsubscribeCallback,
+   EmbedsValidationStatus,
+   ElementsPendingErasure,
+@@ -419,7 +430,7 @@
+ import { ElementCanvasButton } from "./MagicButton";
+ import { MagicIcon, copyIcon, fullscreenIcon } from "./icons";
+ import FollowMode from "./FollowMode/FollowMode";
+-import { Store, CaptureUpdateAction } from "../store";
++import { Store, CaptureUpdateAction, normalizeHistorySource, getObservedAppState } from "../store";
+ import type { HistorySource } from "../store";
+ import { AnimationFrameHandler } from "../animation-frame-handler";
+ import { AnimatedTrail } from "../animated-trail";
+@@ -568,6 +579,60 @@
+   initialScale: null,
+ };
+ 
++type HostRenderBoundaryProps = {
++  children: React.ReactNode;
++  onError: (slot: string, error: Error, attempt: number) => void;
++  slot: string;
++};
++
++type HostRenderBoundaryState = {
++  attempt: number;
++  error: Error | null;
++};
++
++/**
++ * Limits recovery to an optional host-rendered subtree. Errors thrown by App's
++ * own render work occur above this boundary and intentionally remain outside
++ * this recovery contract.
++ */
++class HostRenderErrorBoundary extends React.Component<
++  HostRenderBoundaryProps,
++  HostRenderBoundaryState
++> {
++  state: HostRenderBoundaryState = { attempt: 0, error: null };
++
++  static getDerivedStateFromError(error: unknown): Partial<HostRenderBoundaryState> {
++    return {
++      error: error instanceof Error ? error : new Error(String(error)),
++    };
++  }
++
++  componentDidCatch(error: Error) {
++    const attempt = this.state.attempt + 1;
++    this.props.onError(this.props.slot, error, attempt);
++    if (attempt === 1) {
++      this.setState({ attempt, error: null });
++    }
++  }
++
++  componentDidUpdate(
++    _prevProps: HostRenderBoundaryProps,
++    prevState: HostRenderBoundaryState,
++  ) {
++    if (
++      prevState.error !== null &&
++      this.state.error === null &&
++      this.state.attempt !== 0
++    ) {
++      this.setState({ attempt: 0 });
++    }
++  }
++
++  render() {
++    return this.state.error ? null : this.props.children;
++  }
++}
++
+ class App extends React.Component<AppProps, AppState> {
+   canvas: AppClassProperties["canvas"];
+   interactiveCanvas: AppClassProperties["interactiveCanvas"] = null;
+@@ -589,6 +654,37 @@
+   public id: string;
+   private store: Store;
+   private history: History;
++  private committedViewRevision = 0;
++  private committedSceneNonce: number | undefined;
++  private committedReactState: AppState | null = null;
++  private committedView!: Readonly<{
++    elements: readonly OrderedExcalidrawElement[];
++    appState: Readonly<AppState>;
++    files: BinaryFiles;
++  }>;
++  private isPublishingCommittedView = false;
++  private isCommittedViewPresentationPending = false;
++  private lastNotifiedCommittedViewRevision = -1;
++  private historySessionId = crypto.randomUUID();
++  private historyCommitSequence = 0;
++  private historyEntrySequences = new Map<string, number>();
++  private publicHistoryPreviews = new WeakMap<object, PublicHistoryPreview>();
++  private publicHistoryPrepared = new WeakMap<object, PreparedHistoryTransition>();
++  private publicHistoryRequestHandler: HistoryRequestHandler | null = null;
++  private isDispatchingHistoryRequest = false;
++  private requiresHistoryRequestHandler = false;
++  private historySourceCoverageComplete = true;
++  private pendingCommittedSourceEvents: HistoryCommittedSourceEvent[] = [];
++  private editorRenderFailure: {
++    attempt: number;
++    error: Error;
++    retryScheduled: boolean;
++  } | null = null;
++  private editorRenderRecovered = false;
++  private editorListenersSuspended = false;
++  private hostRenderFailures = new Map<string, {
++    count: number; retryScheduled: boolean; suppressed: boolean;
++  }>();
+   public excalidrawContainerValue: {
+     container: HTMLDivElement | null;
+     id: string;
+@@ -651,6 +747,9 @@
+       appState: AppState,
+       files: BinaryFiles,
+     ]
++  >();
++  private onHistoryCommittedEmitter = new Emitter<
++    [HistoryCommittedSourceEvent]
+   >();
+ 
+   onPointerDownEmitter = new Emitter<
+@@ -713,6 +812,8 @@
+       this,
+     );
+     this.scene = new Scene();
++    this.committedView = this.prepareCommittedView([], this.state);
++    this.committedReactState = this.state;
+ 
+     this.canvas = document.createElement("canvas");
+     this.rc = rough.canvas(this.canvas);
+@@ -720,7 +821,7 @@
+     this.visibleElements = [];
+ 
+     this.store = new Store();
+-    this.history = new History();
++    this.history = new History({ getRevision: () => this.committedViewRevision });
+ 
+     if (excalidrawAPI) {
+       const api: ExcalidrawImperativeAPI = {
+@@ -728,14 +829,21 @@
+         updateLibrary: this.library.updateLibrary,
+         addFiles: this.addFiles,
+         resetScene: this.resetScene,
+-        getSceneElementsIncludingDeleted: this.getSceneElementsIncludingDeleted,
++        getSceneElementsIncludingDeleted: () => structuredClone(this.committedView.elements),
+         history: {
+           clear: this.resetHistory,
++          inspect: this.inspectPublicHistory,
++          prepare: this.preparePublicHistoryTransition,
++          cancel: this.cancelPublicHistoryTransition,
++          commit: this.commitPublicHistoryTransition,
++          onCommitted: (callback) => this.onHistoryCommittedEmitter.on(callback),
++          onRequest: this.setPublicHistoryRequestHandler,
++          getCursor: this.getHistorySourceCursor,
+         },
+         scrollToContent: this.scrollToContent,
+-        getSceneElements: this.getSceneElements,
+-        getAppState: () => this.state,
+-        getFiles: () => this.files,
++        getSceneElements: () => structuredClone(this.committedView.elements.filter((element) => !element.isDeleted)),
++        getAppState: () => ({ ...this.committedView.appState }),
++        getFiles: () => ({ ...this.committedView.files }),
+         getName: this.getName,
+         registerAction: (action: Action) => {
+           this.actionManager.registerAction(action);
+@@ -743,7 +851,7 @@
+         refresh: this.refresh,
+         setToast: this.setToast,
+         id: this.id,
+-        setActiveTool: this.setActiveTool,
++        setActiveTool: (tool) => this.setActiveTool(tool, "api"),
+         setCursor: this.setCursor,
+         resetCursor: this.resetCursor,
+         updateFrameRendering: this.updateFrameRendering,
+@@ -767,7 +875,8 @@
+     };
+ 
+     this.fonts = new Fonts(this.scene);
+-    this.history = new History();
++    this.history = new History({ getRevision: () => this.committedViewRevision });
++    this.store.attachHistory(this.history);
+ 
+     this.actionManager.registerAll(actions);
+     this.actionManager.registerAction(
+@@ -1508,13 +1617,349 @@
+       event.type === "pointerenter" ? "none" : "auto";
+   }
+ 
++  private snapshotCommittedAppState(appState: AppState): Readonly<AppState> {
++    return Object.freeze({
++      ...appState,
++      activeTool: Object.freeze({ ...appState.activeTool }),
++      selectedElementIds: Object.freeze({ ...appState.selectedElementIds }),
++      selectedGroupIds: Object.freeze({ ...appState.selectedGroupIds }),
++      zoom: Object.freeze({ ...appState.zoom }),
++      collaborators: new Map(appState.collaborators),
++    });
++  }
++
++  private prepareCommittedView(
++    elements: readonly OrderedExcalidrawElement[],
++    appState: AppState,
++    forceElementSnapshot = false,
++  ) {
++    const elementSnapshot = !forceElementSnapshot && this.committedView &&
++      this.committedSceneNonce === this.scene.getSceneNonce()
++      ? this.committedView.elements
++      : Object.freeze(structuredClone(elements));
++    return Object.freeze({
++      elements: elementSnapshot,
++      appState: this.snapshotCommittedAppState(appState),
++      files: Object.freeze({ ...this.files }),
++    });
++  }
++
++  private publishPreparedCommittedView(prepared: typeof this.committedView) {
++    this.committedView = prepared;
++    this.committedSceneNonce = this.scene.getSceneNonce();
++    this.committedViewRevision++;
++  }
++
++  private queueCommittedSourceEvent(input: Readonly<{
++    kind: "entry";
++    entryId: string;
++    source: HistorySource;
++    impact: ReturnType<typeof calculateHistoryImpact>;
++  }> | Readonly<{
++    kind: "external";
++    source: HistorySource;
++    impact: ReturnType<typeof calculateHistoryImpact>;
++  }>) {
++    if (!input.impact.elements.length && !input.impact.appState.length) {
++      return;
++    }
++    if (this.pendingCommittedSourceEvents.length >= 64) {
++      // Keep the queue bounded without reporting a committed mutation as failed.
++      // Consumers see a sequence gap and must degrade coverage to unknown.
++      this.pendingCommittedSourceEvents.shift();
++      this.historySourceCoverageComplete = false;
++    }
++    const sequence = ++this.historyCommitSequence;
++    if (input.kind === "entry") {
++      const reachableEntryIds = new Set(this.history.getReachableEntryIds());
++      for (const entryId of this.historyEntrySequences.keys()) {
++        if (!reachableEntryIds.has(entryId)) {
++          this.historyEntrySequences.delete(entryId);
++        }
++      }
++      this.historyEntrySequences.set(input.entryId, sequence);
++    }
++    const common = Object.freeze({
++      eventId: `${this.historySessionId}:${sequence}`,
++      sessionId: this.historySessionId,
++      sequence,
++      source: normalizeHistorySource(input.source),
++      impact: input.impact,
++      impactDigest: JSON.stringify(input.impact),
++    });
++    const event: HistoryCommittedSourceEvent = input.kind === "entry"
++      ? Object.freeze({
++          ...common,
++          kind: "entry",
++          entryId: input.entryId,
++        })
++      : Object.freeze({
++          ...common,
++          kind: "external",
++        });
++    this.pendingCommittedSourceEvents.push(event);
++    if (input.kind === "external" && input.source.actor !== "human") {
++      this.requiresHistoryRequestHandler = true;
++    }
++  }
++
++  private flushCommittedSourceEvents() {
++    const events = this.pendingCommittedSourceEvents;
++    this.pendingCommittedSourceEvents = [];
++    for (const event of events) {
++      const errors = this.onHistoryCommittedEmitter.triggerAllSettled(event);
++      if (errors.length) {
++        this.historySourceCoverageComplete = false;
++      }
++      for (const error of errors) {
++        console.error("History committed-source observer failed", error);
++      }
++    }
++  }
++
++  private notifyCommittedViewIfNeeded() {
++    if (
++      this.state.isLoading ||
++      this.lastNotifiedCommittedViewRevision === this.committedViewRevision
++    ) {
++      return;
++    }
++    this.lastNotifiedCommittedViewRevision = this.committedViewRevision;
++    const elements = this.committedView.elements;
++    const appState = this.committedView.appState as AppState;
++    const files = this.committedView.files;
++    const errors: unknown[] = [];
++    try {
++      this.props.onChange?.(elements, appState, files);
++    } catch (error) {
++      errors.push(error);
++    }
++    errors.push(...this.onChangeEmitter.triggerAllSettled(elements, appState, files));
++    for (const error of errors) {
++      console.error("Committed view observer failed", error);
++    }
++  }
++
++  private renderEditorFailure(error: unknown) {
++    this.editorRenderRecovered = false;
++    // StrictMode may invoke render twice before committing the transient
++    // fallback. Treat both calls as one recovery attempt so the queued retry
++    // still owns the current failure record.
++    if (this.editorRenderFailure?.retryScheduled) {
++      return this.renderEditorFallback(false);
++    }
++    const normalizedError =
++      error instanceof Error ? error : new Error(String(error));
++    const attempt = (this.editorRenderFailure?.attempt ?? 0) + 1;
++    const failure = {
++      attempt,
++      error: normalizedError,
++      retryScheduled: false,
++    };
++    this.editorRenderFailure = failure;
++    console.error("Couldn't render editor", normalizedError);
++    if (import.meta.env.MODE === ENV.TEST) {
++      try {
++        window.h?.onEditorRenderError?.(normalizedError, attempt);
++      } catch (hookError) {
++        console.error("Editor render test hook failed", hookError);
++      }
++    }
++    if (attempt === 1) {
++      failure.retryScheduled = true;
++    }
++    return this.renderEditorFallback(attempt > 1);
++  }
++
++  private scheduleEditorRenderRetryAfterCommit() {
++    const failure = this.editorRenderFailure;
++    if (!failure || failure.attempt !== 1 || !failure.retryScheduled) {
++      return;
++    }
++    failure.retryScheduled = false;
++    queueMicrotask(() => {
++      if (this.unmounted || this.editorRenderFailure !== failure) {
++        return;
++      }
++      this.forceUpdate();
++    });
++  }
++
++  private renderEditorFallback(persistent: boolean) {
++    return (
++      <div
++        className="excalidraw excalidraw-container excalidraw--render-fallback"
++        ref={this.excalidrawContainerRef}
++        tabIndex={0}
++        onKeyDown={(event) => event.stopPropagation()}
++      >
++        {persistent ? (
++          <div role="alert">
++            <p>Editor view could not be rendered.</p>
++            <button type="button" onClick={this.retryEditorRender}>
++              Retry editor
++            </button>
++          </div>
++        ) : null}
++      </div>
++    );
++  }
++
++  private retryEditorRender = () => {
++    if (!this.editorRenderFailure || this.unmounted) {
++      return;
++    }
++    this.editorRenderFailure = {
++      ...this.editorRenderFailure,
++      attempt: 0,
++      retryScheduled: false,
++    };
++    this.forceUpdate();
++  };
++
++  private canRecoverEditorRenderFailure() {
++    return (
++      this.state.cursorButton === "up" &&
++      !this.state.newElement &&
++      !this.state.selectionElement &&
++      !this.state.resizingElement &&
++      !this.state.multiElement &&
++      !this.state.editingTextElement &&
++      !this.state.editingLinearElement &&
++      !this.state.croppingElementId &&
++      !this.state.selectedElementsAreBeingDragged
++    );
++  }
++
++  private getActiveInteractionElementIds() {
++    const ids = new Set<string>();
++    const addId = (id: string | null | undefined) => {
++      if (id) ids.add(id);
++    };
++    addId(this.state.newElement?.id);
++    addId(this.state.resizingElement?.id);
++    addId(this.state.multiElement?.id);
++    addId(this.state.editingTextElement?.id);
++    addId(this.state.editingLinearElement?.elementId);
++    addId(this.state.croppingElementId);
++    if (
++      this.state.cursorButton !== "up" ||
++      this.state.selectedElementsAreBeingDragged
++    ) {
++      for (const [id, selected] of Object.entries(this.state.selectedElementIds)) {
++        if (selected) ids.add(id);
++      }
++    }
++    const active = !this.canRecoverEditorRenderFailure();
++    if (active) {
++      const uncommittedImpact = calculateHistoryImpactFromObserved(
++        this.store.snapshot.elements,
++        this.scene.getElementsMapIncludingDeleted(),
++        this.store.snapshot.appState,
++        this.store.snapshot.appState,
++      );
++      for (const element of uncommittedImpact.elements) {
++        ids.add(element.id);
++      }
++    }
++    return Object.freeze({
++      active,
++      ids,
++    });
++  }
++
++  private callHostRender<T>(key: string, callback: () => T): T | null {
++    const failure = this.hostRenderFailures.get(key) ?? {
++      count: 0, retryScheduled: false, suppressed: false,
++    };
++    this.hostRenderFailures.set(key, failure);
++    if (failure.suppressed) {
++      return null;
++    }
++    try {
++      const result = callback();
++      failure.count = 0;
++      return result;
++    } catch (error) {
++      console.error("Couldn't render host UI", error);
++      failure.count++;
++      if (!failure.retryScheduled) {
++        failure.retryScheduled = true;
++        queueMicrotask(() => {
++          failure.retryScheduled = false;
++          if (this.unmounted) return;
++          if (failure.count > 1) {
++            failure.suppressed = true;
++            this.setState({ errorMessage: "Custom UI could not be rendered." });
++          } else {
++            this.forceUpdate();
++          }
++        });
++      }
++      return null;
++    }
++  }
++
++  private onHostDescendantRenderError = (
++    slot: string,
++    error: Error,
++    attempt: number,
++  ) => {
++    console.error("Couldn't render host UI descendant", error);
++    if (import.meta.env.MODE === ENV.TEST) {
++      try {
++        window.h?.onHostRenderBoundaryError?.(slot, error, attempt);
++      } catch (hookError) {
++        console.error("Host render boundary test hook failed", hookError);
++      }
++    }
++    if (attempt > 1 && !this.unmounted) {
++      this.setState({ errorMessage: "Custom UI could not be rendered." });
++    }
++  };
++
+   public render() {
++    if ((this.editorRenderFailure?.attempt ?? 0) > 1) {
++      return this.renderEditorFallback(true);
++    }
+     const selectedElements = this.scene.getSelectedElements(this.state);
+-    const { renderTopRightUI, renderCustomStats } = this.props;
++    const renderTopRightUI = this.props.renderTopRightUI
++      ? (isMobile: boolean) => (
++          <HostRenderErrorBoundary
++            slot="top-right"
++            onError={this.onHostDescendantRenderError}
++          >
++            {this.callHostRender("top-right", () =>
++              this.props.renderTopRightUI!(
++                isMobile,
++                this.committedView.appState,
++              ),
++            )}
++          </HostRenderErrorBoundary>
++        )
++      : undefined;
++    const renderCustomStats = this.props.renderCustomStats
++      ? () => (
++          <HostRenderErrorBoundary
++            slot="custom-stats"
++            onError={this.onHostDescendantRenderError}
++          >
++            {this.callHostRender("custom-stats", () =>
++              this.props.renderCustomStats!(
++                structuredClone(
++                  this.committedView.elements.filter(isNonDeletedElement),
++                ),
++                this.committedView.appState,
++              ),
++            )}
++          </HostRenderErrorBoundary>
++        )
++      : undefined;
+ 
+     const sceneNonce = this.scene.getSceneNonce();
+-    const { elementsMap, visibleElements } =
+-      this.renderer.getRenderableElements({
++    let renderableElements: ReturnType<Renderer["getRenderableElements"]>;
++    try {
++      renderableElements = this.renderer.getRenderableElements({
+         sceneNonce,
+         zoom: this.state.zoom,
+         offsetLeft: this.state.offsetLeft,
+@@ -1527,6 +1972,19 @@
+         newElementId: this.state.newElement?.id,
+         pendingImageElementId: this.state.pendingImageElementId,
+       });
++      if (this.editorRenderFailure) {
++        this.editorRenderRecovered = true;
++      }
++    } catch (error) {
++      // Pointer/gesture-local listeners are not all owned by addEventListeners.
++      // Preserve the original error path while an edit is in progress rather
++      // than claiming that the fallback can safely freeze that interaction.
++      if (!this.canRecoverEditorRenderFailure()) {
++        throw error;
++      }
++      return this.renderEditorFailure(error);
++    }
++    const { elementsMap, visibleElements } = renderableElements;
+     this.visibleElements = visibleElements;
+ 
+     const allElementsMap = this.scene.getNonDeletedElementsMap();
+@@ -2141,6 +2599,89 @@
+     });
+   };
+ 
++  private publishPreparedHistoryAction = (
++    actionResult: Exclude<ActionResult, false> & {
++      historyTransition: NonNullable<Exclude<ActionResult, false>["historyTransition"]>;
++    },
++  ) => {
++    this.assertNotPublishingCommittedView();
++    const currentElements = this.scene.getElementsMapIncludingDeleted();
++    const currentState = this.state;
++    const currentSnapshot = this.store.snapshot;
++    const reservedHistory = this.history.reservePreparedHistoryTransition(
++      actionResult.historyTransition,
++      currentElements,
++      currentState,
++      currentSnapshot,
++    );
++    let preparedScene: ReturnType<Scene["prepareAllElements"]> | null = null;
++    let preparedStore: ReturnType<Store["prepareIncrement"]> | null = null;
++    let reservedStore: ReturnType<Store["reservePreparedIncrement"]> | null = null;
++    try {
++      const [nextElementsMap, nextAppState] =
++        this.history.readReservedHistoryTransition(reservedHistory);
++      preparedScene = this.scene.prepareAllElements(nextElementsMap);
++      const preparedElements = this.scene.readPreparedElements(preparedScene);
++      if (
++        JSON.stringify(preparedElements) !==
++        JSON.stringify(Array.from(nextElementsMap.values()))
++      ) {
++        throw new Error("Scene normalization changed prepared History result");
++      }
++      const preparedElementsMap = arrayToMap(preparedElements);
++      const preparedCommittedView = this.prepareCommittedView(
++        preparedElements,
++        nextAppState,
++        true,
++      );
++      preparedStore = this.store.prepareIncrement(
++        preparedElementsMap,
++        nextAppState,
++      );
++      reservedStore = this.store.reservePreparedIncrement(preparedStore);
++      this.isPublishingCommittedView = true;
++      this.isCommittedViewPresentationPending = true;
++
++      this.scene.publishPreparedElements(preparedScene);
++      this.store.publishReservedIncrement(reservedStore);
++      this.history.publishReservedHistoryTransition(reservedHistory);
++      this.publishPreparedCommittedView(preparedCommittedView);
++      this.notifyCommittedViewIfNeeded();
++
++      this.setState(nextAppState, () => {
++        this.committedReactState = this.state;
++        this.isCommittedViewPresentationPending = false;
++      });
++      this.history.notifyReservedHistoryTransition(reservedHistory);
++      this.scene.notifyPreparedElements(preparedScene);
++    } catch (error) {
++      this.isPublishingCommittedView = false;
++      this.isCommittedViewPresentationPending = false;
++      this.history.releaseReservedHistoryTransition(reservedHistory);
++      if (reservedStore) this.store.releaseReservedIncrement(reservedStore);
++      if (preparedStore) this.store.cancelPreparedIncrement(preparedStore);
++      if (preparedScene) this.scene.releasePreparedElements(preparedScene);
++      throw error;
++    } finally {
++      this.isPublishingCommittedView = false;
++      this.history.releaseReservedHistoryTransition(reservedHistory);
++      if (reservedStore) this.store.releaseReservedIncrement(reservedStore);
++      if (preparedScene) this.scene.releasePreparedElements(preparedScene);
++    }
++  };
++
++  private assertNotPublishingCommittedView() {
++    if (this.editorRenderFailure) {
++      throw new Error("Cannot mutate App during editor render recovery");
++    }
++    if (
++      this.isPublishingCommittedView ||
++      this.isCommittedViewPresentationPending
++    ) {
++      throw new Error("Cannot mutate App during committed view publication");
++    }
++  }
++
+   public syncActionResult = withBatchedUpdates((input:
+     | ActionResult
+     | Readonly<{
+@@ -2154,11 +2695,35 @@
+       return;
+     }
+ 
++    if (actionResult.historyDirection) {
++      this.handleNativeHistoryRequest(actionResult.historyDirection);
++      return;
++    }
++    if (actionResult.historyTransition) {
++      this.publishPreparedHistoryAction(
++        actionResult as Exclude<ActionResult, false> & {
++          historyTransition: NonNullable<Exclude<ActionResult, false>["historyTransition"]>;
++        },
++      );
++      return;
++    }
++    this.assertNotPublishingCommittedView();
++
+     if (actionResult.captureUpdate === CaptureUpdateAction.NEVER) {
+       this.store.shouldUpdateSnapshot();
+     } else if (actionResult.captureUpdate === CaptureUpdateAction.IMMEDIATELY) {
+       this.store.shouldCaptureIncrement(historySourceForActionContext(context));
+-    } else {
++    } else if (
++      actionResult.elements || actionResult.files ||
++      (actionResult.appState && !isShallowEqual(
++        getObservedAppState(this.state),
++        getObservedAppState({ ...this.state, ...actionResult.appState }),
++        { selectedElementIds: isShallowEqual, selectedGroupIds: isShallowEqual },
++      ))
++    ) {
++      // EVENTUALLY menu/help updates do not affect the history snapshot. Their
++      // operation IDs must not contaminate the next material edit's source.
++      // Element/file payloads remain conservative, including unknown API writes.
+       this.store.noteUncapturedChange(historySourceForActionContext(context));
+     }
+ 
+@@ -2257,7 +2822,170 @@
+   };
+ 
+   private resetHistory = () => {
++    this.assertNotPublishingCommittedView();
+     this.history.clear();
++    this.historySessionId = crypto.randomUUID();
++    this.historyCommitSequence = 0;
++    this.historyEntrySequences.clear();
++    this.pendingCommittedSourceEvents = [];
++    this.requiresHistoryRequestHandler = false;
++    this.historySourceCoverageComplete = true;
++  };
++
++  private createPublicHistoryPreview = (
++    prepared: PreparedHistoryTransition,
++  ): PublicHistoryPreview => {
++    const consumedEntries = Object.freeze(prepared.entries.map((entry) =>
++      Object.freeze({
++        entryId: entry.entryId,
++        sequence: this.historyEntrySequences.get(entry.entryId) ?? null,
++        source: normalizeHistorySource(entry.source),
++      })));
++    const preview = Object.freeze({
++      token: prepared.token,
++      sessionId: this.historySessionId,
++      revision: prepared.revision,
++      direction: prepared.direction,
++      consumedEntries,
++      hasUnknownSource: prepared.hasUnknownSource ||
++        consumedEntries.some((entry) => entry.sequence === null),
++      impact: prepared.impact,
++      impactDigest: prepared.impactDigest,
++    });
++    this.publicHistoryPreviews.set(prepared.token, preview);
++    this.publicHistoryPrepared.set(prepared.token, prepared);
++    return preview;
++  };
++
++  private getHistorySourceCursor = () => {
++    const reachableEntryIds = this.history.getReachableEntryIds();
++    const reachableSequences = reachableEntryIds.map((entryId) =>
++      this.historyEntrySequences.get(entryId));
++    const knownReachableSequences = reachableSequences.filter(
++      (sequence): sequence is number => sequence !== undefined,
++    );
++    const hasMissingReachableSequence = reachableSequences.some(
++      (sequence) => sequence === undefined,
++    );
++    return Object.freeze({
++      sessionId: this.historySessionId,
++      revision: this.committedViewRevision,
++      latestSequence: this.historyCommitSequence,
++      oldestReachableEntrySequence: knownReachableSequences.length
++        ? Math.min(...knownReachableSequences)
++        : null,
++      reachableCoverage: this.historySourceCoverageComplete &&
++        !hasMissingReachableSequence
++        ? "complete" as const
++        : "incomplete" as const,
++    });
++  };
++
++  private setPublicHistoryRequestHandler = (handler: HistoryRequestHandler) => {
++    if (this.publicHistoryRequestHandler) {
++      throw new Error("A History request handler is already registered");
++    }
++    this.publicHistoryRequestHandler = handler;
++    return () => {
++      if (this.publicHistoryRequestHandler === handler) {
++        this.publicHistoryRequestHandler = null;
++      }
++    };
++  };
++
++  private handleNativeHistoryRequest = (direction: "undo" | "redo") => {
++    this.assertNotPublishingCommittedView();
++    if (this.isDispatchingHistoryRequest) {
++      console.error("Cannot reenter a History request");
++      return;
++    }
++    const prepared = this.history.prepareHistoryTransition(
++      direction,
++      arrayToMap(this.committedView.elements) as SceneElementsMap,
++      this.committedView.appState as AppState,
++      this.store.snapshot,
++    );
++    if (!prepared) {
++      return;
++    }
++    const preview = this.createPublicHistoryPreview(prepared);
++    const handler = this.publicHistoryRequestHandler;
++    if (!handler) {
++      if (
++        this.requiresHistoryRequestHandler ||
++        preview.hasUnknownSource ||
++        preview.consumedEntries.some((entry) => entry.source.actor !== "human")
++      ) {
++        this.cancelPublicHistoryTransition(preview.token);
++        return;
++      }
++      this.commitPublicHistoryTransition(preview.token);
++      return;
++    }
++    this.isDispatchingHistoryRequest = true;
++    let decision: ReturnType<HistoryRequestHandler>;
++    try {
++      decision = handler(preview);
++    } catch (error) {
++      this.cancelPublicHistoryTransition(preview.token);
++      console.error("History request handler failed", error);
++      return;
++    } finally {
++      this.isDispatchingHistoryRequest = false;
++    }
++    if (decision === "commit") {
++      this.commitPublicHistoryTransition(preview.token);
++    } else if (decision === "cancel") {
++      this.cancelPublicHistoryTransition(preview.token);
++    }
++  };
++
++  public inspectPublicHistory = (direction: "undo" | "redo", limit = 50) => {
++    this.assertNotPublishingCommittedView();
++    const result = this.history.inspectTransitions(direction,
++      arrayToMap(this.committedView.elements) as SceneElementsMap,
++      this.committedView.appState as AppState, this.store.snapshot, limit);
++    return {...result, sessionId: this.historySessionId, revision: this.committedViewRevision};
++  };
++
++  public preparePublicHistoryTransition = (direction: "undo" | "redo") => {
++    this.assertNotPublishingCommittedView();
++    const prepared = this.history.prepareHistoryTransition(
++      direction,
++      arrayToMap(this.committedView.elements) as SceneElementsMap,
++      this.committedView.appState as AppState,
++      this.store.snapshot,
++    );
++    if (!prepared) {
++      return null;
++    }
++    return this.createPublicHistoryPreview(prepared);
++  };
++
++  public cancelPublicHistoryTransition = (token: object) => {
++    this.assertNotPublishingCommittedView();
++    this.publicHistoryPreviews.delete(token);
++    this.publicHistoryPrepared.delete(token);
++    return this.history.cancelHistoryTransition(token);
++  };
++
++  public commitPublicHistoryTransition = (token: object) => {
++    const preview = this.publicHistoryPreviews.get(token);
++    const prepared = this.publicHistoryPrepared.get(token);
++    if (!preview || !prepared || preview.sessionId !== this.historySessionId) {
++      throw new Error("Unknown History preview token");
++    }
++    this.assertNotPublishingCommittedView();
++    this.publicHistoryPreviews.delete(token);
++    this.publicHistoryPrepared.delete(token);
++    if (preview.hasUnknownSource) {
++      this.history.cancelHistoryTransition(token);
++      throw new Error("History preview source coverage is incomplete");
++    }
++    this.publishPreparedHistoryAction({
++      captureUpdate: CaptureUpdateAction.NEVER,
++      historyTransition: prepared,
++    });
+   };
+ 
+   private resetStore = () => {
+@@ -2270,6 +2998,7 @@
+    */
+   private resetScene = withBatchedUpdates(
+     (opts?: { resetLoadingState: boolean }) => {
++      this.assertNotPublishingCommittedView();
+       this.scene.replaceAllElements([]);
+       this.setState((state) => ({
+         ...getDefaultAppState(),
+@@ -2488,14 +3217,6 @@
+       });
+     }
+ 
+-    this.store.onStoreIncrementEmitter.on((increment) => {
+-      this.history.record(
+-        increment.elementsChange,
+-        increment.appStateChange,
+-        increment.source,
+-      );
+-    });
+-
+     this.scene.onUpdate(this.triggerRender);
+     this.addEventListeners();
+ 
+@@ -2539,6 +3260,11 @@
+   }
+ 
+   public componentWillUnmount() {
++    this.publicHistoryPreviews = new WeakMap();
++    this.publicHistoryPrepared = new WeakMap();
++    this.publicHistoryRequestHandler = null;
++    this.historySessionId = crypto.randomUUID();
++    this.onHistoryCommittedEmitter.clear();
+     (window as any).launchQueue?.setConsumer(() => {});
+     this.renderer.destroy();
+     this.scene.destroy();
+@@ -2722,7 +3448,77 @@
+     }
+   }
+ 
++  private commitAndAdvanceCommittedView() {
++    const elements = this.scene.getElementsIncludingDeleted();
++    const elementsMap = this.scene.getElementsMapIncludingDeleted();
++    const increment = this.store.commit(elementsMap, this.state);
++    let advancedCommittedView = false;
++    if (
++      !this.isPublishingCommittedView &&
++      !this.isCommittedViewPresentationPending &&
++      (this.committedSceneNonce !== this.scene.getSceneNonce() ||
++        !this.committedReactState ||
++        !isShallowEqual(this.committedReactState, this.state))
++    ) {
++      this.publishPreparedCommittedView(
++        this.prepareCommittedView(elements, this.state),
++      );
++      this.committedReactState = this.state;
++      advancedCommittedView = true;
++    }
++    if (increment?.record) {
++      if (!increment.storeEvent) {
++        throw new Error("Committed History entry is missing its Store event");
++      }
++      this.queueCommittedSourceEvent({
++        kind: "entry",
++        entryId: increment.record.entryId,
++        source: increment.record.source,
++        impact: increment.storeEvent.impact,
++      });
++    }
++    this.notifyCommittedViewIfNeeded();
++    this.flushCommittedSourceEvents();
++    return advancedCommittedView;
++  }
++
+   componentDidUpdate(prevProps: AppProps, prevState: AppState) {
++    if (
++      this.editorRenderRecovered &&
++      (!this.interactiveCanvas?.isConnected ||
++        this.excalidrawContainerRef.current?.classList.contains(
++          "excalidraw--render-fallback",
++        ))
++    ) {
++      // StrictMode can abandon a successful render after an earlier render in
++      // the same pass returned the fallback. Retry from the committed fallback
++      // instead of treating that uncommitted render as recovered.
++      this.editorRenderRecovered = false;
++      if (!this.editorListenersSuspended) {
++        this.removeEventListeners();
++        this.editorListenersSuspended = true;
++      }
++      this.commitAndAdvanceCommittedView();
++      this.scheduleEditorRenderRetryAfterCommit();
++      return;
++    }
++    if (this.editorRenderFailure && !this.editorRenderRecovered) {
++      if (!this.editorListenersSuspended) {
++        this.removeEventListeners();
++        this.editorListenersSuspended = true;
++      }
++      this.commitAndAdvanceCommittedView();
++      this.scheduleEditorRenderRetryAfterCommit();
++      return;
++    }
++    if (this.editorRenderRecovered) {
++      this.editorRenderFailure = null;
++      this.editorRenderRecovered = false;
++      if (this.editorListenersSuspended) {
++        this.addEventListeners();
++        this.editorListenersSuspended = false;
++      }
++    }
+     this.updateEmbeddables();
+     const elements = this.scene.getElementsIncludingDeleted();
+     const elementsMap = this.scene.getElementsMapIncludingDeleted();
+@@ -2895,15 +3691,13 @@
+       );
+     }
+ 
+-    this.store.commit(elementsMap, this.state);
+-
+-    // Do not notify consumers if we're still loading the scene. Among other
+-    // potential issues, this fixes a case where the tab isn't focused during
+-    // init, which would trigger onChange with empty elements, which would then
+-    // override whatever is in localStorage currently.
+-    if (!this.state.isLoading) {
+-      this.props.onChange?.(elements, this.state, this.files);
+-      this.onChangeEmitter.trigger(elements, this.state, this.files);
++    const advancedCommittedView = this.commitAndAdvanceCommittedView();
++    // The render that led here used the previous committed view. Present the
++    // new complete view without overtaking pending editor work.
++    if (advancedCommittedView && !this.unmounted) {
++      // Presentation must not starve a queued lower-priority editor update.
++      // Sync follow-ups can replay functional updates and advance forever.
++      React.startTransition(() => this.forceUpdate());
+     }
+   }
+ 
+@@ -3309,7 +4103,9 @@
+       this.addMissingFiles(opts.files);
+     }
+ 
+-    this.store.shouldCaptureIncrement();
++    this.store.shouldCaptureIncrement({
++      actor: "human", origin: "native", operationId: crypto.randomUUID(),
++    });
+ 
+     const nextElementsToSelect =
+       excludeElementsInFramesFromSelection(newElements);
+@@ -3566,7 +4362,9 @@
+       PLAIN_PASTE_TOAST_SHOWN = true;
+     }
+ 
+-    this.store.shouldCaptureIncrement();
++    this.store.shouldCaptureIncrement({
++      actor: "human", origin: "native", operationId: crypto.randomUUID(),
++    });
+   }
+ 
+   setAppState: React.Component<any, AppState>["setState"] = (
+@@ -3856,6 +4654,7 @@
+    * */
+   public addFiles: ExcalidrawImperativeAPI["addFiles"] = withBatchedUpdates(
+     (files) => {
++      this.assertNotPublishingCommittedView();
+       const { addedFiles } = this.addMissingFiles(files);
+ 
+       this.clearImageShapeCache(addedFiles);
+@@ -3923,7 +4722,30 @@
+       captureUpdate?: SceneData["captureUpdate"];
+       historySource?: Pick<HistorySource, "actor" | "operationId">;
+     }) => {
++      this.assertNotPublishingCommittedView();
++      const activeInteraction = this.getActiveInteractionElementIds();
++      if (activeInteraction.active && sceneData.historySource?.actor !== "human") {
++        const requestedImpact = calculateHistoryImpact(
++          this.scene.getElementsMapIncludingDeleted(),
++          arrayToMap(sceneData.elements ?? this.scene.getElementsIncludingDeleted()),
++          this.state,
++          { ...this.state, ...(sceneData.appState ?? {}) },
++        );
++        if (
++          !activeInteraction.ids.size ||
++          requestedImpact.appState.length ||
++          requestedImpact.elements.some((element) =>
++            activeInteraction.ids.has(element.id))
++        ) {
++          throw new Error(
++            "Cannot update an active editor interaction element",
++          );
++        }
++      }
+       const nextElements = syncInvalidIndices(sceneData.elements ?? []);
++      let committedSourceEvent: Parameters<
++        typeof this.queueCommittedSourceEvent
++      >[0] | null = null;
+ 
+       if (
+         sceneData.captureUpdate &&
+@@ -3946,18 +4768,50 @@
+         // WARN: store action always performs deep clone of changed elements, for ephemeral remote updates (i.e. remote dragging, resizing, drawing) we might consider doing something smarter
+         // do NOT schedule store actions (execute after re-render), as it might cause unexpected concurrency issues if not handled well
+         if (sceneData.captureUpdate === CaptureUpdateAction.IMMEDIATELY) {
+-          this.store.captureIncrement(
++          const increment = this.store.captureIncrement(
+             nextCommittedElements,
+             nextCommittedAppState,
+             sceneData.historySource
+               ? { ...sceneData.historySource, origin: "external" }
+               : undefined,
+           );
++          if (increment.record) {
++            if (!increment.storeEvent) {
++              throw new Error("Committed History entry is missing its Store event");
++            }
++            committedSourceEvent = {
++              kind: "entry",
++              entryId: increment.record.entryId,
++              source: increment.record.source,
++              impact: increment.storeEvent.impact,
++            };
++          }
+         } else {
++          const externalSource = sceneData.historySource
++            ? normalizeHistorySource({
++                ...sceneData.historySource,
++                origin: "external",
++              })
++            : null;
++          const externalImpact = externalSource
++            ? calculateHistoryImpactFromObserved(
++                prevCommittedElements,
++                nextCommittedElements,
++                prevCommittedAppState,
++                nextCommittedAppState,
++              )
++            : null;
+           this.store.updateSnapshot(
+             nextCommittedElements,
+             nextCommittedAppState,
+           );
++          if (externalSource && externalImpact) {
++            committedSourceEvent = {
++              kind: "external",
++              source: externalSource,
++              impact: externalImpact,
++            };
++          }
+         }
+       } else {
+         this.store.noteUncapturedChange({
+@@ -3977,6 +4831,9 @@
+ 
+       if (sceneData.collaborators) {
+         this.setState({ collaborators: sceneData.collaborators });
++      }
++      if (committedSourceEvent) {
++        this.queueCommittedSourceEvent(committedSourceEvent);
+       }
+     },
+   );
+@@ -4076,6 +4933,10 @@
+   // Input handling
+   private onKeyDown = withBatchedUpdates(
+     (event: React.KeyboardEvent | KeyboardEvent) => {
++      if (this.editorRenderFailure) {
++        event.preventDefault();
++        return;
++      }
+       // normalize `event.key` when CapsLock is pressed #2372
+ 
+       if (
+@@ -4716,6 +5577,7 @@
+         )
+       | { type: "custom"; customType: string }
+     ) & { locked?: boolean },
++    source: ActionSource = "ui",
+   ) => {
+     if (!this.isToolSupported(tool.type)) {
+       console.warn(
+@@ -4724,6 +5586,11 @@
+       return;
+     }
+ 
++    // Complete committed points and discard the hover point before changing tools.
++    // API callers retain unknown provenance; only UI input is a human action.
++    if (this.state.multiElement && tool.type !== this.state.activeTool.type) {
++      this.actionManager.executeAction(actionFinalize, source);
++    }
+     const nextActiveTool = updateActiveTool(this.state, tool);
+     if (nextActiveTool.type === "hand") {
+       setCursor(this.interactiveCanvas, CURSOR_TYPE.GRAB);
+@@ -4957,7 +5824,11 @@
+           ]);
+         }
+         if (!isDeleted || isExistingElement) {
+-          this.store.shouldCaptureIncrement();
++          this.store.shouldCaptureIncrement({
++            actor: "human",
++            origin: "native",
++            operationId: crypto.randomUUID(),
++          });
+         }
+ 
+         flushSync(() => {
+@@ -8831,6 +9702,10 @@
+     pointerDownState: PointerDownState,
+   ): (event: PointerEvent) => void {
+     return withBatchedUpdates((childEvent: PointerEvent) => {
++      // All captures for this pointer-up belong to the same native gesture.
++      const nativeHistorySource: HistorySource = {
++        actor: 'human', origin: 'native', operationId: crypto.randomUUID(),
++      };
+       this.removePointer(childEvent);
+       if (pointerDownState.eventListeners.onMove) {
+         pointerDownState.eventListeners.onMove.flush();
+@@ -9054,7 +9929,7 @@
+ 
+       if (isLinearElement(newElement)) {
+         if (newElement!.points.length > 1) {
+-          this.store.shouldCaptureIncrement();
++          this.store.shouldCaptureIncrement(nativeHistorySource);
+         }
+         const pointerCoords = viewportCoordsToSceneCoords(
+           childEvent,
+@@ -9313,7 +10188,7 @@
+       }
+ 
+       if (resizingElement) {
+-        this.store.shouldCaptureIncrement();
++        this.store.shouldCaptureIncrement(nativeHistorySource);
+       }
+ 
+       if (resizingElement && isInvisiblySmallElement(resizingElement)) {
+@@ -9642,7 +10517,7 @@
+           this.state.selectedElementIds,
+         )
+       ) {
+-        this.store.shouldCaptureIncrement();
++        this.store.shouldCaptureIncrement(nativeHistorySource);
+       }
+ 
+       if (
+@@ -10445,6 +11320,11 @@
+     event: React.MouseEvent<HTMLElement | HTMLCanvasElement>,
+   ) => {
+     event.preventDefault();
++
++    if (this.state.multiElement) {
++      this.actionManager.executeAction(actionFinalize, "contextMenu");
++      return;
++    }
+ 
+     if (
+       (("pointerType" in event.nativeEvent &&
+@@ -11178,6 +12058,12 @@
+       app: InstanceType<typeof App>;
+       history: History;
+       store: Store;
++      onEditorRenderError?: (error: Error, attempt: number) => void;
++      onHostRenderBoundaryError?: (
++        slot: string,
++        error: Error,
++        attempt: number,
++      ) => void;
+     };
+   }
+ }
+--- a/packages/excalidraw/element/newElement.ts
++++ b/packages/excalidraw/element/newElement.ts
+@@ -308,6 +308,7 @@
+   // wrapped text
+   if (!element.autoResize) {
+     nextWidth = element.width;
++    if (!element.containerId) nextHeight = Math.max(element.height, nextHeight);
+   }
+ 
+   const { textAlign, verticalAlign } = element;
+@@ -791,3 +792,4 @@
+ 
+   return clonedElements;
+ };
++
+--- a/packages/excalidraw/element/resizeElements.ts
++++ b/packages/excalidraw/element/resizeElements.ts
+@@ -284,114 +284,11 @@
+   pointerX: number,
+   pointerY: number,
+ ) => {
+-  const [x1, y1, x2, y2, cx, cy] = getElementAbsoluteCoords(
+-    element,
+-    elementsMap,
+-  );
+-  // rotation pointer with reverse angle
+-  const [rotatedX, rotatedY] = pointRotateRads(
+-    pointFrom(pointerX, pointerY),
+-    pointFrom(cx, cy),
+-    -element.angle as Radians,
+-  );
+-  let scaleX = 0;
+-  let scaleY = 0;
+-
+-  if (transformHandleType !== "e" && transformHandleType !== "w") {
+-    if (transformHandleType.includes("e")) {
+-      scaleX = (rotatedX - x1) / (x2 - x1);
+-    }
+-    if (transformHandleType.includes("w")) {
+-      scaleX = (x2 - rotatedX) / (x2 - x1);
+-    }
+-    if (transformHandleType.includes("n")) {
+-      scaleY = (y2 - rotatedY) / (y2 - y1);
+-    }
+-    if (transformHandleType.includes("s")) {
+-      scaleY = (rotatedY - y1) / (y2 - y1);
+-    }
+-  }
+-
+-  const scale = Math.max(scaleX, scaleY);
+-
+-  if (scale > 0) {
+-    const nextWidth = element.width * scale;
+-    const nextHeight = element.height * scale;
+-    const metrics = measureFontSizeFromWidth(element, elementsMap, nextWidth);
+-    if (metrics === null) {
+-      return;
+-    }
+-
+-    const startTopLeft = [x1, y1];
+-    const startBottomRight = [x2, y2];
+-    const startCenter = [cx, cy];
+-
+-    let newTopLeft = pointFrom<GlobalPoint>(x1, y1);
+-    if (["n", "w", "nw"].includes(transformHandleType)) {
+-      newTopLeft = pointFrom<GlobalPoint>(
+-        startBottomRight[0] - Math.abs(nextWidth),
+-        startBottomRight[1] - Math.abs(nextHeight),
+-      );
+-    }
+-    if (transformHandleType === "ne") {
+-      const bottomLeft = [startTopLeft[0], startBottomRight[1]];
+-      newTopLeft = pointFrom<GlobalPoint>(
+-        bottomLeft[0],
+-        bottomLeft[1] - Math.abs(nextHeight),
+-      );
+-    }
+-    if (transformHandleType === "sw") {
+-      const topRight = [startBottomRight[0], startTopLeft[1]];
+-      newTopLeft = pointFrom<GlobalPoint>(
+-        topRight[0] - Math.abs(nextWidth),
+-        topRight[1],
+-      );
+-    }
+-
+-    if (["s", "n"].includes(transformHandleType)) {
+-      newTopLeft[0] = startCenter[0] - nextWidth / 2;
+-    }
+-    if (["e", "w"].includes(transformHandleType)) {
+-      newTopLeft[1] = startCenter[1] - nextHeight / 2;
+-    }
+-
+-    if (shouldResizeFromCenter) {
+-      newTopLeft[0] = startCenter[0] - Math.abs(nextWidth) / 2;
+-      newTopLeft[1] = startCenter[1] - Math.abs(nextHeight) / 2;
+-    }
+-
+-    const angle = element.angle;
+-    const rotatedTopLeft = pointRotateRads(
+-      newTopLeft,
+-      pointFrom(cx, cy),
+-      angle,
+-    );
+-    const newCenter = pointFrom<GlobalPoint>(
+-      newTopLeft[0] + Math.abs(nextWidth) / 2,
+-      newTopLeft[1] + Math.abs(nextHeight) / 2,
+-    );
+-    const rotatedNewCenter = pointRotateRads(
+-      newCenter,
+-      pointFrom(cx, cy),
+-      angle,
+-    );
+-    newTopLeft = pointRotateRads(
+-      rotatedTopLeft,
+-      rotatedNewCenter,
+-      -angle as Radians,
+-    );
+-    const [nextX, nextY] = newTopLeft;
+-
+-    mutateElement(element, {
+-      fontSize: metrics.size,
+-      width: nextWidth,
+-      height: nextHeight,
+-      x: nextX,
+-      y: nextY,
+-    });
+-  }
+-
+-  if (transformHandleType === "e" || transformHandleType === "w") {
++  // A text frame changes wrapping width, never its font size.
++
++
++
++  {
+     const stateAtResizeStart = originalElements.get(element.id)!;
+     const [x1, y1, x2, y2] = getResizedElementAbsoluteCoords(
+       stateAtResizeStart,
+@@ -436,8 +333,9 @@
+       scaleX = (startBottomRight[0] - rotatedPointer[0]) / boundsCurrentWidth;
+     }
+ 
+-    const newWidth =
+-      element.width * scaleX < minWidth ? minWidth : element.width * scaleX;
++    const changesWidth = transformHandleType.includes("e") || transformHandleType.includes("w");
++    const newWidth = changesWidth ? Math.max(minWidth, shouldResizeFromCenter
++      ? Math.abs(rotatedPointer[0] - startCenter[0]) * 2 : element.width * scaleX) : stateAtResizeStart.width;
+ 
+     const text = wrapText(
+       element.originalText,
+@@ -450,7 +348,12 @@
+       element.lineHeight,
+     );
+ 
+-    const eleNewHeight = metrics.height;
++    const changesHeight = transformHandleType.includes("n") || transformHandleType.includes("s");
++    const requestedHeight = !changesHeight ? stateAtResizeStart.height
++      : shouldResizeFromCenter ? Math.abs(rotatedPointer[1] - startCenter[1]) * 2
++      : transformHandleType.includes("n") ? startBottomRight[1] - rotatedPointer[1]
++      : rotatedPointer[1] - startTopLeft[1];
++    const eleNewHeight = Math.max(metrics.height, requestedHeight);
+ 
+     const [newBoundsX1, newBoundsY1, newBoundsX2, newBoundsY2] =
+       getResizedElementAbsoluteCoords(
+@@ -463,13 +366,17 @@
+     const newBoundsHeight = newBoundsY2 - newBoundsY1;
+ 
+     let newTopLeft = [...startTopLeft] as [number, number];
+-    if (["n", "w", "nw"].includes(transformHandleType)) {
++    if (transformHandleType.includes("w")) {
+       newTopLeft = [
+         startBottomRight[0] - Math.abs(newBoundsWidth),
+         startTopLeft[1],
+       ];
+     }
+ 
++    if (transformHandleType.includes('n')) newTopLeft[1] = startBottomRight[1] - newBoundsHeight;
++    if (shouldResizeFromCenter) {
++      newTopLeft = [startCenter[0] - newBoundsWidth / 2, startCenter[1] - newBoundsHeight / 2];
++    }
+     // adjust topLeft to new rotation point
+     const angle = stateAtResizeStart.angle;
+     const rotatedTopLeft = pointRotateRads(
+@@ -490,7 +397,7 @@
+ 
+     const resizedElement: Partial<ExcalidrawTextElement> = {
+       width: Math.abs(newWidth),
+-      height: Math.abs(metrics.height),
++      height: eleNewHeight,
+       x: newTopLeft[0],
+       y: newTopLeft[1],
+       text,
+@@ -833,25 +740,7 @@
+         fontSize: stateOfBoundTextElementAtResize.fontSize,
+       };
+     }
+-    if (shouldMaintainAspectRatio) {
+-      const updatedElement = {
+-        ...latestElement,
+-        width: nextWidth,
+-        height: nextHeight,
+-      };
+-
+-      const nextFont = measureFontSizeFromWidth(
+-        boundTextElement,
+-        elementsMap,
+-        getBoundTextMaxWidth(updatedElement, boundTextElement),
+-      );
+-      if (nextFont === null) {
+-        return;
+-      }
+-      boundTextFont = {
+-        fontSize: nextFont.size,
+-      };
+-    } else {
++    {
+       const minWidth = getApproxMinLineWidth(
+         getFontString(boundTextElement),
+         boundTextElement.lineHeight,
+@@ -928,19 +817,6 @@
+         (Math.sign(nextHeight) || origElement.scale[1]) * origElement.scale[1],
+       ],
+     });
+-  }
+-
+-  if (
+-    isArrowElement(latestElement) &&
+-    boundTextElement &&
+-    shouldMaintainAspectRatio
+-  ) {
+-    const fontSize =
+-      (nextWidth / latestElement.width) * boundTextElement.fontSize;
+-    if (fontSize < MIN_FONT_SIZE) {
+-      return;
+-    }
+-    boundTextFont.fontSize = fontSize;
+   }
+ 
+   if (
+@@ -1388,6 +1264,8 @@
+       > & {
+         points?: ExcalidrawLinearElement["points"];
+         fontSize?: ExcalidrawTextElement["fontSize"];
++        text?: string;
++        autoResize?: boolean;
+         scale?: ExcalidrawImageElement["scale"];
+         boundTextFontSize?: ExcalidrawTextElement["fontSize"];
+         startBinding?: ExcalidrawElbowArrowElement["startBinding"];
+@@ -1479,11 +1357,11 @@
+       }
+ 
+       if (isTextElement(orig)) {
+-        const metrics = measureFontSizeFromWidth(orig, elementsMap, width);
+-        if (!metrics) {
+-          return;
+-        }
+-        update.fontSize = metrics.size;
++        update.fontSize = orig.fontSize;
++        update.width = Math.max(width, getMinTextElementWidth(getFontString(orig), orig.lineHeight));
++        update.text = wrapText(orig.originalText, getFontString(orig), update.width);
++        update.height = Math.max(height, measureText(update.text, getFontString(orig), orig.lineHeight).height);
++        update.autoResize = false;
+       }
+ 
+       const boundTextElement = originalElementsMap.get(
+@@ -1491,15 +1369,7 @@
+       ) as ExcalidrawTextElementWithContainer | undefined;
+ 
+       if (boundTextElement) {
+-        if (keepAspectRatio) {
+-          const newFontSize = boundTextElement.fontSize * scale;
+-          if (newFontSize < MIN_FONT_SIZE) {
+-            return;
+-          }
+-          update.boundTextFontSize = newFontSize;
+-        } else {
+-          update.boundTextFontSize = boundTextElement.fontSize;
+-        }
++        update.boundTextFontSize = boundTextElement.fontSize;
+       }
+ 
+       elementsAndUpdates.push({
+@@ -1543,3 +1413,6 @@
+     scene.triggerUpdate();
+   }
+ };
++
++
++
+--- a/packages/excalidraw/element/textElement.ts
++++ b/packages/excalidraw/element/textElement.ts
+@@ -69,7 +69,7 @@
+   if (textElement.autoResize) {
+     boundTextUpdates.width = metrics.width;
+   }
+-  boundTextUpdates.height = metrics.height;
++  boundTextUpdates.height = !container && !textElement.autoResize ? Math.max(textElement.height, metrics.height) : metrics.height;
+ 
+   if (container) {
+     const maxContainerHeight = getBoundTextMaxHeight(
+@@ -519,3 +519,4 @@
+     .join(separator);
+   return text;
+ };
++
+--- a/packages/excalidraw/element/transformHandles.ts
++++ b/packages/excalidraw/element/transformHandles.ts
+@@ -302,6 +302,9 @@
+       rotation: true,
+     };
+   }
++  if (element.type === "text" && !element.containerId) {
++    omitSides = { ...omitSides, n: false, s: false, e: false, w: false };
++  }
+   const margin = isLinearElement(element)
+     ? DEFAULT_TRANSFORM_HANDLE_SPACING + 8
+     : isImageElement(element)
+@@ -339,3 +342,4 @@
+ 
+   return element.points.length > 2;
+ };
++
+--- a/packages/excalidraw/emitter.ts
++++ b/packages/excalidraw/emitter.ts
+@@ -45,6 +45,19 @@
+     return this;
+   }
+ 
++  /** Opt-in notification isolation for already committed state changes. */
++  triggerAllSettled(...payload: T) {
++    const errors: unknown[] = [];
++    for (const handler of this.subscribers.slice()) {
++      try {
++        handler(...payload);
++      } catch (error) {
++        errors.push(error);
++      }
++    }
++    return errors;
++  }
++
+   clear() {
+     this.subscribers = [];
+   }
+--- a/packages/excalidraw/history.ts
++++ b/packages/excalidraw/history.ts
+@@ -29,6 +29,39 @@
+   direction: "undo" | "redo";
+ };
+ 
++export type PreparedHistoryTransition = Readonly<{
++  token: object;
++  revision: number;
++  direction: "undo" | "redo";
++  entryIds: readonly string[];
++  entries: ReadonlyArray<Readonly<{ entryId: string; source: HistorySource }>>;
++  hasUnknownSource: boolean;
++  impact: HistoryImpact;
++  impactDigest: string;
++}>;
++export type ReservedHistoryTransition = Readonly<{ token: object }>;
++type ReservedHistoryTransitionState = {
++  candidate: HistoryCandidate;
++  published: boolean;
++  notified: boolean;
++};
++
++export type PreparedHistoryRecord = Readonly<{ token: object }>;
++type PreparedHistoryRecordState = {
++  undo: HistoryStack;
++  redo: HistoryStack;
++  baseHistoryRevision: number;
++  baseSessionId: string;
++  baseNextEntryId: number;
++  nextEntryId: number;
++  entry: Readonly<{ entryId: string; source: HistorySource }>;
++};
++export type ReservedHistoryRecord = Readonly<{ token: object }>;
++type ReservedHistoryRecordState = PreparedHistoryRecordState & {
++  published: boolean;
++  notified: boolean;
++};
++
+ export class HistoryChangedEvent {
+   constructor(
+     public readonly isUndoStackEmpty: boolean = true,
+@@ -48,6 +81,10 @@
+   private nextEntryId = 0;
+   private historyRevision = 0;
+   private pendingTransition: PendingHistoryTransition | null = null;
++  private reservedTransitions = new WeakMap<object, ReservedHistoryTransitionState>();
++  private preparedRecords = new WeakMap<object, PreparedHistoryRecordState>();
++  private reservedRecords = new WeakMap<object, ReservedHistoryRecordState>();
++  private isPublishingRecord = false;
+ 
+   // This must be supplied by a trusted editor/Store adapter. The Store
+   // revision alone does not cover uncommitted live scene edits.
+@@ -63,6 +100,14 @@
+ 
+   public get isRedoStackEmpty() {
+     return this.redoStack.length === 0;
++  }
++
++  /** App-only source-ledger alignment; does not expose stack entries. */
++  public getReachableEntryIds() {
++    return Object.freeze([
++      ...this.undoStack.map((entry) => entry.entryId),
++      ...this.redoStack.map((entry) => entry.entryId),
++    ]);
+   }
+ 
+   public clear() {
+@@ -83,31 +128,127 @@
+     appStateChange: AppStateChange,
+     source?: HistorySource,
+   ) {
+-    this.assertNotPerforming();
+-    this.pendingTransition = null;
++    const prepared = this.prepareRecord(elementsChange, appStateChange, source);
++    if (!prepared) {
++      this.pendingTransition = null;
++      return;
++    }
++    const reserved = this.reservePreparedRecord(prepared);
++    try {
++      this.publishReservedRecord(reserved);
++      this.notifyReservedRecord(reserved);
++    } finally {
++      this.releaseReservedRecord(reserved);
++    }
++  }
++
++  /** Calculates a record without consuming an ID or mutating live stacks. */
++  public prepareRecord(
++    elementsChange: ElementsChange,
++    appStateChange: AppStateChange,
++    source?: HistorySource,
++  ): PreparedHistoryRecord | null {
++    this.assertNotPerforming();
++    const baseHistoryRevision = this.historyRevision;
++    const baseSessionId = this.sessionId;
++    const baseNextEntryId = this.nextEntryId;
+     const stableSource = HistoryEntry.copySource(source);
+     const entry = HistoryEntry.create(
+       appStateChange,
+       elementsChange,
+-      `${this.sessionId}:${this.nextEntryId + 1}`,
++      `${baseSessionId}:${baseNextEntryId + 1}`,
+       stableSource,
+     );
+ 
+-    if (!entry.isEmpty()) {
+-      this.nextEntryId++;
+-      // we have the latest changes, no need to `applyLatest`, which is done within `History.push`
+-      this.undoStack.push(entry.inverse());
+-
+-      if (!entry.elementsChange.isEmpty()) {
+-        // don't reset redo stack on local appState changes,
+-        // as a simple click (unselect) could lead to losing all the redo entries
+-        // only reset on non empty elements changes!
+-        this.redoStack.length = 0;
+-      }
+-
+-      this.historyRevision++;
+-      this.emitHistoryChanged();
+-    }
++    if (entry.isEmpty() ||
++      (elementsChange.isEmpty() && appStateChange.isSelectionOnly())) {
++      return null;
++    }
++
++    const undo = this.undoStack.slice();
++    const redo = this.redoStack.slice();
++    undo.push(entry.inverse());
++    if (!entry.elementsChange.isEmpty()) {
++      redo.length = 0;
++    }
++    const token = Object.freeze({});
++    this.preparedRecords.set(token, {
++      undo,
++      redo,
++      baseHistoryRevision,
++      baseSessionId,
++      baseNextEntryId,
++      nextEntryId: baseNextEntryId + 1,
++      entry: Object.freeze({
++        entryId: entry.entryId,
++        source: HistoryEntry.copySource(entry.source),
++      }),
++    });
++    return Object.freeze({ token });
++  }
++
++  public cancelPreparedRecord(prepared: PreparedHistoryRecord): boolean {
++    return this.preparedRecords.delete(prepared.token);
++  }
++
++  public reservePreparedRecord(
++    prepared: PreparedHistoryRecord,
++  ): ReservedHistoryRecord {
++    this.assertNotPerforming();
++    const candidate = this.preparedRecords.get(prepared.token);
++    if (!candidate) {
++      throw new Error("Unknown prepared History record");
++    }
++    if (
++      candidate.baseHistoryRevision !== this.historyRevision ||
++      candidate.baseSessionId !== this.sessionId ||
++      candidate.baseNextEntryId !== this.nextEntryId
++    ) {
++      this.preparedRecords.delete(prepared.token);
++      throw new Error("Stale prepared History record");
++    }
++    this.preparedRecords.delete(prepared.token);
++    this.isPublishingRecord = true;
++    const token = Object.freeze({});
++    this.reservedRecords.set(token, {
++      ...candidate,
++      published: false,
++      notified: false,
++    });
++    return Object.freeze({ token });
++  }
++
++  public publishReservedRecord(reserved: ReservedHistoryRecord) {
++    const candidate = this.reservedRecords.get(reserved.token);
++    if (!candidate || candidate.published) {
++      throw new Error("Unknown reserved History record");
++    }
++    candidate.published = true;
++    this.pendingTransition = null;
++    this.undoStack = candidate.undo;
++    this.redoStack = candidate.redo;
++    this.nextEntryId = candidate.nextEntryId;
++    this.historyRevision++;
++    return candidate.entry;
++  }
++
++  public notifyReservedRecord(
++    reserved: ReservedHistoryRecord,
++  ): readonly unknown[] {
++    const candidate = this.reservedRecords.get(reserved.token);
++    if (!candidate || !candidate.published || candidate.notified) {
++      throw new Error("Unknown reserved History notification");
++    }
++    candidate.notified = true;
++    return this.emitHistoryChanged();
++  }
++
++  public releaseReservedRecord(reserved: ReservedHistoryRecord): boolean {
++    const released = this.reservedRecords.delete(reserved.token);
++    if (released) {
++      this.isPublishingRecord = false;
++    }
++    return released;
+   }
+ 
+   public undo(
+@@ -184,6 +325,8 @@
+       };
+       return Object.freeze({
+         token,
++        revision: before,
++        direction,
+         entryIds: Object.freeze(candidate.entryIds.slice()),
+         entries: Object.freeze(candidate.entries.map((entry) => Object.freeze({
+           entryId: entry.entryId,
+@@ -205,6 +348,110 @@
+     }
+     this.pendingTransition = null;
+     return true;
++  }
++
++  public reservePreparedHistoryTransition(
++    prepared: PreparedHistoryTransition,
++    elements: SceneElementsMap,
++    appState: AppState,
++    snapshot: Readonly<Snapshot>,
++  ): ReservedHistoryTransition {
++    this.assertNotPerforming();
++    const pending = this.pendingTransition;
++    if (!pending || pending.token !== prepared.token || !this.getRevision) {
++      throw new Error("Unknown History preview token");
++    }
++    this.isPerforming = true;
++    try {
++      History.assertNotEditing(appState);
++      if (
++        this.historyRevision !== pending.historyRevision ||
++        this.readRevision() !== pending.storeRevision ||
++        snapshot !== pending.snapshot ||
++        History.snapshotSignature(snapshot) !== pending.snapshotSignature ||
++        History.inputSignature(elements, appState) !== pending.inputSignature
++      ) {
++        throw new Error("Stale History preview token");
++      }
++      const candidate = this.calculateTransition(
++        pending.direction,
++        elements,
++        appState,
++        snapshot,
++      );
++      if (
++        !candidate ||
++        candidate.entryIds.join("\0") !== pending.candidate.entryIds.join("\0") ||
++        candidate.impactDigest !== pending.candidate.impactDigest ||
++        this.pendingTransition !== pending ||
++        this.historyRevision !== pending.historyRevision ||
++        this.readRevision() !== pending.storeRevision ||
++        History.snapshotSignature(snapshot) !== pending.snapshotSignature ||
++        History.inputSignature(elements, appState) !== pending.inputSignature
++      ) {
++        throw new Error("History preview impact changed");
++      }
++      this.pendingTransition = null;
++      const token = Object.freeze({});
++      this.reservedTransitions.set(token, {
++        candidate,
++        published: false,
++        notified: false,
++      });
++      return Object.freeze({ token });
++    } catch (error) {
++      this.pendingTransition = null;
++      this.isPerforming = false;
++      throw error;
++    }
++  }
++
++  public readReservedHistoryTransition(
++    reserved: ReservedHistoryTransition,
++  ): [SceneElementsMap, AppState] {
++    const state = this.reservedTransitions.get(reserved.token);
++    if (!state || state.published) {
++      throw new Error("Unknown reserved History transition");
++    }
++    const [elements, appState] = state.candidate.result;
++    // The App may inspect this while staging the other roots. Never expose the
++    // candidate that will move the History stacks.
++    return [
++      structuredClone(elements) as SceneElementsMap,
++      History.cloneResultAppState(appState),
++    ];
++  }
++
++  public publishReservedHistoryTransition(
++    reserved: ReservedHistoryTransition,
++  ) {
++    const state = this.reservedTransitions.get(reserved.token);
++    if (!state || state.published) {
++      throw new Error("Unknown reserved History transition");
++    }
++    state.published = true;
++    this.publishTransition(state.candidate, false);
++  }
++
++  public notifyReservedHistoryTransition(
++    reserved: ReservedHistoryTransition,
++  ) {
++    const state = this.reservedTransitions.get(reserved.token);
++    if (!state || !state.published || state.notified) {
++      throw new Error("Unknown reserved History notification");
++    }
++    state.notified = true;
++    return this.emitHistoryChanged();
++  }
++
++  public releaseReservedHistoryTransition(
++    reserved: ReservedHistoryTransition,
++  ) {
++    const released = this.reservedTransitions.delete(reserved.token);
++    if (released) {
++      this.isPerforming = false;
++    }
++    return released;
+   }
+ 
+   /** Commits only the private History stacks; App publication is separate. */
+@@ -261,16 +508,38 @@
+     }
+   }
+ 
++  /** Read-only simulation: never replaces a pending confirmation token or live stack. */
++  public inspectTransitions(direction: "undo" | "redo", elements: SceneElementsMap,
++    appState: AppState, snapshot: Readonly<Snapshot>, limit = 50) {
++    this.assertNotPerforming();
++    History.assertNotEditing(appState);
++    const count = Math.max(1, Math.min(50, Math.floor(limit) || 1));
++    let undo = this.undoStack, redo = this.redoStack;
++    let scene = elements, state = appState, base = snapshot;
++    const steps: Array<{entryIds: string[]; impact: HistoryImpact; hasUnknownSource: boolean}> = [];
++    for (let i = 0; i < count; i++) {
++      const candidate = this.calculateTransition(direction, scene, state, base, undo, redo);
++      if (!candidate) break;
++      steps.push({entryIds: candidate.entryIds.slice(), impact: candidate.impact,
++        hasUnknownSource: candidate.hasUnknownSource});
++      undo = candidate.undo; redo = candidate.redo;
++      [scene, state] = candidate.result;
++      base = {...base, elements: scene, appState: getObservedAppState(state)};
++    }
++    return {steps, truncated: (direction === "undo" ? undo : redo).length > 0};
++  }
++
+   private calculateTransition(
+     direction: "undo" | "redo",
+     elements: SceneElementsMap,
+     appState: AppState,
+     snapshot: Readonly<Snapshot>,
++    undoStack = this.undoStack, redoStack = this.redoStack,
+   ): HistoryCandidate | null {
+       // Copy stack membership, then clone only entries actually consumed.
+       // Untouched entries keep their identity and no failure mutates the live stacks.
+-      const draftUndo = this.undoStack.slice();
+-      const draftRedo = this.redoStack.slice();
++      const draftUndo = undoStack.slice();
++      const draftRedo = redoStack.slice();
+       const from = direction === "undo" ? draftUndo : draftRedo;
+       const to = direction === "undo" ? draftRedo : draftUndo;
+       let historyEntry = History.pop(from);
+@@ -318,11 +587,13 @@
+         impact, impactDigest: JSON.stringify(impact) };
+   }
+ 
+-  private publishTransition(candidate: HistoryCandidate) {
++  private publishTransition(candidate: HistoryCandidate, notify = true) {
+     this.undoStack = candidate.undo;
+     this.redoStack = candidate.redo;
+     this.historyRevision++;
+-    this.emitHistoryChanged();
++    if (notify) {
++      this.emitHistoryChanged();
++    }
+   }
+ 
+   private static elementVersions(elements: ReadonlyMap<string, {
+@@ -380,22 +651,19 @@
+   }
+ 
+   private assertNotPerforming() {
+-    if (this.isPerforming) {
++    if (this.isPerforming || this.isPublishingRecord) {
+       throw new Error("Cannot mutate history during an Undo or Redo operation");
+     }
+   }
+ 
+   private emitHistoryChanged() {
+-    try {
+-      this.onHistoryChangedEmitter.trigger(
+-        new HistoryChangedEvent(this.isUndoStackEmpty, this.isRedoStackEmpty),
+-      );
+-    } catch (error) {
+-      // Notification failure cannot turn an already committed history change
+-      // into a failed scene operation. The App integration still owns scene and
+-      // snapshot publication; this only protects the History-local boundary.
++    const errors = this.onHistoryChangedEmitter.triggerAllSettled(
++      new HistoryChangedEvent(this.isUndoStackEmpty, this.isRedoStackEmpty),
++    );
++    for (const error of errors) {
+       console.error("Couldn't notify history subscribers", error);
+     }
++    return errors;
+   }
+ 
+   private static cloneEntry(entry: HistoryEntry): HistoryEntry {
+@@ -408,6 +676,27 @@
+     return copy;
+   }
+ 
++  private static cloneResultAppState(appState: AppState): AppState {
++    const cloneEditor = <T extends object | null>(editor: T): T => {
++      if (!editor) {
++        return editor;
++      }
++      return Object.assign(
++        Object.create(Object.getPrototypeOf(editor)),
++        structuredClone({ ...editor }),
++      ) as T;
++    };
++    return {
++      ...appState,
++      selectedElementIds: { ...appState.selectedElementIds },
++      selectedGroupIds: { ...appState.selectedGroupIds },
++      selectedLinearElement: cloneEditor(appState.selectedLinearElement),
++      editingLinearElement: cloneEditor(appState.editingLinearElement),
++      zoom: { ...appState.zoom },
++      collaborators: new Map(appState.collaborators),
++    };
++  }
++
+   private static pop(stack: HistoryStack): HistoryEntry | null {
+     if (!stack.length) {
+       return null;
+--- a/packages/excalidraw/scene/Scene.ts
++++ b/packages/excalidraw/scene/Scene.ts
+@@ -97,6 +97,19 @@
+ // in our codebase
+ export type ExcalidrawElementsIncludingDeleted = readonly ExcalidrawElement[];
+ 
++export type PreparedSceneElements = Readonly<{ token: object }>;
++type PreparedSceneState = {
++  elements: readonly OrderedExcalidrawElement[];
++  elementsMap: SceneElementsMap;
++  nonDeletedElements: readonly Ordered<NonDeletedExcalidrawElement>[];
++  nonDeletedElementsMap: NonDeletedSceneElementsMap;
++  frames: readonly ExcalidrawFrameLikeElement[];
++  nonDeletedFramesLikes: readonly NonDeleted<ExcalidrawFrameLikeElement>[];
++  baseRevision: number;
++  published: boolean;
++  notified: boolean;
++};
++
+ const isIdKey = (elementKey: ElementKey): elementKey is ElementIdKey => {
+   if (typeof elementKey === "string") {
+     return true;
+@@ -140,6 +153,8 @@
+   // ---------------------------------------------------------------------------
+ 
+   private callbacks: Set<SceneStateCallback> = new Set();
++  private preparedElements = new WeakMap<object, PreparedSceneState>();
++  private publicationRevision = 0;
+ 
+   private nonDeletedElements: readonly Ordered<NonDeletedExcalidrawElement>[] =
+     [];
+@@ -308,14 +323,92 @@
+     const nonDeletedElements = getNonDeletedElements(this.elements);
+     this.nonDeletedElements = nonDeletedElements.elements;
+     this.nonDeletedElementsMap = nonDeletedElements.elementsMap;
+-
+     this.frames = nextFrameLikes;
+     this.nonDeletedFramesLikes = getNonDeletedElements(this.frames).elements;
+-
+     this.triggerUpdate();
+   }
+ 
++  prepareAllElements(nextElements: ElementsMapOrArray): PreparedSceneElements {
++    const baseRevision = this.publicationRevision;
++    const isolated = structuredClone(
++      nextElements instanceof Array ? nextElements : Array.from(nextElements.values()),
++    );
++    validateIndicesThrottled(isolated);
++    const elements = syncInvalidIndices(isolated);
++    const nextFrameLikes: ExcalidrawFrameLikeElement[] = [];
++    const elementsMap = toBrandedType<SceneElementsMap>(new Map());
++    elements.forEach((element) => {
++      if (isFrameLikeElement(element)) nextFrameLikes.push(element);
++      elementsMap.set(element.id, element);
++    });
++    const nonDeletedElements = getNonDeletedElements(elements);
++    const token = Object.freeze({});
++    this.preparedElements.set(token, {
++      elements,
++      elementsMap,
++      nonDeletedElements: nonDeletedElements.elements,
++      nonDeletedElementsMap: nonDeletedElements.elementsMap,
++      frames: nextFrameLikes,
++      nonDeletedFramesLikes: getNonDeletedElements(nextFrameLikes).elements,
++      baseRevision,
++      published: false,
++      notified: false,
++    });
++    return Object.freeze({ token });
++  }
++
++  publishPreparedElements(prepared: PreparedSceneElements) {
++    const candidate = this.preparedElements.get(prepared.token);
++    if (!candidate || candidate.published || candidate.baseRevision !== this.publicationRevision) {
++      throw new Error("Unknown prepared Scene elements");
++    }
++    candidate.published = true;
++    this.elements = candidate.elements;
++    this.elementsMap = candidate.elementsMap;
++    this.nonDeletedElements = candidate.nonDeletedElements;
++    this.nonDeletedElementsMap = candidate.nonDeletedElementsMap;
++    this.frames = candidate.frames;
++    this.nonDeletedFramesLikes = candidate.nonDeletedFramesLikes;
++    this.elements.forEach((element) => Scene.mapElementToScene(element, this));
++    this.publicationRevision++;
++    // The nonce identifies the newly published Scene version. Advance it with
++    // the data so a later notification cannot make that same version appear
++    // to be a second Scene change.
++    this.sceneNonce = randomInteger();
++  }
++
++  readPreparedElements(prepared: PreparedSceneElements) {
++    const candidate = this.preparedElements.get(prepared.token);
++    if (!candidate || candidate.published || candidate.baseRevision !== this.publicationRevision) {
++      throw new Error("Unknown prepared Scene elements");
++    }
++    return structuredClone(candidate.elements) as OrderedExcalidrawElement[];
++  }
++
++  notifyPreparedElements(prepared: PreparedSceneElements) {
++    const candidate = this.preparedElements.get(prepared.token);
++    if (!candidate || !candidate.published || candidate.notified) {
++      throw new Error("Unknown prepared Scene notification");
++    }
++    candidate.notified = true;
++    const errors: unknown[] = [];
++    for (const callback of Array.from(this.callbacks)) {
++      try {
++        callback();
++      } catch (error) {
++        errors.push(error);
++        console.error("Couldn't notify Scene subscriber", error);
++      }
++    }
++    return errors;
++  }
++
++  releasePreparedElements(prepared: PreparedSceneElements) {
++    return this.preparedElements.delete(prepared.token);
++  }
++
+   triggerUpdate() {
++    this.publicationRevision++;
+     this.sceneNonce = randomInteger();
+ 
+     for (const callback of Array.from(this.callbacks)) {
+--- a/packages/excalidraw/store.ts
++++ b/packages/excalidraw/store.ts
+@@ -1,10 +1,16 @@
+ import { getDefaultAppState } from "./appState";
+-import { AppStateChange, ElementsChange } from "./change";
++import {
++  AppStateChange,
++  calculateHistoryImpactFromObserved,
++  ElementsChange,
++} from "./change";
++import type { HistoryImpact } from "./change";
+ import { ENV } from "./constants";
+ import { newElementWith } from "./element/mutateElement";
+ import { deepCopyElement } from "./element/newElement";
+ import type { OrderedExcalidrawElement } from "./element/types";
+ import { Emitter } from "./emitter";
++import type { History } from "./history";
+ import type { AppState, ObservedAppState } from "./types";
+ import type { ValueOf } from "./utility-types";
+ import { isShallowEqual } from "./utils";
+@@ -90,8 +96,12 @@
+       !["action", "external", "native", "load", "unknown"].includes(source.origin)) {
+     throw new Error("Invalid History source origin");
+   }
+-  if (source.operationId !== undefined && typeof source.operationId !== "string") {
++  if (source.operationId !== undefined &&
++      (typeof source.operationId !== "string" || !source.operationId.trim())) {
+     throw new Error("Invalid History source operation ID");
++  }
++  if (source.actor === "ai" && source.operationId === undefined) {
++    throw new Error("AI History source requires an operation ID");
+   }
+   return Object.freeze({ actor: source.actor,
+     ...(source.origin === undefined ? {} : { origin: source.origin }),
+@@ -103,10 +113,24 @@
+     public readonly elementsChange: ElementsChange,
+     public readonly appStateChange: AppStateChange,
+     public readonly source: HistorySource,
++    public readonly impact: HistoryImpact,
+   ) {
+     Object.freeze(this);
+   }
+ }
++
++export type PreparedStoreIncrement = Readonly<{ token: object }>;
++type PreparedStoreIncrementState = {
++  baseSnapshot: Snapshot;
++  baseRevision: number;
++  nextSnapshot: Snapshot;
++  event: StoreIncrementEvent | null;
++};
++export type ReservedStoreIncrement = Readonly<{ token: object }>;
++type ReservedStoreIncrementState = PreparedStoreIncrementState & {
++  published: boolean;
++  notified: boolean;
++};
+ 
+ /**
+  * Store which captures the observed changes and emits them as `StoreIncrementEvent` events.
+@@ -168,6 +192,25 @@
+   private uncapturedSource: HistorySource | undefined;
+   private _snapshot = Snapshot.empty();
+   private _revision = 0;
++  private preparedIncrements = new WeakMap<
++    object,
++    PreparedStoreIncrementState
++  >();
++  private reservedIncrements = new WeakMap<
++    object,
++    ReservedStoreIncrementState
++  >();
++  private isPublishingIncrement = false;
++  private history: History | null = null;
++
++  /** Registers the single internal History participant for App transactions. */
++  public attachHistory(history: History) {
++    this.assertNotPublishingIncrement();
++    if (this.history && this.history !== history) {
++      throw new Error("Store History participant is already attached");
++    }
++    this.history = history;
++  }
+ 
+   public get revision() {
+     return this._revision;
+@@ -178,6 +221,7 @@
+   }
+ 
+   public set snapshot(snapshot: Snapshot) {
++    this.assertNotPublishingIncrement();
+     if (this._snapshot !== snapshot) {
+       this._revision++;
+     }
+@@ -186,6 +230,7 @@
+ 
+   // TODO: Suspicious that this is called so many places. Seems error-prone.
+   public shouldCaptureIncrement = (source?: HistorySource) => {
++    this.assertNotPublishingIncrement();
+     const next = normalizeHistorySource(source);
+     this.scheduledCaptureSource = this.scheduledCaptureSource === undefined
+       ? next
+@@ -194,6 +239,7 @@
+   };
+ 
+   public noteUncapturedChange = (source?: HistorySource) => {
++    this.assertNotPublishingIncrement();
+     const next = normalizeHistorySource(source);
+     this.uncapturedSource = this.uncapturedSource === undefined
+       ? next
+@@ -201,6 +247,7 @@
+   };
+ 
+   public shouldUpdateSnapshot = () => {
++    this.assertNotPublishingIncrement();
+     // A NEVER update may already be live in the scene before Store commits it.
+     this._revision++;
+     if (this.scheduledCaptureSource !== undefined) {
+@@ -217,7 +264,8 @@
+   public commit = (
+     elements: Map<string, OrderedExcalidrawElement> | undefined,
+     appState: AppState | ObservedAppState | undefined,
+-  ): void => {
++  ) => {
++    this.assertNotPublishingIncrement();
+     try {
+       // Capture has precedence since it also performs update
+       if (this.scheduledActions.has(CaptureUpdateAction.IMMEDIATELY)) {
+@@ -228,8 +276,9 @@
+             : this.scheduledCaptureSource === undefined
+               ? this.uncapturedSource
+               : Store.mergeSources(this.uncapturedSource, this.scheduledCaptureSource);
+-        this.captureIncrement(elements, appState, source);
++        const result = this.captureIncrement(elements, appState, source);
+         this.uncapturedSource = undefined;
++        return result;
+       } else if (this.scheduledActions.has(CaptureUpdateAction.NEVER)) {
+         this.updateSnapshot(elements, appState);
+         this.uncapturedSource = undefined;
+@@ -247,12 +296,30 @@
+     appState: AppState | ObservedAppState | undefined,
+     source?: HistorySource,
+   ) => {
++    const mergedSource = this.uncapturedSource === undefined
++      ? source
++      : source === undefined
++        ? this.uncapturedSource
++        : Store.mergeSources(this.uncapturedSource, normalizeHistorySource(source));
++    const prepared = this.prepareIncrement(elements, appState, mergedSource);
++    const result = this.publishPreparedIncrementWithHistory(prepared);
++    this.uncapturedSource = undefined;
++    return result;
++  };
++
++  /** Calculates snapshot and delta without mutating the live Store. */
++  public prepareIncrement = (
++    elements: Map<string, OrderedExcalidrawElement> | undefined,
++    appState: AppState | ObservedAppState | undefined,
++    source?: HistorySource,
++  ): PreparedStoreIncrement => {
++    this.assertNotPublishingIncrement();
+     const prevSnapshot = this.snapshot;
++    const baseRevision = this._revision;
+     const nextSnapshot = this.snapshot.maybeClone(elements, appState);
+-
+-    // Optimisation, don't continue if nothing has changed
++    let event: StoreIncrementEvent | null = null;
++
+     if (prevSnapshot !== nextSnapshot) {
+-      // Calculate and record the changes based on the previous and next snapshot
+       const elementsChange = nextSnapshot.meta.didElementsChange
+         ? ElementsChange.calculate(prevSnapshot.elements, nextSnapshot.elements)
+         : ElementsChange.empty();
+@@ -262,25 +329,173 @@
+         : AppStateChange.empty();
+ 
+       if (!elementsChange.isEmpty() || !appStateChange.isEmpty()) {
+-        // Notify listeners with the increment
+-        this.onStoreIncrementEmitter.trigger(
+-          new StoreIncrementEvent(
+-            elementsChange,
+-            appStateChange,
+-            normalizeHistorySource(source),
++        event = new StoreIncrementEvent(
++          elementsChange,
++          appStateChange,
++          normalizeHistorySource(source),
++          calculateHistoryImpactFromObserved(
++            prevSnapshot.elements,
++            nextSnapshot.elements,
++            prevSnapshot.appState,
++            nextSnapshot.appState,
+           ),
+         );
+       }
+-
+-      // Update snapshot
+-      this.snapshot = nextSnapshot;
+-    }
+-  };
++    }
++
++    const token = Object.freeze({});
++    this.preparedIncrements.set(token, {
++      baseSnapshot: prevSnapshot,
++      baseRevision,
++      nextSnapshot,
++      event,
++    });
++    return Object.freeze({ token });
++  };
++
++  public cancelPreparedIncrement(prepared: PreparedStoreIncrement): boolean {
++    return this.preparedIncrements.delete(prepared.token);
++  }
++
++  public reservePreparedIncrement(
++    prepared: PreparedStoreIncrement,
++  ): ReservedStoreIncrement {
++    this.assertNotPublishingIncrement();
++    const candidate = this.preparedIncrements.get(prepared.token);
++    if (!candidate) {
++      throw new Error("Unknown prepared Store increment");
++    }
++    if (
++      candidate.baseSnapshot !== this._snapshot ||
++      candidate.baseRevision !== this._revision
++    ) {
++      this.preparedIncrements.delete(prepared.token);
++      throw new Error("Stale prepared Store increment");
++    }
++    this.preparedIncrements.delete(prepared.token);
++    this.isPublishingIncrement = true;
++    const token = Object.freeze({});
++    this.reservedIncrements.set(token, {
++      ...candidate,
++      published: false,
++      notified: false,
++    });
++    return Object.freeze({ token });
++  }
++
++  public publishReservedIncrement(reserved: ReservedStoreIncrement): void {
++    const candidate = this.reservedIncrements.get(reserved.token);
++    if (!candidate || candidate.published) {
++      throw new Error("Unknown reserved Store increment");
++    }
++    candidate.published = true;
++    if (candidate.nextSnapshot !== candidate.baseSnapshot) {
++      this._snapshot = candidate.nextSnapshot;
++      this._revision++;
++    }
++  }
++
++  public notifyReservedIncrement(
++    reserved: ReservedStoreIncrement,
++  ): readonly unknown[] {
++    const candidate = this.reservedIncrements.get(reserved.token);
++    if (!candidate || !candidate.published || candidate.notified) {
++      throw new Error("Unknown reserved Store notification");
++    }
++    candidate.notified = true;
++    if (!candidate.event) {
++      return [];
++    }
++    const errors = this.onStoreIncrementEmitter.triggerAllSettled(
++      candidate.event,
++    );
++    for (const error of errors) {
++      console.error("Couldn't notify Store subscribers", error);
++    }
++    return errors;
++  }
++
++  public releaseReservedIncrement(reserved: ReservedStoreIncrement): boolean {
++    const released = this.reservedIncrements.delete(reserved.token);
++    if (released) {
++      this.isPublishingIncrement = false;
++    }
++    return released;
++  }
++
++  /** App-only joint publication: all validation precedes either live write. */
++  public publishPreparedIncrementWithHistory(
++    preparedStore: PreparedStoreIncrement,
++  ) {
++    const candidate = this.preparedIncrements.get(preparedStore.token);
++    if (!candidate) {
++      throw new Error("Unknown prepared Store increment");
++    }
++    const history = this.history;
++    let preparedHistory: ReturnType<History["prepareRecord"]> = null;
++    try {
++      preparedHistory = history && candidate.event
++        ? history.prepareRecord(
++            candidate.event.elementsChange,
++            candidate.event.appStateChange,
++            candidate.event.source,
++          )
++        : null;
++    } catch (error) {
++      this.cancelPreparedIncrement(preparedStore);
++      throw error;
++    }
++    let reservedHistory: ReturnType<History["reservePreparedRecord"]> | null = null;
++    let reservedStore: ReservedStoreIncrement;
++    try {
++      reservedHistory = history && preparedHistory
++        ? history.reservePreparedRecord(preparedHistory)
++        : null;
++      reservedStore = this.reservePreparedIncrement(preparedStore);
++    } catch (error) {
++      if (reservedHistory) {
++        history!.releaseReservedRecord(reservedHistory);
++      }
++      this.cancelPreparedIncrement(preparedStore);
++      if (history && preparedHistory) {
++        history.cancelPreparedRecord(preparedHistory);
++      }
++      throw error;
++    }
++    try {
++      this.publishReservedIncrement(reservedStore);
++      const record = reservedHistory
++        ? history!.publishReservedRecord(reservedHistory)
++        : null;
++      const historyErrors = reservedHistory
++        ? history!.notifyReservedRecord(reservedHistory)
++        : [];
++      const storeErrors = this.notifyReservedIncrement(reservedStore);
++      return Object.freeze({
++        historyErrors,
++        storeErrors,
++        record,
++        storeEvent: candidate.event,
++      });
++    } finally {
++      if (reservedHistory) {
++        history!.releaseReservedRecord(reservedHistory);
++      }
++      this.releaseReservedIncrement(reservedStore);
++    }
++  }
++
++  private assertNotPublishingIncrement() {
++    if (this.isPublishingIncrement) {
++      throw new Error("Cannot mutate Store during increment notification");
++    }
++  }
+ 
+   public updateSnapshot = (
+     elements: Map<string, OrderedExcalidrawElement> | undefined,
+     appState: AppState | ObservedAppState | undefined,
+   ) => {
++    this.assertNotPublishingIncrement();
+     const nextSnapshot = this.snapshot.maybeClone(elements, appState);
+ 
+     if (this.snapshot !== nextSnapshot) {
+@@ -317,6 +532,7 @@
+   };
+ 
+   public clear = (): void => {
++    this.assertNotPublishingIncrement();
+     this.snapshot = Snapshot.empty();
+     this.scheduledActions = new Set();
+     this.scheduledCaptureSource = undefined;
+--- a/packages/excalidraw/types.ts
++++ b/packages/excalidraw/types.ts
+@@ -42,6 +42,7 @@
+ import type { SnapLine } from "./snapping";
+ import type { Merge, MaybePromise, ValueOf, MakeBrand } from "./utility-types";
+ import type { CaptureUpdateActionType, HistorySource } from "./store";
++import type { HistoryImpact } from "./change";
+ import type { UserIdleState } from "./constants";
+ 
+ export type SocketId = string & { _brand: "SocketId" };
+@@ -760,6 +761,52 @@
+ 
+ export type UnsubscribeCallback = () => void;
+ 
++export type PublicHistoryPreview = Readonly<{
++  token: object;
++  sessionId: string;
++  revision: number;
++  direction: "undo" | "redo";
++  consumedEntries: ReadonlyArray<Readonly<{
++    entryId: string;
++    sequence: number | null;
++    source: HistorySource;
++  }>>;
++  hasUnknownSource: boolean;
++  impact: HistoryImpact;
++  impactDigest: string;
++}>;
++
++type HistoryCommittedSourceEventBase = Readonly<{
++  eventId: string;
++  sessionId: string;
++  sequence: number;
++  source: HistorySource;
++  impact: HistoryImpact;
++  impactDigest: string;
++}>;
++
++export type HistoryCommittedSourceEvent =
++  | (HistoryCommittedSourceEventBase & Readonly<{
++      kind: "entry";
++      entryId: string;
++    }>)
++  | (HistoryCommittedSourceEventBase & Readonly<{
++      kind: "external";
++    }>);
++
++export type HistoryRequestDecision = "commit" | "cancel" | "defer";
++export type HistoryRequestHandler = (
++  preview: PublicHistoryPreview,
++) => HistoryRequestDecision;
++
++export type HistorySourceCursor = Readonly<{
++  sessionId: string;
++  revision: number;
++  latestSequence: number;
++  oldestReachableEntrySequence: number | null;
++  reachableCoverage: "complete" | "incomplete";
++}>;
++
+ export interface ExcalidrawImperativeAPI {
+   updateScene: InstanceType<typeof App>["updateScene"];
+   updateLibrary: InstanceType<typeof Library>["updateLibrary"];
+@@ -769,6 +816,15 @@
+   >["getSceneElementsIncludingDeleted"];
+   history: {
+     clear: InstanceType<typeof App>["resetHistory"];
++    inspect: InstanceType<typeof App>["inspectPublicHistory"];
++    prepare: InstanceType<typeof App>["preparePublicHistoryTransition"];
++    cancel: InstanceType<typeof App>["cancelPublicHistoryTransition"];
++    commit: InstanceType<typeof App>["commitPublicHistoryTransition"];
++    onCommitted: (
++      callback: (event: HistoryCommittedSourceEvent) => void,
++    ) => UnsubscribeCallback;
++    onRequest: (handler: HistoryRequestHandler) => UnsubscribeCallback;
++    getCursor: () => HistorySourceCursor;
+   };
+   getSceneElements: InstanceType<typeof App>["getSceneElements"];
+   getAppState: () => InstanceType<typeof App>["state"];

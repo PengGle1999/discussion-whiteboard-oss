@@ -1,0 +1,95 @@
+{
+  "upstreamCommit": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+  "files": [
+    {
+      "path": "packages/excalidraw/actions/actionHistory.tsx",
+      "upstreamSha256": "24c12ec887f18e676e79d5b7c0d14f79cb84db6878826e1bf52ee7a35cb3e83b",
+      "modifiedSha256": "b1aaacd9e3a0c5fb3f25f62d285157e229397e149d49cf5e8aa012cfd7d6ba61",
+      "modifiedTextSha256": "b1aaacd9e3a0c5fb3f25f62d285157e229397e149d49cf5e8aa012cfd7d6ba61"
+    },
+    {
+      "path": "packages/excalidraw/actions/actionProperties.tsx",
+      "upstreamSha256": "3a5c6834726f20b8ba270e7d81c47a86dd31ea1fe196351b08a5a0df58f6d287",
+      "modifiedSha256": "2aed078097dd8984e14db10d8a77d2a3aeba619f9f10de0b44515acad1eeef15",
+      "modifiedTextSha256": "6ff0dfd4dbd559ea733377b6443447a7697ee457db3c56f8f356e75a0f45f407"
+    },
+    {
+      "path": "packages/excalidraw/actions/manager.tsx",
+      "upstreamSha256": "5d84d3e28c475cb49522888c9016455d24fce26049a7c1ff415194abe0f2bd29",
+      "modifiedSha256": "5d84d3e28c475cb49522888c9016455d24fce26049a7c1ff415194abe0f2bd29",
+      "modifiedTextSha256": "5d84d3e28c475cb49522888c9016455d24fce26049a7c1ff415194abe0f2bd29"
+    },
+    {
+      "path": "packages/excalidraw/actions/types.ts",
+      "upstreamSha256": "a80abdb2afb5b0b4e4f5216d3c227b399e314cfcbe6b17edbf2377b04ed04a5a",
+      "modifiedSha256": "2b63a4bda1bd5de09c1de35af9c0822a6aa00a8310498cab775e16a9cb42b8ab",
+      "modifiedTextSha256": "2b63a4bda1bd5de09c1de35af9c0822a6aa00a8310498cab775e16a9cb42b8ab"
+    },
+    {
+      "path": "packages/excalidraw/change.ts",
+      "upstreamSha256": "f9b58bdea33d87990006d899ae02aa20e59aa9919ee2ad1618e96da72e683900",
+      "modifiedSha256": "80582585c66385eb55911db4d3d1cec3dc1ca175d8762175199cf9256bc9c1c4",
+      "modifiedTextSha256": "80582585c66385eb55911db4d3d1cec3dc1ca175d8762175199cf9256bc9c1c4"
+    },
+    {
+      "path": "packages/excalidraw/components/App.tsx",
+      "upstreamSha256": "95af7c5ddc2bf3d1bc38162808d9930e8715868d642c7f254cb9195e0d7abbcc",
+      "modifiedSha256": "df66030239b01ac534265fe346ed66cc02ad4bf7a583ca66523c17cc220b707e",
+      "modifiedTextSha256": "df66030239b01ac534265fe346ed66cc02ad4bf7a583ca66523c17cc220b707e"
+    },
+    {
+      "path": "packages/excalidraw/element/newElement.ts",
+      "upstreamSha256": "efef02a77390600934a5739721927219f957682f25bd962c10247ae9ce847d44",
+      "modifiedSha256": "6e05eb681836cfa1fa66b3391d40e1af4be01805320f2ba9465d9b692e5656a0",
+      "modifiedTextSha256": "1e915fd6854849897ab6eba428e098bc30171d62ad6ea7e40bc9a3aaf0ea82be"
+    },
+    {
+      "path": "packages/excalidraw/element/resizeElements.ts",
+      "upstreamSha256": "1ea14cf3ab67801473f4fadc109d88d3b3472e44f07367aa0bcadf3b3c180533",
+      "modifiedSha256": "a08ea89d02ee1a399172e2e8da03a816b91fe4da19ead4c26238658fbf0ce8e4",
+      "modifiedTextSha256": "e648dd586f0a8d9ddf39974dcfb78996526df80043e0e3ee84fcbf79b2621fea"
+    },
+    {
+      "path": "packages/excalidraw/element/textElement.ts",
+      "upstreamSha256": "d44e477bb37b980e706c184fae8a29a2e1225cb75f8755752a8c1e2b86be0a24",
+      "modifiedSha256": "a84d0dcc6af9e3caafb5d9a5a1b84037dcf826a3aad5ed9fcc2e31260539ce03",
+      "modifiedTextSha256": "5431323ae540d5de865047595dded804ffd7a64c358f870820c3c4f53a39853b"
+    },
+    {
+      "path": "packages/excalidraw/element/transformHandles.ts",
+      "upstreamSha256": "065fbfcfe2cbfbdb108683363a7b2a6712f23ca234d61ff9ef5b5f2a08beed32",
+      "modifiedSha256": "202c5152d60ff9cdd757cd549ffc2325923e60b4ef0b073d5f27e68d39f1bb86",
+      "modifiedTextSha256": "a753ae8d54a4042d83f15178705ab128c01ad95d2ac3b540f0aa59700d060906"
+    },
+    {
+      "path": "packages/excalidraw/emitter.ts",
+      "upstreamSha256": "c1b878ab1f8c8e215eb77529e66be84b9b393e839d70ff4ced190f5d45ef695e",
+      "modifiedSha256": "39285143f2f6a86033923bff28d16203282024a09129273add64dfefb219d13b",
+      "modifiedTextSha256": "39285143f2f6a86033923bff28d16203282024a09129273add64dfefb219d13b"
+    },
+    {
+      "path": "packages/excalidraw/history.ts",
+      "upstreamSha256": "5830aa06fd28249569f24b126189ab514ddb209c8a458807e246bf61d902e0d9",
+      "modifiedSha256": "ccf25d310fcfac8cef6c12ff0c50f746f826b817551c360acc022c86e965264c",
+      "modifiedTextSha256": "ccf25d310fcfac8cef6c12ff0c50f746f826b817551c360acc022c86e965264c"
+    },
+    {
+      "path": "packages/excalidraw/scene/Scene.ts",
+      "upstreamSha256": "befda5de3bb007fae2c558022cb87460921cab182ddf56304d3a458d83c0d40c",
+      "modifiedSha256": "a59a52af9b3fefd356fa57c4c31c23d799d77d18041cd1824535adde79e3d538",
+      "modifiedTextSha256": "a59a52af9b3fefd356fa57c4c31c23d799d77d18041cd1824535adde79e3d538"
+    },
+    {
+      "path": "packages/excalidraw/store.ts",
+      "upstreamSha256": "2598ae217e7cd14a84dd2f98b8bca9a5d781bcca393a15b21aae99d5eec7d12c",
+      "modifiedSha256": "39131b3e56995a6b3b324f94339d2f2db2ea54d4daa3f3a1240d4974ed4b0571",
+      "modifiedTextSha256": "39131b3e56995a6b3b324f94339d2f2db2ea54d4daa3f3a1240d4974ed4b0571"
+    },
+    {
+      "path": "packages/excalidraw/types.ts",
+      "upstreamSha256": "d4d59445d7d2cf4b22550f0fc50a5584bfee7137e1e093812190d2d75e408ed1",
+      "modifiedSha256": "57e4625a93810c2ccadaf643501bd1f9aac0ffe25d3606dc0064db489aab52e4",
+      "modifiedTextSha256": "57e4625a93810c2ccadaf643501bd1f9aac0ffe25d3606dc0064db489aab52e4"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Dependencies and package-manager caches
+node_modules/
+.npm-cache/
+.pnpm-store/
+
+# Generated build and test output
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Local runtime, fixtures, and browser profiles
+.runtime/
+tmp/
+.browser-profile/
+.worktrees/
+
+# Local secrets and machine-specific settings
+.codex/
+.agents/
+.env
+.env.*
+!.env.example
+
+# Operating-system metadata
+Thumbs.db
+.DS_Store

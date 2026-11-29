@@ -1,0 +1,13 @@
+{
+  "name": "whiteboard-excalidraw-build-tools",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "esbuild-sass-plugin": "3.3.1",
+    "sass": "1.97.3",
+    "dotenv": "16.0.1",
+    "open-color": "1.9.1",
+    "sass-embedded": "1.97.3"
+  }
+}
