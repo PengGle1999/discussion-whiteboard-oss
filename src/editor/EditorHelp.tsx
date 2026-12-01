@@ -1,3 +1,4 @@
+import { UpdateNotice } from '../updates/UpdateNotice'
 import { useEffect, useId, useRef, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { RibbonGuide,RibbonIntroduction } from './RibbonGuide'
@@ -62,7 +63,7 @@ export function EditorHelp({ language, onLanguage, root, onOpenHelp }: { onOpenH
   }}>{name==='keyboard'?'鍵盤操作':name==='mouse'?'滑鼠操作':'功能區'}</button>)}</div>
   const supplemental = <section className="supplemental-help" role="tabpanel" id={`${tabId}-mouse-panel`} aria-labelledby={`${tabId}-mouse-tab`} hidden={tab!=='mouse'}><MouseGuide/></section>
   const ribbon=<section role="tabpanel" id={`${tabId}-ribbon-panel`} aria-labelledby={`${tabId}-ribbon-tab`} hidden={tab!=='ribbon'}><RibbonGuide en={language==='en'}/></section>
-  return <div className="editor-help"><RibbonIntroduction en={language==='en'}/>
+  return <div className="editor-help"><UpdateNotice en={language==='en'}/><RibbonIntroduction en={language==='en'}/>
     <button type="button" className="language-trigger" aria-label="切換語言" title="切換語言" aria-expanded={languageOpen} onClick={() => setLanguageOpen(!languageOpen)}><ToolIcon name="language"/></button>
     {languageOpen && <label className="language-popover">畫布語言 <select value={language} onChange={e => onLanguage(e.target.value === 'en' ? 'en' : 'zh-TW')}><option value="zh-TW">繁體中文</option><option value="en">English</option></select></label>}
     <button ref={trigger} className="help-trigger" aria-label="操作說明" title="操作說明" type="button" aria-expanded={root ? !!nativeContent : open} onClick={() => { if (onOpenHelp) onOpenHelp(); else if (root) root.current?.querySelector<HTMLButtonElement>('.excalidraw .help-icon')?.click(); else setOpen(!open) }}>?</button>

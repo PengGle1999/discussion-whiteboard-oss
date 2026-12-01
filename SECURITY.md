@@ -31,3 +31,9 @@ See [publication candidate verification](docs/security/publication-dependency-re
 2026-11-29 已透過 GitHub API 核對 Issues 與私密漏洞回報啟用。一般問題：[Issues](https://github.com/PengGle1999/discussion-whiteboard-oss/issues)；漏洞：[私密回報](https://github.com/PengGle1999/discussion-whiteboard-oss/security/advisories/new)。
 
 Verified through GitHub API on 2026-11-29: Issues and private vulnerability reporting are enabled at the links above. Do not post vulnerability details in public issues.
+
+## 更新查詢 / Update checks
+
+手動查詢與使用者自行開啟的啟動查詢只讀固定公開倉庫的 GitHub Release 資訊，不送白板資料、憑證或 referrer。GitHub 可見連線 IP 與一般請求資訊。每次頁面生命週期最多一次自動查詢，不輪詢；失敗不自動重試。版本須通過數字格式檢查，連結由本機組合，不採用遠端 HTML 或網址。此功能不安裝、不執行命令、不修改白板資料。開關隨設定檔共用；共享該設定檔的瀏覽器亦會沿用。
+
+Manual and opt-in startup checks query only this public repository's release metadata, without board content, credentials or referrer. GitHub sees connection metadata. One startup check per page lifetime, no polling or automatic retries. Only validated stable numeric versions are accepted; links are constructed locally and remote HTML/URLs are never executed. No installer, command execution or board mutation. Opt-in follows the selected settings profile, including other browsers sharing it.

@@ -5,6 +5,7 @@ export const readMethods = ['getActivePointer', 'readWorkspace', 'getAttachment'
 export const writeMethods = ['initializeFromLegacy', 'commitWorkspace', 'putAttachment', 'putAttachmentIfAbsent', 'deleteAttachment', 'stage', 'verify', 'activate'] as const
 export type RepositoryMethod = keyof GenerationRepository
 export const preferenceKeys = [
+  'discussion-whiteboard.update-check.v1',
   'discussion-whiteboard.toolbar-layout.v1', 'discussion-whiteboard.toolbar.v2', 'discussion-whiteboard.toolbar.v1',
   'discussion-whiteboard.ribbon-labels.v1', 'discussion-whiteboard.toolbar-dock.v1',
   'discussion-whiteboard.mouse.v1', 'discussion-whiteboard.ribbon-intro.v1',

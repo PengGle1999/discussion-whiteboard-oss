@@ -51,3 +51,7 @@ This project is not ready for public network hosting. Do not expose its local se
 - [Implementation map](CURRENT.md)
 
 Update both language READMEs when capabilities, setup, license or safety boundaries change.
+
+## Versions and updates
+
+Use **Updates** in the board header for a manual check. Startup checking is off by default, stored in your settings profile and runs at most once per page lifetime. No background polling or automatic installation. Requests go only to GitHub public release metadata, without board contents; GitHub sees your IP and ordinary request metadata. Only stable releases are announced. Offline/rate-limit failures do not block editing. See [release notes and upgrade steps](docs/releases.md) and the [maintainer release procedure](docs/releasing.md).

@@ -114,18 +114,18 @@
     },
     {
       "path": "README.en.md",
-      "sha256": "be0920fb6cbd692cc4ddc4819ef3e2cd720be2adfba41cd1384ae1a75644f755",
-      "bytes": 4262
+      "sha256": "0aebf73033f53fd6798da717f4e3a216a4636d3adaad4f67630fbd9ec8824a1f",
+      "bytes": 4830
     },
     {
       "path": "README.md",
-      "sha256": "734e0ce2ed9cd4f8e82c2ae9274bb8f3b29962b431dfdc294ec8158d673e4db0",
-      "bytes": 7364
+      "sha256": "ed231b4e05c50d241c2cd2e030b531a25cfe7626bdc9c7a6634ae4999f5774de",
+      "bytes": 7831
     },
     {
       "path": "SECURITY.md",
-      "sha256": "e493575cc227a591202f2b4301b2d6f39b695a9b03f7cefeece94e7a4b3912e0",
-      "bytes": 3517
+      "sha256": "20dbf2bea6d563a2504fc5c28dd61bd185d48cbd9b09a0ae860ce8d7123a6b6b",
+      "bytes": 4556
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -178,6 +178,16 @@
       "bytes": 1674
     },
     {
+      "path": "docs/releases.md",
+      "sha256": "ca687a9daaaf78fd6ab7557109a3bfcd24a2e01df85f3fb048fe9211755c2c5e",
+      "bytes": 2999
+    },
+    {
+      "path": "docs/releasing.md",
+      "sha256": "90df7313b3d758143c28e533af547fd729502c2a36e7882d33a2c529c97e1c44",
+      "bytes": 2988
+    },
+    {
       "path": "docs/security/publication-dependency-review.md",
       "sha256": "3300708c172bb4a50b3bc106c5e9be12f5758b6db77ef1a99fdfb32cd30f64c0",
       "bytes": 6118
@@ -214,12 +224,12 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "cb9745aec5439fcf2ef9eed531688534741c03fe06f6ed35654ac0dfb2b9ba9f",
+      "sha256": "f09157f8f1f5aa019e5ce2bdcce2b54d9ef5648006f100b4c99fa8b1f5f526a7",
       "bytes": 338321
     },
     {
       "path": "package.json",
-      "sha256": "d6eec5d270092f2f7df451c0f6dcb4749c159e6f25e3ccee02b4cbe9a77134c8",
+      "sha256": "e4bae5772de6946ad7954739b56892e739331679ee5f313fd7f61dc903084fe9",
       "bytes": 1627
     },
     {
@@ -1408,6 +1418,16 @@
       "bytes": 2144
     },
     {
+      "path": "scripts/release-check.mjs",
+      "sha256": "ef3c63075829779a57c65965664458d462cc6fa694d411933753a6cd0be0f6df",
+      "bytes": 1965
+    },
+    {
+      "path": "scripts/release-check.node-test.mjs",
+      "sha256": "dbffbca552b39fa8d856d34994d169bfb82f8fc36d52c35b69a44040614c2af0",
+      "bytes": 755
+    },
+    {
       "path": "scripts/start-whiteboard.ps1",
       "sha256": "3c133a3b7154f4e6ca0fc32a6898b93283e4f2e18b93de494c278cd609770676",
       "bytes": 2133
@@ -2324,8 +2344,8 @@
     },
     {
       "path": "src/editor/EditorHelp.tsx",
-      "sha256": "01abf83533fe0af45f69efc421fe8981396633b6dc92e004b7860ed310169e31",
-      "bytes": 5733
+      "sha256": "69439ffd6b4e9ea3d93d345bc5a2880b9c4da3282c551a6107a7a1f2d85cce64",
+      "bytes": 5825
     },
     {
       "path": "src/editor/EditorLayout.test.tsx",
@@ -3509,8 +3529,8 @@
     },
     {
       "path": "src/shared/sharedProtocol.ts",
-      "sha256": "34fe9204235cec77cd9aa92e83f06c245addafc451c0df3701c28a7dc0ac7aae",
-      "bytes": 3720
+      "sha256": "d08dd11304df4dafae7993327bf2ad2f4da214278cdd5e1b469e95f24ae9e12f",
+      "bytes": 3763
     },
     {
       "path": "src/styles.css",
@@ -3531,6 +3551,31 @@
       "path": "src/test/workspaceEncodingObserver.ts",
       "sha256": "de34077f770a1c9d4ab6d747e122b192b1b62d186a97299a18e8300e913f0120",
       "bytes": 1437
+    },
+    {
+      "path": "src/updates/UpdateNotice.test.tsx",
+      "sha256": "32bbb69274d5fbcc0d6601393c71f521b713d09f6fd7b5761e59becb6bc5b10f",
+      "bytes": 3424
+    },
+    {
+      "path": "src/updates/UpdateNotice.tsx",
+      "sha256": "ddb6b74e43d2068b4a03794fc4ff96dc4da4cd15cad059c73f573ce8d08b1f22",
+      "bytes": 3910
+    },
+    {
+      "path": "src/updates/releases.test.ts",
+      "sha256": "b4c84db3afc4f5222411f0069af6d18220c618e1e31ae8ff60dfd0e4aef69ae7",
+      "bytes": 2914
+    },
+    {
+      "path": "src/updates/releases.ts",
+      "sha256": "b8d94602adfaaa9e0ee6b9352e8403e1bc7f2d21fbadcb65e3412f3f0f4948e2",
+      "bytes": 2491
+    },
+    {
+      "path": "src/updates/updates.css",
+      "sha256": "be48062ea5d90f2ff8ba9838c38eb9537b260e4cdd81497a7c4e525b1a3ab497",
+      "bytes": 538
     },
     {
       "path": "src/vite-env.d.ts",
