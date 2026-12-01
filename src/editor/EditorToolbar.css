@@ -160,7 +160,9 @@ body:has(.table-inline-editor) .app-shell .excalidraw .HintViewer { display: non
 .app-shell .excalidraw .layer-ui__wrapper:has(.ribbon-properties) { z-index:9; }
 .app-shell:has(.ribbon-toolbar) .excalidraw :is(.App-menu__left,.App-mobile-menu):not(.ribbon-properties) { display:none!important; }
 .app-shell:has(.ribbon-toolbar) .excalidraw .Island:has(> .App-mobile-menu):not(:has(.ribbon-properties)) { display:none; }
-.app-shell .excalidraw .ribbon-properties.movable-properties { z-index:9; border:0; border-radius:0; box-shadow:none; padding:4px 76px 4px 0; }
+/* Mobile properties share an Island with the hidden native toolbar. Restore
+   only the docked panel; its off-page controls still manage their visibility. */
+.app-shell .excalidraw .ribbon-properties.movable-properties { visibility:visible; pointer-events:auto; z-index:9; border:0; border-radius:0; box-shadow:none; padding:4px 76px 4px 0; }
 .ribbon-property-pages { position:absolute; right:0; top:18px; display:flex; gap:4px; align-items:center; font:12px system-ui; }
 .ribbon-property-pages button { border:0; background:transparent; padding:4px; cursor:pointer; }
 .app-shell:has(.toolbar-retracted) .excalidraw .ribbon-properties { display:none!important; }

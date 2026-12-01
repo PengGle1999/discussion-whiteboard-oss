@@ -2344,8 +2344,8 @@
     },
     {
       "path": "src/editor/EditorToolbar.css",
-      "sha256": "6a3bf125e9a241700cf4fc1d971e7ebff246f4a888cc1e6fe398fe315ce09885",
-      "bytes": 26536
+      "sha256": "b446803c87092e6e441bdae5d0db49547cfb1560f53edd5432648ca93c00e1a3",
+      "bytes": 26738
     },
     {
       "path": "src/editor/EditorToolbar.test.tsx",
