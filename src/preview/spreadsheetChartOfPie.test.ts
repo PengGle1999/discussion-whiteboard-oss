@@ -1,0 +1,17 @@
+import {describe,it,expect} from 'vitest'
+import {parseXml} from './spreadsheetXml'
+import {parseOfPie,renderOfPie} from './spreadsheetChartOfPie'
+const fixture=(type='pie',values=[40,25,20,10,5],split=[3,4])=>`<c:ofPieChart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:ofPieType val="${type}"/><c:ser><c:val><c:numLit><c:ptCount val="${values.length}"/>${values.map((v,i)=>`<c:pt idx="${i}"><c:v>${v}</c:v></c:pt>`).join('')}</c:numLit></c:val></c:ser><c:splitType val="cust"/><c:custSplit>${split.map(i=>`<c:secondPiePt val="${i}"/>`).join('')}</c:custSplit><c:secondPieSize val="60"/><c:serLines/></c:ofPieChart>`
+const parse=(xml:string)=>{const warnings:string[]=[];const model=parseOfPie(parseXml(xml).children[0],warnings);return {model,warnings}}
+describe('explicit custom ofPie charts',()=>{
+ it.each(['pie','bar'])('preserves the %s split and aggregates only the separated points',type=>{const {model,warnings}=parse(fixture(type));expect(warnings).toEqual([]);expect(model?.primary.map(p=>p.value)).toEqual([40,25,20,15]);expect(model?.secondary.map(p=>p.value)).toEqual([10,5]);expect(model?.secondSize).toBe(.6);const svg=renderOfPie(model!,600,400,'<unsafe>');expect(svg).toContain('data-panel="primary"');expect(svg).toContain('data-panel="secondary"');expect(svg).toContain('data-value="15"');expect(svg).toContain('data-fraction="0.6666666666666666"');expect(svg).toContain('data-connector');expect(svg).toContain('&lt;unsafe&gt;');expect(svg).not.toMatch(/NaN|Infinity|<unsafe>/)})
+ it.each(['auto','pos','val','percent'])('does not guess %s splits',split=>{const r=parse(fixture().replace('val="cust"',`val="${split}"`));expect(r.model).toBeNull();expect(r.warnings.join()).toContain('分離')})
+ it.each([[-1,2],[0,0],[NaN,2]].map(values=>({values})))('refuses invalid values ',({values})=>expect(parse(fixture('pie',values,[1])).model).toBeNull())
+ it.each([[9],[3,3],[],[0,1,2,3,4]].map(split=>({split})))('refuses invalid split ',({split})=>expect(parse(fixture('pie',undefined,split)).model).toBeNull())
+ it('refuses partial and duplicate caches, multiple series, and unbounded counts',()=>{const xml=fixture();for(const bad of [xml.replace('<c:pt idx="1"><c:v>25</c:v></c:pt>',''),xml.replace('idx="1"','idx="0"'),xml.replace('</c:ser>','</c:ser><c:ser/>'),xml.replace('val="5"','val="2001"')]){const r=parse(bad);expect(r.model).toBeNull();expect(r.warnings.length).toBeGreaterThan(0)}})
+ it('reads reference caches and escapes source category labels',()=>{const xml=fixture().replace('<c:numLit>','<c:numRef><c:f>Sheet!B2:B6</c:f><c:numCache>').replace('</c:numLit>','</c:numCache></c:numRef>').replace('<c:val>','<c:cat><c:strRef><c:strCache><c:ptCount val="5"/><c:pt idx="3"><c:v>&lt;script&gt;</c:v></c:pt></c:strCache></c:strRef></c:cat><c:val>');const m=parse(xml).model!;expect(m.secondary[0].label).toBe('<script>');expect(renderOfPie(m,600,400)).toContain('&lt;script&gt;');expect(renderOfPie(m,600,400)).not.toContain('<script>')})
+ it('rejects malformed size and honors absent connectors',()=>{expect(parse(fixture().replace('val="60"','val="201"')).model).toBeNull();const m=parse(fixture().replace('<c:serLines/>','')).model!;expect(renderOfPie(m,600,400)).not.toContain('data-connector')})
+ it('keeps tiny values and invalid viewport inputs finite',()=>{const m=parse(fixture('pie',[1e-320,2e-320,3e-320],[2])).model!;expect(m).not.toBeNull();expect(renderOfPie(m,NaN,Infinity)).not.toMatch(/NaN|Infinity/)})
+})
+
+

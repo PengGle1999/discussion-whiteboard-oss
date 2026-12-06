@@ -1,5 +1,6 @@
 import ExcelJS from 'exceljs'
 import {validateOfficePackage} from './officePackage'
+import {spreadsheetCellPackage} from './spreadsheetCellPackage'
 import {attachSpreadsheetMedia,type SheetMedia} from './spreadsheetMedia'
 export type {SheetMedia} from './spreadsheetMedia'
 export type SheetCell={row:number;col:number;text:string;rowSpan:number;colSpan:number;bold:boolean;italic:boolean;color?:string;background?:string;size:number;align:'left'|'center'|'right';wrap:boolean}
@@ -27,7 +28,7 @@ function cellText(cell:ExcelJS.Cell):string{
 }
 export async function parseSpreadsheet(buffer:ArrayBuffer):Promise<WorkbookView>{
  await validateOfficePackage(buffer,'xlsx')
- const book=new ExcelJS.Workbook();await book.xlsx.load(buffer as never)
+ const book=new ExcelJS.Workbook();await book.xlsx.load(await spreadsheetCellPackage(buffer) as never)
  if(book.worksheets.length>100)throw new Error('spreadsheet-limit')
  let count=0,chars=0
  const sheets=book.worksheets.filter(s=>s.state==='visible').map(sheet=>{

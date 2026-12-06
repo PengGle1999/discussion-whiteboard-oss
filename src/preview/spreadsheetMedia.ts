@@ -1,4 +1,5 @@
 import JSZip from 'jszip'
+import {parseChart3d,render3d,type Chart3dView} from './spreadsheetChart3d'
 import {child,children,content,descendants,parseXml,type XmlNode} from './spreadsheetXml'
 import {chartSvg,parseChart,type ChartView} from './spreadsheetChart'
 import {chartExSvg,parseChartEx,type ChartExView} from './spreadsheetChartEx'
@@ -25,10 +26,10 @@ function position(n:XmlNode|undefined,rows:number[],columns:number[]){
 }
 export async function attachSpreadsheetMedia(buffer:ArrayBuffer,sheets:SheetTarget[]):Promise<void>{
  const zip=await JSZip.loadAsync(buffer);let mediaCount=0,pixels=0,bytes=0
- const generatedChart=(model:ChartView|ChartExView,width:number,height:number)=>{
+ const generatedChart=(model:ChartView|ChartExView|Chart3dView,width:number,height:number)=>{
   pixels+=Math.max(240,Math.min(1600,width))*Math.max(180,Math.min(1200,height))
   if(pixels>32000000)throw new Error('spreadsheet-media-limit')
-  const dataUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('kind' in model?chartExSvg(model,width,height):chartSvg(model,width,height));bytes+=dataUrl.length
+  const dataUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('rotX' in model?render3d(model,width,height):'kind' in model?chartExSvg(model,width,height):chartSvg(model,width,height));bytes+=dataUrl.length
   if(bytes>16000000)throw new Error('spreadsheet-media-limit');return dataUrl
  }
 
@@ -70,7 +71,7 @@ export async function attachSpreadsheetMedia(buffer:ArrayBuffer,sheets:SheetTarg
      const rootTag=chartXml.replace(/<!--[\s\S]*?-->|<\?[\s\S]*?\?>/g,'').trim().match(/^<([^\s/>]+)/)?.[1]??''
      const rootNamespace=rootTag.includes(':')?`xmlns:${rootTag.split(':')[0]}`:'xmlns'
      const chartEx=chartRoot?.name==='chartSpace'&&chartRoot.attrs[rootNamespace]==='http://schemas.microsoft.com/office/drawing/2014/chartex'
-     const model=chartEx?parseChartEx(chartXml):parseChart(chartXml);sheet.warnings.push(...model.warnings)
+     const model=chartEx?parseChartEx(chartXml):(parseChart3d(chartXml)??parseChart(chartXml));sheet.warnings.push(...model.warnings)
      sheet.media.push({kind:'chart',...p,width,height,title:model.title||title||'圖表',dataUrl:generatedChart(model,width,height)})
     }else {const warning='未支援的繪圖物件（圖形或新版圖表）';sheet.warnings.push(warning);sheet.media.push({kind:'chart',...p,width,height,title:title||warning,dataUrl:generatedChart({title:title||warning,groups:[],warnings:[warning]},width,height)})}
    }

@@ -18,7 +18,8 @@ export function parseChartEx(xml:string):ChartExView{
  if(series.length!==1&&!pareto)return fail('新版圖表多系列或組合配置尚未支援')
  if(series.some(n=>['1','true'].includes(n.attrs.hidden)))return fail('新版圖表隱藏系列配置尚未支援')
  const s=series[0],kind=s.attrs.layoutId
- if(!['waterfall','funnel','treemap','sunburst','boxWhisker','clusteredColumn'].includes(kind))return fail(kind==='regionMap'?'地圖圖表缺少可離線呈現的地理邊界，未載入外部地圖':`新版圖表 ${kind||'未知'} 的分箱／統計配置尚未支援`)
+ if(kind==='regionMap')return fail(descendants(s,'geoCache').length?'地圖圖表已有內嵌地理快取，但其編碼／區域對應尚未支援；未載入外部地圖':'地圖圖表未包含地理快取，無法離線解析區域邊界；未載入外部地圖')
+ if(!['waterfall','funnel','treemap','sunburst','boxWhisker','clusteredColumn'].includes(kind))return fail(`新版圖表 ${kind||'未知'} 的分箱／統計配置尚未支援`)
  const id=child(s,'dataId')?.attrs.val,data=descendants(root,'data').filter(d=>d.attrs.id===id)
  if(data.length!==1)return fail('新版圖表缺少唯一內嵌資料來源')
  const nums=children(data[0],'numDim').filter(n=>n.attrs.type==='val'),cats=children(data[0],'strDim').filter(n=>n.attrs.type==='cat')

@@ -1,8 +1,9 @@
+import {parseOfPie,renderOfPie,type OfPieModel} from './spreadsheetChartOfPie'
 import {readAxes,valueScale,xScale,type ChartAxis} from './spreadsheetChartAxes'
 import {child,children,content,descendants,parseXml,val,type XmlNode} from './spreadsheetXml'
 export type ChartSeries={name:string;values:(number|null)[];categories:string[];x:(number|null)[];sizes:(number|null)[];color:string}
 export type ChartGroup={kind:string;horizontal:boolean;grouping:string;series:ChartSeries[];style?:string;axisIds:string[];valueAxis?:ChartAxis;categoryAxis?:ChartAxis}
-export type ChartView={title:string;groups:ChartGroup[];warnings:string[]}
+export type ChartView={ofPie?:OfPieModel;title:string;groups:ChartGroup[];warnings:string[]}
 const palette=['#4472c4','#ed7d31','#70ad47','#ffc000','#5b9bd5','#a64d79','#8064a2','#00a6a6']
 const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]!))
 function cached(n:XmlNode|undefined):(string|null)[]{
@@ -18,6 +19,8 @@ export function parseChart(xml:string):ChartView{
  const root=parseXml(xml),plot=descendants(root,'plotArea')[0],title=descendants(root,'title')[0]
  const result:ChartView={title:title?descendants(title,'t').map(content).join(''):'',groups:[],warnings:[]};let seriesCount=0
  if(!plot){result.warnings.push('圖表缺少繪圖區');return result}
+ const projected=plot.children.filter(n=>n.name==='ofPieChart')
+ if(projected.length){if(projected.length!==1||plot.children.filter(n=>/Chart$/.test(n.name)).length!==1)result.warnings.push('未支援複合圓餅組合圖');else result.ofPie=parseOfPie(projected[0],result.warnings)??undefined;return result}
  const supported=['barChart','lineChart','areaChart','pieChart','doughnutChart','scatterChart','bubbleChart','radarChart','stockChart']
  for(const group of plot.children.filter(n=>/Chart$/.test(n.name))){
   if(!supported.includes(group.name)){result.warnings.push(`未支援圖表類型：${group.name}`);continue}
@@ -42,6 +45,7 @@ export function parseChart(xml:string):ChartView{
 }
 /** Emits only our own SVG vocabulary and escaped cached labels. No source XML is copied. */
 export function chartSvg(chart:ChartView,width:number,height:number):string{
+ if(chart.ofPie)return renderOfPie(chart.ofPie,width,height,chart.title)
  const w=Math.max(240,Math.min(1600,width)),h=Math.max(180,Math.min(1200,height)),left=58,top=42,right=w-(chart.groups.some(g=>g.valueAxis?.position==='r')?58:24),bottom=h-64,pw=right-left,ph=bottom-top
  const all=chart.groups.flatMap(g=>g.series),out=[`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" font-size="11" fill="#303846">`]
  const text=(x:number,y:number,t:string,anchor='middle')=>out.push(`<text x="${x}" y="${y}" text-anchor="${anchor}">${esc(t.slice(0,100))}</text>`)

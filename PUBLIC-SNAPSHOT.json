@@ -269,8 +269,8 @@
     },
     {
       "path": "docs/testing/media-preview-validation.md",
-      "sha256": "b9c4640a9341d344f5f34abf9cfc5eaa78d811e6dba10cfbaa033018016b2a1e",
-      "bytes": 7561
+      "sha256": "c2078fc75220a493b547ff849ebdcad39cb28dc01cc71950aabc0ae744101c84",
+      "bytes": 9311
     },
     {
       "path": "docs/testing/platform-validation.md",
@@ -3378,9 +3378,34 @@
       "bytes": 3799
     },
     {
+      "path": "src/preview/fixtures/independent-charts/generate.py",
+      "sha256": "07d21eae71a50ca7d3102aac0795e34b2b085935ee8569e3ed9f947d855d378e",
+      "bytes": 9004
+    },
+    {
+      "path": "src/preview/fixtures/independent-charts/manifest.json",
+      "sha256": "6c56575fcbcffe5c9671af040c98eb70c1e4879d6997a3f5ed76bfed0b2e7917",
+      "bytes": 18799
+    },
+    {
+      "path": "src/preview/fixtures/independent-charts/openpyxl-projected-and-3d.xlsx",
+      "sha256": "e9ee444108f8f7e39279ba2414c2878c629612e3e482cb30571746c04b3576d1",
+      "bytes": 19180
+    },
+    {
+      "path": "src/preview/fixtures/independent-charts/xlsxwriter-traditional.xlsx",
+      "sha256": "6eb9b425493f646d678e0f7bf6726a736b744f591d422617c794020a1a5214de",
+      "bytes": 30332
+    },
+    {
       "path": "src/preview/imagePreviewAdapter.ts",
       "sha256": "96c984d0e4a5568fb04093399f5d894922aa6ce8d56b6b6c49f13e3bbe61473c",
       "bytes": 1070
+    },
+    {
+      "path": "src/preview/independentCharts.test.ts",
+      "sha256": "867912141954b17f4241b1f2260cf3026fa188e8a66ce3f691afb98dcfd4ebcd",
+      "bytes": 1749
     },
     {
       "path": "src/preview/nativeAdapters.test.ts",
@@ -3534,8 +3559,8 @@
     },
     {
       "path": "src/preview/spreadsheet.ts",
-      "sha256": "4e29b1d3d85c03b01d7639f0ab237db068f0bf71dc06afe14b3f5da4baddae71",
-      "bytes": 3738
+      "sha256": "91fa24188cce5b730753869376885377244b0e28b8b7900fa3c4c62392379dd0",
+      "bytes": 3832
     },
     {
       "path": "src/preview/spreadsheet.worker.ts",
@@ -3543,9 +3568,29 @@
       "bytes": 343
     },
     {
+      "path": "src/preview/spreadsheetCellPackage.test.ts",
+      "sha256": "ecb99fcdadd78ac300ef69dc354d0fb0d90ca264417ccd429531409e57490c35",
+      "bytes": 4409
+    },
+    {
+      "path": "src/preview/spreadsheetCellPackage.ts",
+      "sha256": "02fe89878ee1424200c7a437a858cfa88b721c01e80df244513e41737fea055d",
+      "bytes": 2246
+    },
+    {
       "path": "src/preview/spreadsheetChart.ts",
-      "sha256": "15591cb7e22c0d1206ddf5fd8130f29ff609ab6bb7554986ca81956bc8caf48a",
-      "bytes": 13869
+      "sha256": "b59c8d5ff1a74f0a039c4fd79b88d9e8e014984466542d3e735378fc62ff7595",
+      "bytes": 14348
+    },
+    {
+      "path": "src/preview/spreadsheetChart3d.test.ts",
+      "sha256": "8125acb27759e47f62c8f268bd3ab013f9a53deb202f687f5bb17f7864d082bb",
+      "bytes": 4933
+    },
+    {
+      "path": "src/preview/spreadsheetChart3d.ts",
+      "sha256": "489d6cc7fc3775684c33324122d6064c2c619fbc296060c49685c7618a0f2d4c",
+      "bytes": 9111
     },
     {
       "path": "src/preview/spreadsheetChartAxes.test.ts",
@@ -3559,13 +3604,23 @@
     },
     {
       "path": "src/preview/spreadsheetChartEx.test.ts",
-      "sha256": "761a27cfd760ae46a1c3dbde11e86792a5d143879898dfd1922bb81cc4cd9a02",
-      "bytes": 8196
+      "sha256": "83b326c598a4a08650a0e8d7b7983bee4afd8932bf8c435884be371bc6afadc4",
+      "bytes": 8687
     },
     {
       "path": "src/preview/spreadsheetChartEx.ts",
-      "sha256": "fe03921ad49ba3d657b35c6d1f7171cb76ee578bea6c859507044b42ad00557e",
-      "bytes": 14483
+      "sha256": "a4acc8b6745be128cfb1bc2f237452432e103811e876b05a30b7cf06a55496f2",
+      "bytes": 14656
+    },
+    {
+      "path": "src/preview/spreadsheetChartOfPie.test.ts",
+      "sha256": "1a60a1427272d54c1f99197bc6bbed3f39dbc9256985ec0443700fd07d8a2341",
+      "bytes": 3480
+    },
+    {
+      "path": "src/preview/spreadsheetChartOfPie.ts",
+      "sha256": "1456facec93b34efe180f24e0148efc527c6d253503aba3c45a23c7a4f91db54",
+      "bytes": 6318
     },
     {
       "path": "src/preview/spreadsheetError.test.ts",
@@ -3589,8 +3644,8 @@
     },
     {
       "path": "src/preview/spreadsheetMedia.ts",
-      "sha256": "eaaee94a82387d40a13be6f6380664de5ea453fdb02826a7a1acd80065216ebd",
-      "bytes": 8616
+      "sha256": "f150d7a89b41f6160164306580d217c026f9e7e0e0aa1cdf985c9768d23f4d2c",
+      "bytes": 8775
     },
     {
       "path": "src/preview/spreadsheetMediaImages.test.ts",

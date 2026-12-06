@@ -62,6 +62,16 @@ The follow-up candidate passed 1,764 tests in 169 files and the production/type-
 ![Dual-axis combination](../images/advanced-chart-dual-axis.jpg)
 ![Seven modern charts after reload](../images/advanced-chart-modern.jpg)
 
+## Independent workbook follow-up / 獨立活頁簿驗收
+
+The post-66a4b3d candidate passed 1,804 tests across 173 files and the production/type-check build. Static review found no blocking issue. It adds explicit custom-split pie-of-pie/bar-of-pie, bounded orthographic clustered box columns and surface3D wireframes. These are simplified previews, not Office pixel-equivalent rendering. Automatic/threshold splits, other 3D configurations, filled surfaces/contours and map polygon decoding remain unsupported.
+
+Two independent writer-generated XLSX fixtures (XlsxWriter and openpyxl) are maintained under `src/preview/fixtures/independent-charts`, with a generator, hashes and numeric oracles. Nine traditional and six advanced worksheets pass parser integration assertions. The six advanced sheets were each visually inspected in the Windows in-app browser; formal Save followed by opening a new tab retained the surface preview and the traditional dual-axis preview. This is not an Excel-desktop or Linux acceptance result. Excel desktop launch did not yield a usable session.
+
+The openpyxl workbook exposed ExcelJS's prefix-sensitive drawing parser. After original-package safety validation, ExcelJS now receives a disposable cell-only ZIP copy; media parsing still consumes the untouched original. Regression tests retain tables, hyperlinks, merged cells, formatting and chart content. No external fetch or formula execution was introduced.
+
+During acceptance, an old tab retained the earlier script bundle even after reload; a new tab loaded the rebuilt bundle. Imported objects could also lie below the initial viewport: panning revealed the preserved objects. Initial import/reopen visibility remains a usability follow-up, not data loss.
+
 ## Update conditions
 
 Update this matrix and repeat affected screen checks when parser allowances, chart semantics, render bounds, worksheet controls or persistence behavior changes. Do not replace missing type support with a silent approximation.

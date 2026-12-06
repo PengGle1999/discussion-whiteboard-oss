@@ -5,6 +5,11 @@ import {attachSpreadsheetMedia,type SheetMedia} from './spreadsheetMedia'
 const level=(values:(number|string)[])=>`<cx:lvl ptCount="${values.length}">${values.map((v,i)=>`<cx:pt idx="${i}">${v}</cx:pt>`).join('')}</cx:lvl>`
 const fixture=(kind:string,values:number[],extra='',labels=['A','B','C'])=>`<cx:chartSpace xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex"><cx:chartData><cx:data id="7"><cx:strDim type="cat">${level(labels)}</cx:strDim><cx:numDim type="val">${level(values)}</cx:numDim></cx:data></cx:chartData><cx:chart><cx:plotArea><cx:plotAreaRegion><cx:series layoutId="${kind}"><cx:dataId val="7"/>${extra}</cx:series></cx:plotAreaRegion></cx:plotArea></cx:chart></cx:chartSpace>`
 describe('chartEx cached preview',()=>{
+ it('distinguishes unsupported embedded map cache from absent geometry',()=>{
+  const xml=fixture('regionMap',[3,2,1]);
+  expect(parseChartEx(xml).warnings.join(' ')).toContain('未包含地理快取');
+  expect(parseChartEx(xml.replace('</cx:series>','<cx:layoutPr><cx:geography><cx:geoCache><cx:binary>AA==</cx:binary></cx:geoCache></cx:geography></cx:layoutPr></cx:series>')).warnings.join(' ')).toContain('已有內嵌地理快取');
+ });
  it('resolves chartEx drawing relationships and applies the shared SVG budget',async()=>{
   const zip=new JSZip(),rel=(target:string)=>`<Relationships><Relationship Id="r1" Target="${target}"/></Relationships>`
   zip.file('xl/workbook.xml','<workbook><sheet name="Data" r:id="r1"/></workbook>');zip.file('xl/_rels/workbook.xml.rels',rel('worksheets/sheet1.xml'))
