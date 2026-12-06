@@ -62,6 +62,7 @@ function props(overrides: Partial<React.ComponentProps<typeof HistoryPanel>> = {
 
 afterEach(() => {
   cleanup()
+  localStorage.clear()
   vi.restoreAllMocks()
 })
 
@@ -206,4 +207,20 @@ describe('HistoryPanel', () => {
     expect(document.body.textContent).not.toContain('E:\\secret')
     expect(document.body.textContent).not.toContain('token=abc')
   })
+})
+
+it('keeps English restore confirmation separate from selection and preserves user text', async () => {
+  localStorage.setItem('discussion-whiteboard.canvas-language.v1', 'en')
+  const callbacks = props()
+  render(<HistoryPanel {...callbacks} />)
+  expect(screen.getByRole('heading', {name:'Checkpoint history'})).toBeVisible()
+  expect(screen.getByText(validRow.note)).toBeVisible()
+  expect(screen.getByRole('button', {name:'Restore checkpoint #13'})).toBeDisabled()
+  fireEvent.click(screen.getByRole('button', {name:'Restore checkpoint #12'}))
+  expect(callbacks.onRestore).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('button', {name:'Cancel'}))
+  expect(callbacks.onRestore).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('button', {name:'Restore checkpoint #12'}))
+  fireEvent.click(screen.getByRole('button', {name:'Confirm restore checkpoint #12'}))
+  await waitFor(() => expect(callbacks.onRestore).toHaveBeenCalledExactlyOnceWith(validRow.checkpointId))
 })

@@ -4,7 +4,8 @@ let shared: { values: Preferences; save: (values: Preferences) => void } | null 
 export function installSharedPreferences(values: Preferences, save: (values: Preferences) => void) {
   const session = { values: { ...values }, save }
   shared = session
-  return () => { if (shared === session) shared = null }
+  window.dispatchEvent(new Event('discussion-whiteboard.preferences-changed'))
+  return () => { if (shared === session) { shared = null; window.dispatchEvent(new Event('discussion-whiteboard.preferences-changed')) } }
 }
 export const preferenceStorage = {
   getItem(key: string): string | null { return shared ? shared.values[key] ?? null : localStorage.getItem(key) },

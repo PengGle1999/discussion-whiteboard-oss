@@ -1,3 +1,4 @@
+import {translate} from '../i18n/language'
 import { preferenceStorage } from '../shared/preferenceStorage'
 import {useEffect,useState,type RefObject} from 'react'
 export const MOUSE_KEY='discussion-whiteboard.mouse.v1'
@@ -25,11 +26,12 @@ export function MouseWheelBehavior({root,disabled=false}:{root?:RefObject<HTMLEl
   },[root,mode,disabled])
   return null
 }
-export function MousePreferences(){
+export function MousePreferences({en=false}:{en?:boolean}){
+  const t=(text:string)=>translate(text,en?'en':'zh-TW')
   const [mode,setMode]=useState(readWheelMode)
   const change=(mode:WheelMode)=>{setMode(mode);try{preferenceStorage.setItem(MOUSE_KEY,mode)}catch{/* session preference */}window.dispatchEvent(new CustomEvent(MOUSE_KEY,{detail:mode}))}
-  return <label className="mouse-preference">滾輪操作 <select aria-label="滾輪操作" value={mode} onChange={e=>change(e.target.value==='zoom'?'zoom':'pan')}>
-    <option value="pan">滾輪平移；Ctrl／⌘＋滾輪縮放</option>
-    <option value="zoom">滾輪直接縮放</option>
-  </select><span>直接縮放模式仍可用中鍵、空白鍵或手掌工具平移；Shift＋滾輪左右移動。</span></label>
+  return <label className="mouse-preference">{t("滾輪操作")} <select aria-label={t("滾輪操作")} value={mode} onChange={e=>change(e.target.value==='zoom'?'zoom':'pan')}>
+    <option value="pan">{t("滾輪平移；Ctrl／⌘＋滾輪縮放")}</option>
+    <option value="zoom">{t("滾輪直接縮放")}</option>
+  </select><span>{t("直接縮放模式仍可用中鍵、空白鍵或手掌工具平移；Shift＋滾輪左右移動。")}</span></label>
 }

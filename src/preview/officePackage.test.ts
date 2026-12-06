@@ -38,3 +38,31 @@ describe('Office package boundary',()=>{
   await expect(validateOfficePackage(await zip.generateAsync({type:'arraybuffer'}),'docx')).rejects.toThrow()
  })
 })
+
+it('allows bounded PPT printer metadata, but rejects arbitrary embedded binaries',async()=>{
+ await expect(validateOfficePackage(await fixture('pptx',{'ppt/printerSettings/printerSettings1.bin':'printer metadata'}),'pptx')).resolves.toBeUndefined()
+ for(const name of ['ppt/media/payload.bin','ppt/printerSettings/payload.bin','ppt/embeddings/oleObject1.bin','ppt/vbaProject.bin']){
+  await expect(validateOfficePackage(await fixture('pptx',{[name]:'payload'}),'pptx')).rejects.toThrow('office-unsupported-content')
+ }
+})
+
+it('accepts bounded inert PPT SVG media and counts its pixels',async()=>{
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100"><rect width="200" height="100" fill="#008080"/><text x="10" y="50">SVG</text></svg>'
+ await expect(validateOfficePackage(await fixture('pptx',{'ppt/media/image.svg':svg}),'pptx')).resolves.toBeUndefined()
+ await expect(validateOfficePackage(await fixture('pptx',{'ppt/media/image.svg':svg.replace('width="200"','width="9000"')}),'pptx')).rejects.toThrow('office-size')
+})
+it.each([
+ '<script>alert(1)</script>', '<rect onload="alert(1)"/>', '<foreignObject/>',
+ '<image href="https://example.test/image.png"/>', '<use href="#loop"/>',
+ '<style>@import "https://example.test/style.css";</style>',
+ '<rect style="fill:url(https://example.test/image.svg)"/>', '<rect fill="url(https://example.test/image.svg)"/>',
+ '<animate attributeName="href"/>', '<rect fill="&#117;rl(https://example.test/x)"/>',
+ '<rect xmlns="http://www.w3.org/1999/xhtml"/>', '<rect/><svg width="90000" height="90000"/>',
+])('rejects active or resource-bearing SVG: %s',async(content)=>{
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100">${content}</svg>`
+ await expect(validateOfficePackage(await fixture('pptx',{'ppt/media/image.svg':svg}),'pptx')).rejects.toThrow()
+})
+it('keeps the combined image pixel budget for SVG packages',async()=>{
+ const images=Object.fromEntries(Array.from({length:9},(_,i)=>[`ppt/media/vector${i}.svg`,'<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2000"><rect width="10" height="10"/></svg>']))
+ await expect(validateOfficePackage(await fixture('pptx',images),'pptx')).rejects.toThrow('office-size')
+})

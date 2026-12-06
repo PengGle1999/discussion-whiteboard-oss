@@ -12,7 +12,7 @@ Release v0.1.1 — 2026-12-01 / 正式版本 v0.1.1
 
 Limitations / 限制：another computer's file-drop failure is awaiting reproduction; a successful local file-picker test does not resolve it. 另一台電腦的拖放失敗仍待截圖與重現。完整英文 UI、跨作業系統驗收仍未完成。 Full English UI and cross-platform acceptance remain incomplete.
 
-Validation / 驗證：All 1,620 tests in 162 files, the release metadata test and consumer type/build checks passed after review fixes. Independent static review addressed overlapping update requests and stale results. Browser acceptance verified manual GitHub lookup and the opt-in control; detection of a newer published Release still awaits first publication. 發布審閱後全套 162 檔／1,620 項與 metadata 測試、型別／建置通過；已修正重疊查詢及舊結果覆蓋。實際畫面已驗手動查詢與開關；首次發布後的新版本通知仍待驗證。
+Validation / 驗證：All 1,620 tests in 162 files, the release metadata test and consumer type/build checks passed after review fixes. Independent static review addressed overlapping update requests and stale results. Browser acceptance verified manual GitHub lookup and the opt-in control; After publication, a live GitHub check in an isolated UI with simulated installed version 0.1.0 displayed version 0.1.1; the actual 0.1.1 UI reported no newer release. Existing 0.1.0 installations lack this feature and need one manual upgrade. 發布審閱後全套 162 檔／1,620 項與 metadata 測試、型別／建置通過；已修正重疊查詢及舊結果覆蓋。實際畫面已驗手動查詢與開關；發布後已用隔離 UI 模擬已安裝 0.1.0、連線真實 GitHub，顯示新版 0.1.1；實際 0.1.1 顯示無較新版。既有 0.1.0 無此功能，需先手動升級一次。
 
 ## 更新方式
 

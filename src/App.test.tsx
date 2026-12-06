@@ -2848,3 +2848,15 @@ describe('App', () => {
       .toMatchObject({ board: { selections: [] } })
   })
 })
+
+it('reports preview failure separately after the original attachment has been saved',async()=>{
+ const runtime=await import('./preview/pdfRuntime')
+ const fail=vi.spyOn(runtime,'openPdf').mockRejectedValueOnce(new Error('pdf-pages'))
+ try{
+  await renderApp(<App attachmentRepository={new MemoryAttachmentRepository()}/>)
+  fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'),{target:{files:[new File(['%PDF-1.7'],'many-pages.pdf',{type:'application/pdf'})]}})
+  expect(await screen.findByRole('alert')).toHaveTextContent('附件已保存')
+  expect(screen.getByRole('button',{name:'下載 many-pages.pdf'})).toBeEnabled()
+  expect(screen.getByRole('alert')).not.toHaveTextContent('attachment-import-failed')
+ }finally{fail.mockRestore()}
+})

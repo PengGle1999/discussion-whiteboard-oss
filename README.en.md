@@ -55,3 +55,8 @@ Update both language READMEs when capabilities, setup, license or safety boundar
 ## Versions and updates
 
 Use **Updates** in the board header for a manual check. Startup checking is off by default, stored in your settings profile and runs at most once per page lifetime. No background polling or automatic installation. Requests go only to GitHub public release metadata, without board contents; GitHub sees your IP and ordinary request metadata. Only stable releases are announced. Offline/rate-limit failures do not block editing. See [release notes and upgrade steps](docs/releases.md) and the [maintainer release procedure](docs/releasing.md).
+
+Localization: the working version adds English library, profiles and file actions. See [coverage](docs/localization.md) and the [bilingual guide](docs/user-guide.md). These changes are not included in v0.1.1.
+
+
+The unreleased candidate adds bounded static PPT SVG and Excel embedded images, nine classic chart families, dual/log/reversed axes and seven modern chart families. 3D, surface, map and other advanced configurations remain incomplete; see [coverage and screen acceptance](docs/testing/media-preview-validation.md).

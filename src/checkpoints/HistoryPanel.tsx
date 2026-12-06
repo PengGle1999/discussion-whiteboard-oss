@@ -1,3 +1,4 @@
+import { useUiLanguage } from '../i18n/language'
 import { useEffect, useRef, useState } from 'react'
 import type { CheckpointPreview } from './checkpointPreview'
 import type { CheckpointListRow } from './checkpointSidecarProtocol'
@@ -90,6 +91,7 @@ export function HistoryPanel({
   onRestore,
   onReturn,
 }: HistoryPanelProps) {
+  const { t, language } = useUiLanguage()
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [actionError, setActionError] = useState<string | null>(null)
@@ -147,7 +149,7 @@ export function HistoryPanel({
       <div className="history-heading-row">
         <div>
           <p className="eyebrow">CHECKPOINT HISTORY</p>
-          <h3 id="history-heading">節點歷史</h3>
+          <h3 id="history-heading">{t("節點歷史")}</h3>
         </div>
         <button
           type="button"
@@ -159,50 +161,50 @@ export function HistoryPanel({
             event.currentTarget,
           )}
         >
-          返回 Safety 節點
+          {t("返回 Safety 節點")}
         </button>
       </div>
 
-      {returnReason && <p id="history-return-reason" className="history-helper">{returnReason}</p>}
-      {progress && <div aria-live="polite" data-checkpoint-status>{progress}</div>}
+      {returnReason && <p id="history-return-reason" className="history-helper">{t(returnReason)}</p>}
+      {progress && <div aria-live="polite" data-checkpoint-status>{t(progress)}</div>}
       {restoreState.state === 'failed' && (
         <p role="alert" className="history-error">{safeRestoreError(restoreState.error)}</p>
       )}
       {actionError && !confirmation && <p role="alert" className="history-error">{actionError}</p>}
 
       {rows.length === 0 ? (
-        <p className="empty-state">尚無可查看的專案節點。</p>
+        <p className="empty-state">{t("尚無可查看的專案節點。")}</p>
       ) : (
-        <ol className="history-list" aria-label="節點歷史清單">
+        <ol className="history-list" aria-label={t("節點歷史清單")}>
           {rows.map((row) => {
             const invalid = row.validity === 'invalid'
             const selectedRow = selected?.row.checkpointId === row.checkpointId
             return (
               <li key={row.checkpointId} className={invalid ? 'history-row history-row-invalid' : 'history-row'}>
                 <div className="history-row-heading">
-                  <strong>{`#${row.sequence} · ${checkpointKindLabels[row.kind]}`}</strong>
-                  <span>{row.locked ? '永久鎖定' : '未鎖定'}</span>
+                  <strong>{`#${row.sequence} · ${t(checkpointKindLabels[row.kind])}`}</strong>
+                  <span>{t(row.locked ? '永久鎖定' : '未鎖定')}</span>
                 </div>
-                {row.eventAt && <time dateTime={row.eventAt}>{`狀態時間：${row.eventAt}`}</time>}
+                {row.eventAt && <time dateTime={row.eventAt}>{`${t("狀態時間：")}${row.eventAt}`}</time>}
                 {row.firstAttemptAt && (
-                  <time dateTime={row.firstAttemptAt}>{`首次嘗試：${row.firstAttemptAt}`}</time>
+                  <time dateTime={row.firstAttemptAt}>{`${t("首次嘗試：")}${row.firstAttemptAt}`}</time>
                 )}
-                <time dateTime={row.writtenAt}>{`寫入時間：${row.writtenAt}`}</time>
-                {row.recoveredAfterOffline && <p>離線後補存</p>}
+                <time dateTime={row.writtenAt}>{`${t("寫入時間：")}${row.writtenAt}`}</time>
+                {row.recoveredAfterOffline && <p>{t("離線後補存")}</p>}
                 {row.note && <p>{row.note}</p>}
                 {row.tags.length > 0 && (
-                  <ul className="history-tags" aria-label={`節點 #${row.sequence} 標籤`}>
+                  <ul className="history-tags" aria-label={(language === 'en' ? `Checkpoint #${row.sequence} tags` : `節點 #${row.sequence} 標籤`)}>
                     {row.tags.map((tag, index) => <li key={`${index}:${tag}`}>{tag}</li>)}
                   </ul>
                 )}
-                {invalid && <p className="history-error">此節點驗證失敗，只能查看錯誤資訊。</p>}
+                {invalid && <p className="history-error">{t("此節點驗證失敗，只能查看錯誤資訊。")}</p>}
                 <div className="history-row-actions">
                   <button
                     type="button"
                     aria-pressed={selectedRow}
                     onClick={() => onSelect(row.checkpointId)}
                   >
-                    {`查看節點 #${row.sequence}`}
+                    {(language === 'en' ? `View checkpoint #${row.sequence}` : `查看節點 #${row.sequence}`)}
                   </button>
                   <button
                     type="button"
@@ -211,7 +213,7 @@ export function HistoryPanel({
                       kind: 'restore', checkpointId: row.checkpointId, sequence: row.sequence,
                     }, event.currentTarget)}
                   >
-                    {`還原節點 #${row.sequence}`}
+                    {(language === 'en' ? `Restore checkpoint #${row.sequence}` : `還原節點 #${row.sequence}`)}
                   </button>
                 </div>
               </li>
@@ -222,15 +224,15 @@ export function HistoryPanel({
 
       {selected && (
         <section className="history-preview" aria-labelledby="history-preview-heading">
-          <h4 id="history-preview-heading">{`節點 #${selected.row.sequence} 預覽`}</h4>
+          <h4 id="history-preview-heading">{(language === 'en' ? `Checkpoint #${selected.row.sequence} preview` : `節點 #${selected.row.sequence} 預覽`)}</h4>
           {selected.error ? (
             <p role="alert" className="history-error">{safePreviewError(selected.error)}</p>
           ) : selected.preview?.kind === 'image' ? (
-            <img src={selected.preview.objectUrl} alt={`節點 #${selected.row.sequence} 畫布預覽`} />
+            <img src={selected.preview.objectUrl} alt={(language === 'en' ? `Checkpoint #${selected.row.sequence} canvas preview` : `節點 #${selected.row.sequence} 畫布預覽`)} />
           ) : selected.preview?.kind === 'empty' ? (
             <p>{selected.preview.summary}</p>
           ) : (
-            <p aria-live="polite">正在建立預覽。</p>
+            <p aria-live="polite">{t("正在建立預覽。")}</p>
           )}
         </section>
       )}
@@ -262,16 +264,16 @@ export function HistoryPanel({
             }}
           >
             <h4 id="history-confirm-heading">
-              {confirmation.kind === 'restore' ? '確認還原節點' : '確認返回 Safety 節點'}
+              {t(confirmation.kind === 'restore' ? '確認還原節點' : t('確認返回 Safety 節點'))}
             </h4>
             <p id="history-confirm-copy">
               {confirmation.kind === 'restore'
-                ? `將建立 Safety 節點後，切換到節點 #${confirmation.sequence} 的工作區。`
-                : '將建立目前狀態的 Safety 節點，再返回上一個安全工作區。'}
+                ? (language === 'en' ? `A Safety checkpoint will be created before switching to the workspace of checkpoint #${confirmation.sequence}.` : `將建立 Safety 節點後，切換到節點 #${confirmation.sequence} 的工作區。`)
+                : t('將建立目前狀態的 Safety 節點，再返回上一個安全工作區。')}
             </p>
             {actionError && <p role="alert" className="history-error">{actionError}</p>}
             <div className="history-modal-actions">
-              <button ref={cancelButtonRef} type="button" disabled={submitting} onClick={closeConfirmation}>取消</button>
+              <button ref={cancelButtonRef} type="button" disabled={submitting} onClick={closeConfirmation}>{t("取消")}</button>
               <button
                 ref={confirmButtonRef}
                 type="button"
@@ -279,10 +281,10 @@ export function HistoryPanel({
                 onClick={() => { void submitConfirmation() }}
               >
                 {submitting
-                  ? '正在送出還原要求'
+                  ? t('正在送出還原要求')
                   : confirmation.kind === 'restore'
-                    ? `確認還原節點 #${confirmation.sequence}`
-                    : '確認返回 Safety 節點'}
+                    ? (language === 'en' ? `Confirm restore checkpoint #${confirmation.sequence}` : `確認還原節點 #${confirmation.sequence}`)
+                    : t('確認返回 Safety 節點')}
               </button>
             </div>
           </div>

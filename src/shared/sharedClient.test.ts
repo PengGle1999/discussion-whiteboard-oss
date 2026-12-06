@@ -126,3 +126,23 @@ describe('shared browser session', () => {
     expect(await (await client.getAttachment('generation', 'a'))?.text()).toBe('original')
   })
 })
+
+it('does not save formally when controller flushing fails, and rescue capture stays read-only',async()=>{
+ const sent:any[]=[]
+ vi.stubGlobal('fetch',vi.fn(async(url:string,options:any)=>{
+  const body=JSON.parse(options.body);sent.push({url,body})
+  return response({revision:1,result:{activeGenerationId:'generation'}})
+ }))
+ const client=new SharedGenerationRepository(info,()=>{})
+ await client.getActivePointer()
+ const capture=vi.fn(async()=>({body:{scene:{attachmentReferences:[]}}}) as any)
+ client.setCurrentSnapshotProvider(capture)
+ const flush=vi.fn(async()=>{throw Error('workspace-sequence-conflict')})
+ client.setCurrentWorkspaceFlusher(flush)
+ await expect(client.saveBoard()).rejects.toThrow('workspace-sequence-conflict')
+ expect(sent.some(r=>r.url.endsWith('/save'))).toBe(false)
+ expect(capture).not.toHaveBeenCalled()
+ await client.copyInput()
+ expect(capture).toHaveBeenCalledTimes(1)
+ expect(flush).toHaveBeenCalledTimes(1)
+})

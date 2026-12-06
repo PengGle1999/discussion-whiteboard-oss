@@ -100,3 +100,21 @@ it('offers the four leave choices without saving or discarding on cancel', async
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   expect(fetcher.mock.calls.some(([url]) => /\/(save|discard|save-as)$/.test(url))).toBe(false)
 })
+
+it('uses English library and profile controls without translating board names', async () => {
+  localStorage.setItem('discussion-whiteboard.canvas-language.v1', 'en')
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => ({ok:true,headers:{get:()=> 'application/json'},json:async()=>url.endsWith('/settings') ? {shared:false,selectedProfileId:null,revision:1,profiles:[]} : {boards:[{id:'example',name:'我的白板',createdAt:'2026-01-01',savedAt:null}]} })))
+  try {
+    render(<SharedLibrary>{()=>null}</SharedLibrary>)
+    expect(await screen.findByRole('heading',{name:'My whiteboards'})).toBeVisible()
+    expect(screen.getByRole('button',{name:'我的白板'})).toBeVisible()
+    fireEvent.click(screen.getByRole('button',{name:'Profiles'}))
+    expect(await screen.findByRole('heading',{name:'Preference profiles'})).toBeVisible()
+    expect(screen.getByRole('button',{name:'Close'})).toBeVisible()
+    fireEvent.click(screen.getByRole('button',{name:'Close'}))
+    fireEvent.click(screen.getByRole('checkbox',{name:'Select 我的白板'}))
+    fireEvent.click(screen.getByRole('button',{name:'Delete selected boards (1)'}))
+    expect(screen.getByText(/Profiles will not be deleted/)).toBeVisible()
+    fireEvent.click(screen.getByRole('button',{name:'Cancel deletion'}))
+  } finally { localStorage.removeItem('discussion-whiteboard.canvas-language.v1') }
+})

@@ -1,3 +1,4 @@
+import {useUiLanguage} from '../i18n/language'
 import { useEffect, useState } from 'react'
 import { sharedRequest } from './sharedClient'
 import type { Preferences } from './sharedProtocol'
@@ -8,6 +9,7 @@ interface Settings { shared: boolean; selectedProfileId: string | null; revision
 export function ProfileSettings({ boardId, onClose, onApplied }: {
   boardId?: string; onClose: () => void; onApplied: () => void
 }) {
+  const {t}=useUiLanguage()
   const [settings, setSettings] = useState<Settings | null>(null)
   const [boundId, setBoundId] = useState<string | null>(null)
   const [shared, setShared] = useState(false)
@@ -86,29 +88,29 @@ export function ProfileSettings({ boardId, onClose, onApplied }: {
 
   return <section role="dialog" aria-modal="true" aria-labelledby="profile-settings-title" className="shared-library"
     style={{ position: 'fixed', zIndex: 1200, inset: '8vh 12px auto', margin: '0 auto', maxHeight: '80vh', overflowY: 'auto' }}>
-    <h2 id="profile-settings-title">設定組</h2>
-    <p>設定組獨立保存工具群組與個人偏好，可命名並在不同白板選用。</p>
-    {busy && <p role="status">正在處理設定…</p>}
-    {error && <p role="alert">{error}</p>}
-    {error && <button disabled={busy} onClick={() => setReload(value => value + 1)}>重新載入</button>}
+    <h2 id="profile-settings-title">{t("設定組")}</h2>
+    <p>{t("設定組獨立保存工具群組與個人偏好，可命名並在不同白板選用。")}</p>
+    {busy && <p role="status">{t("正在處理設定…")}</p>}
+    {error && <p role="alert">{t(error)}</p>}
+    {error && <button disabled={busy} onClick={() => setReload(value => value + 1)}>{t("重新載入")}</button>}
     {settings && <fieldset disabled={busy || Boolean(error)} style={{ border: 0, padding: 0 }}>
       <label><input type="checkbox" checked={shared} onChange={event => {
         setShared(event.target.checked)
         if (!event.target.checked && boardId) setSelectedId(boundId ?? '')
-      }} />所有白板共用設定</label>
+      }} />{t("所有白板共用設定")}</label>
       <p>{shared
-        ? '開啟後，所有白板使用下方選定的設定組；修改這組設定會一起生效。'
-        : '關閉後，目前白板保留正在使用的設定組。其他白板保留已選用的設定；尚未選用的白板會建立自己的設定組。你也可以手動選用現有設定組。'}</p>
-      <label>使用的設定組 <select value={selectedId} onChange={event => setSelectedId(event.target.value)}>
-        <option value="" disabled>請建立或選擇設定組</option>
+        ? t('開啟後，所有白板使用下方選定的設定組；修改這組設定會一起生效。')
+        : t('關閉後，目前白板保留正在使用的設定組。其他白板保留已選用的設定；尚未選用的白板會建立自己的設定組。你也可以手動選用現有設定組。')}</p>
+      <label>{t("使用的設定組")} <select value={selectedId} onChange={event => setSelectedId(event.target.value)}>
+        <option value="" disabled>{t("請建立或選擇設定組")}</option>
         {settings.profiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
       </select></label>
-      {!shared && boardId && <p>套用後，此白板會使用所選設定組。使用同一設定組的白板會共用該組的後續修改。</p>}
-      <p><label>新設定組名稱 <input value={name} maxLength={100} onChange={event => setName(event.target.value)} /></label>
-        <button disabled={!name.trim()} onClick={() => void createProfile()}>建立設定組</button></p>
-      <p>新設定組會複製目前選定組的偏好，建立後請按「套用設定」。</p>
-      <button disabled={shared && !selectedId} onClick={() => void apply()}>套用設定</button>
+      {!shared && boardId && <p>{t("套用後，此白板會使用所選設定組。使用同一設定組的白板會共用該組的後續修改。")}</p>}
+      <p><label>{t("新設定組名稱")} <input value={name} maxLength={100} onChange={event => setName(event.target.value)} /></label>
+        <button disabled={!name.trim()} onClick={() => void createProfile()}>{t("建立設定組")}</button></p>
+      <p>{t("新設定組會複製目前選定組的偏好，建立後請按「套用設定」。")}</p>
+      <button disabled={shared && !selectedId} onClick={() => void apply()}>{t("套用設定")}</button>
     </fieldset>}
-    <button disabled={busy} onClick={onClose}>關閉</button>
+    <button disabled={busy} onClick={onClose}>{t("關閉")}</button>
   </section>
 }

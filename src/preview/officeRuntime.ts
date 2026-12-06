@@ -31,6 +31,10 @@ export function assertLocalOfficeDom(root:HTMLElement){
  const nodes=[root,...root.querySelectorAll<HTMLElement>('*')]
  if(nodes.length>30_000)throw new Error('office-size')
  const checkCss=(css:string)=>{
+  // docx-preview emits a CSS tab escape immediately before a closing quote
+  // in numbering content. Normalize only that escape for inspection; every
+  // other escape remains rejected and URL/import checks still run.
+  css=css.replace(/\\9(?=")/g,'\t')
   if(/@import|\\/i.test(css))throw new Error('office-external-content')
   for(const match of css.matchAll(/url\(\s*(['"]?)(.*?)\1\s*\)/gi))if(!localUrl(match[2].trim()))throw new Error('office-external-content')
  }
@@ -111,6 +115,9 @@ export async function openOffice(blob:Blob,format:OfficeFormat,signal:AbortSigna
     await bounded(handle.ready)
     if(nodeFailed)throw new Error('office-unsupported-content')
     await doc.fonts?.ready;disableOfficeLinks(handle.element);assertLocalOfficeDom(handle.element)
+    // SVG media stays in the renderer's inert image context. Wait for image
+    // decoding before snapshotting, including SVG-only pictures without PNG.
+    await bounded(Promise.all([...handle.element.querySelectorAll('img')].map(image=>typeof image.decode==='function'?image.decode():Promise.resolve())))
     return {node:handle.element,width:presentation.width,height:presentation.height,fontCss}
    }
   }

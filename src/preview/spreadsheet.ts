@@ -1,7 +1,9 @@
 import ExcelJS from 'exceljs'
 import {validateOfficePackage} from './officePackage'
+import {attachSpreadsheetMedia,type SheetMedia} from './spreadsheetMedia'
+export type {SheetMedia} from './spreadsheetMedia'
 export type SheetCell={row:number;col:number;text:string;rowSpan:number;colSpan:number;bold:boolean;italic:boolean;color?:string;background?:string;size:number;align:'left'|'center'|'right';wrap:boolean}
-export type SheetView={name:string;rows:number[];columns:number[];cells:SheetCell[]}
+export type SheetView={name:string;rows:number[];columns:number[];cells:SheetCell[];media?:SheetMedia[];warnings?:string[]}
 export type WorkbookView={sheets:SheetView[]}
 const color=(value:Partial<ExcelJS.Color>|undefined)=>value?.argb&&/^[\da-f]{8}$/i.test(value.argb)?'#'+value.argb.slice(2):undefined
 function cellText(cell:ExcelJS.Cell):string{
@@ -30,8 +32,8 @@ export async function parseSpreadsheet(buffer:ArrayBuffer):Promise<WorkbookView>
  let count=0,chars=0
  const sheets=book.worksheets.filter(s=>s.state==='visible').map(sheet=>{
   if(sheet.rowCount>10000||sheet.columnCount>256)throw new Error('spreadsheet-limit')
-  const rows=Array.from({length:Math.max(1,sheet.rowCount)},(_,r)=>sheet.getRow(r+1).hidden?0:Math.min(300,Math.max(20,(sheet.getRow(r+1).height??18)*4/3)))
-  const columns=Array.from({length:Math.max(1,sheet.columnCount)},(_,c)=>sheet.getColumn(c+1).hidden?0:Math.min(600,Math.max(30,(sheet.getColumn(c+1).width??12)*7)))
+  const rows=Array.from({length:Math.max(1,sheet.rowCount)},(_,r)=>sheet.getRow(r+1).hidden?0:Math.min(300,Math.max(20,(sheet.getRow(r+1).height??sheet.properties.defaultRowHeight??18)*4/3)))
+  const columns=Array.from({length:Math.max(1,sheet.columnCount)},(_,c)=>sheet.getColumn(c+1).hidden?0:Math.min(600,Math.max(30,(sheet.getColumn(c+1).width??sheet.properties.defaultColWidth??12)*7)))
   const merges=new Map<string,{rowSpan:number;colSpan:number}>()
   for(const range of sheet.model.merges??[]){
    const [start,end]=String(range).split(':');const a=sheet.getCell(start),b=sheet.getCell(end??start)
@@ -48,5 +50,6 @@ export async function parseSpreadsheet(buffer:ArrayBuffer):Promise<WorkbookView>
   return {name:sheet.name,rows,columns,cells}
  })
  if(!sheets.length)throw new Error('spreadsheet-empty')
+ await attachSpreadsheetMedia(buffer,sheets)
  return {sheets}
 }

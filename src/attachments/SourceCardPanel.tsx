@@ -1,3 +1,5 @@
+import {isSavedAttachmentFailure,savedAttachmentFailureMessage} from './savedAttachmentFailure'
+import {useUiLanguage} from '../i18n/language'
 import type {PdfPageImage} from '../preview/pdfLimits'
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from 'react'
 import { PreviewPane } from '../preview/PreviewPane'
@@ -64,6 +66,7 @@ export function SourceCardPanel({
   onInsertPdfPage,
   onRemove,
 }: Props) {
+  const {t} = useUiLanguage()
   const [error, setError] = useState<string | null>(null)
   const operationToken = useRef(0)
   const restoredPdfRequests = useRef(new Set<string>())
@@ -99,7 +102,7 @@ export function SourceCardPanel({
       await operation()
     } catch (cause) {
       if (operationToken.current === token) {
-        const message = visibleErrorCode(cause, fallback)
+        const message = isSavedAttachmentFailure(cause) ? savedAttachmentFailureMessage(cause,t) : visibleErrorCode(cause, fallback)
         setError(displayName ? `${displayName}: ${message}` : message)
       }
     }

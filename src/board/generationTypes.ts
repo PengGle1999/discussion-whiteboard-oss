@@ -54,6 +54,7 @@ export interface ActivateGenerationInput {
 export type GenerationWorkspaceSlot = 'latest' | 'previous-known-good'
 
 export interface GenerationRepository {
+  setCurrentWorkspaceFlusher?(flush: () => Promise<StoredWorkspaceSnapshot>): () => void
   setCurrentSnapshotProvider?(provider: () => Promise<StoredWorkspaceSnapshot>): () => void
   initializeFromLegacy(input: LegacyGenerationInput): Promise<GenerationPointer>
   getActivePointer(): Promise<GenerationPointer>

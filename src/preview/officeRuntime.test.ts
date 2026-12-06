@@ -1,5 +1,6 @@
 import {afterEach,it,expect,vi} from 'vitest'
 import {officeFixture} from './officeFixtures'
+import {officeSvgFixture} from './officeSvgFixtures'
 import {validateOfficePackage} from './officePackage'
 import {openOffice,assertLocalOfficeDom,checkOfficeInWorker,disableOfficeLinks} from './officeRuntime'
 it('keeps link text and embedded images while removing navigation',()=>{
@@ -72,3 +73,39 @@ it('terminates a stalled package worker on timeout and abort',async()=>{
  const second=checkOfficeInWorker(new ArrayBuffer(0),'pptx',controller.signal),aborted=expect(second).rejects.toThrow('office-aborted')
  controller.abort();await aborted;expect(terminate).toHaveBeenCalledTimes(2)
 })
+
+it('allows the renderer tab escape but keeps escaped URLs and imports blocked',()=>{
+ const root=document.createElement('div')
+ root.innerHTML=String.raw`<style>.bullet:before {content: "•\9";} .number:before {content: ""counter(list, decimal)".\9";}</style>`
+ expect(()=>assertLocalOfficeDom(root)).not.toThrow()
+ for(const css of [String.raw`a{background: \75rl(https://example.test/a)}`,String.raw`@\69mport "https://example.test/a";`,String.raw`a{background:url("https://example.test/a\9")}`,String.raw`a{background:url("https://example.test/\61")}`]){
+  root.innerHTML=`<style>${css}</style>`
+  expect(()=>assertLocalOfficeDom(root)).toThrow('office-external-content')
+ }
+})
+
+it('renders SVG-only and SVG-with-PNG pictures in image context, waits for decode and disposes URLs',async()=>{
+ setup()
+ const media=new Map<string,Blob>(),revoked:string[]=[]
+ vi.stubGlobal('URL',class extends URL{
+  static createObjectURL(blob:Blob){const url=`blob:synthetic-${media.size}`;media.set(url,blob);return url}
+  static revokeObjectURL(url:string){revoked.push(url)}
+ })
+ const decode=vi.fn(async()=>{})
+ Object.defineProperty(HTMLImageElement.prototype,'decode',{configurable:true,value:decode})
+ try{
+  const session=await openOffice(new Blob([await officeSvgFixture()]),'pptx',new AbortController().signal)
+  for(const page of [1,2]){
+   await session.render(page)
+   const node=raster.toBlob.mock.calls.at(-1)![0]
+   const pictures=[...node.querySelectorAll('img')]
+   expect(pictures.length).toBeGreaterThan(0)
+   expect(pictures.some(image=>media.get(image.src)?.type==='image/svg+xml')).toBe(true)
+   expect(node.querySelector('script,foreignObject')).toBeNull()
+  }
+  expect(decode).toHaveBeenCalled()
+  session.close()
+  expect(document.querySelector('iframe')).toBeNull()
+  expect(revoked.length).toBeGreaterThan(0)
+ }finally{Reflect.deleteProperty(HTMLImageElement.prototype,'decode')}
+},15000)

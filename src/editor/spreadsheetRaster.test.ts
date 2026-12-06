@@ -20,3 +20,10 @@ it('trims unused height while retaining a bounded full-sheet preview',()=>{
  expect(spreadsheetPreviewLayout(sheet)).toEqual({width:700,height:63,bodyHeight:25,scale:.4375})
  expect(spreadsheetPreviewLayout({...sheet,rows:Array(10000).fill(300)}).height).toBeLessThanOrEqual(424)
 })
+
+it('includes media beyond the populated cells in the full-sheet fit',()=>{
+ const sheet={name:'Media',columns:[100],rows:[24],cells:[],media:[{kind:'image' as const,x:200,y:400,width:300,height:200,dataUrl:'data:image/png;base64,AA=='}]}
+ const layout=spreadsheetPreviewLayout(sheet)
+ expect(layout.scale).toBeCloseTo(382/600)
+ expect(layout.bodyHeight).toBeCloseTo(386)
+})

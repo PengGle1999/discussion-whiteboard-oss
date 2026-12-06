@@ -45,3 +45,12 @@ it('opens the native help through the explicit action when narrow layout has no 
   fireEvent.click(screen.getByRole('button', {name:'操作說明'}))
   expect(open).toHaveBeenCalledOnce()
 })
+
+it('shows English help including mouse controls',()=>{
+ render(<EditorHelp language="en" onLanguage={()=>{}} />)
+ fireEvent.click(screen.getByRole('button',{name:'Help'}))
+ fireEvent.click(screen.getByRole('tab',{name:'Mouse'}))
+ expect(screen.getByRole('heading',{name:'Mouse and canvas controls'})).toBeVisible()
+ expect(screen.getByRole('combobox',{name:'Mouse wheel'})).toBeVisible()
+ expect(screen.queryByText('滑鼠與白板操作')).not.toBeInTheDocument()
+})

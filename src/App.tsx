@@ -1,3 +1,5 @@
+import {SavedAttachmentFailure,isSavedAttachmentFailure,savedAttachmentFailureMessage} from './attachments/savedAttachmentFailure'
+import {useUiLanguage} from './i18n/language'
 import { preferenceStorage } from './shared/preferenceStorage'
 import { encodeWorkspaceSnapshot } from './board/workspaceCodec'
 import {pdfError} from './preview/pdfLimits'
@@ -16,7 +18,7 @@ import {insertSpreadsheet} from './editor/spreadsheetElement'
 import {isSpreadsheet} from './preview/spreadsheetFormat'
 import {spreadsheetImportError} from './preview/spreadsheetError'
 import { tableFilesForSnapshot } from './editor/tableFiles'
-import { EditorHelp, CANVAS_LANGUAGE_KEY, readCanvasLanguage, type CanvasLanguage } from './editor/EditorHelp'
+import { EditorHelp } from './editor/EditorHelp'
 import { FontControlLabels } from './editor/FontControlLabels'
 import { CollaborationPermissionInfo } from './meeting/CollaborationPermissionInfo'
 import { MouseWheelBehavior } from './editor/MousePreferences'
@@ -486,12 +488,7 @@ function AppInstance({
   const canvasImportBusy = useRef(false)
   const [documentImporting,setDocumentImporting]=useState(false)
   const [canvasImportError, setCanvasImportError] = useState<string | null>(null)
-  const [canvasLanguage, setCanvasLanguage] = useState<CanvasLanguage>(() => {
-    try { return readCanvasLanguage(preferenceStorage) } catch { return 'zh-TW' }
-  })
-  useEffect(() => {
-    try { preferenceStorage.setItem(CANVAS_LANGUAGE_KEY, canvasLanguage) } catch { /* Usable for this session without persistence. */ }
-  }, [canvasLanguage])
+  const {language:canvasLanguage,setLanguage:setCanvasLanguage,t}=useUiLanguage()
   const [layout, setLayout] = useState<Layout>(() => {
     try { return readLayout(preferenceStorage) } catch { return { collapsed: false, position: null, pinned: true } }
   })
@@ -684,6 +681,8 @@ function AppInstance({
     parentSnapshotId.current = saved.body.snapshotId
     return saved
   }, [autosave, createDraft, store])
+
+  useEffect(() => generationRepository?.setCurrentWorkspaceFlusher?.(commitCurrentWorkspace), [generationRepository, commitCurrentWorkspace])
 
   useEffect(() => generationRepository?.setCurrentSnapshotProvider?.(
     () => encodeWorkspaceSnapshot(createDraft(store.getBoard())),
@@ -1563,6 +1562,8 @@ function AppInstance({
     if (active.current) setBoard(store.getBoard())
     return cardId
   }).then(async cardId => {
+    let stage:'preview'|'canvas'='preview'
+    try {
     if(active.current&&isSpreadsheet(file)){
       const card=store.getSourceCard(cardId);if(!card)return
       setDocumentImporting(true)
@@ -1570,6 +1571,7 @@ function AppInstance({
       try{
         const {openSpreadsheet}=await import('./preview/spreadsheetRuntime')
         const workbook=await openSpreadsheet(await loadCanvasPdf(card.attachmentId),controller.signal)
+        stage='canvas'
         await runBoardMutation(async()=>{
           if(!active.current||!store.getSourceCard(cardId)||!excalidrawApiRef.current)throw new Error('attachment-import-cancelled')
           insertSpreadsheet(excalidrawApiRef.current,card.attachmentId,workbook.sheets[0])
@@ -1589,11 +1591,16 @@ function AppInstance({
       const {openDocument} = await import('./preview/documentRuntime')
       session = await openDocument(await loadCanvasPdf(card.attachmentId), format, controller.signal)
         const page = await session.render(1), url = await pdfPageDataUrl(page)
+        stage='canvas'
         await runBoardMutation(async () => {
           if (!active.current || !store.getSourceCard(cardId) || !excalidrawApiRef.current) throw new Error('attachment-import-cancelled')
           insertPdfPage(excalidrawApiRef.current, page, url, card.attachmentId, format)
         })
       } finally { session?.close(); documentImports.current.delete(controller); if(active.current)setDocumentImporting(documentImports.current.size>0) }
+    }
+    } catch(cause) {
+      if (active.current && store.getSourceCard(cardId)) throw new SavedAttachmentFailure(stage,cause)
+      throw cause
     }
   })
 
@@ -1803,7 +1810,7 @@ function AppInstance({
       <MouseWheelBehavior root={layoutRoot} disabled={runtimeFrozen}/>
       <CtrlSelection root={layoutRoot} api={excalidrawApiRef} disabled={runtimeFrozen}/>
       <HandPan root={layoutRoot} api={excalidrawApiRef} disabled={runtimeFrozen}/>
-      <section className="canvas-panel" aria-label="討論白板畫布"
+      <section className="canvas-panel" aria-label={t("討論白板畫布")}
         onDragOverCapture={event => {
           if (Array.from(event.dataTransfer.types).includes('Files')) event.preventDefault()
         }}
@@ -1821,30 +1828,30 @@ function AppInstance({
             try {
               for (const file of files) await importFile(file)
             } catch (cause) {
-              if (active.current) setCanvasImportError(pdfError(cause))
+              if (active.current) setCanvasImportError(isSavedAttachmentFailure(cause) ? savedAttachmentFailureMessage(cause,t) : pdfError(cause))
             } finally { canvasImportBusy.current=false }
           })()
         }}>
         <header className="toolbar">
           {/* Keep native outside-pointer dismissal from closing before this proxy toggles. */}
-          <button type="button" className="header-menu" data-prevent-outside-click aria-label="主選單" title="主選單" onClick={event => { layoutRoot.current?.style.setProperty('--main-menu-top', `${event.currentTarget.getBoundingClientRect().bottom + 8}px`); layoutRoot.current?.querySelector<HTMLButtonElement>('.excalidraw .main-menu-trigger')?.click() }}>☰</button>
+          <button type="button" className="header-menu" data-prevent-outside-click aria-label={t("主選單")} title={t("主選單")} onClick={event => { layoutRoot.current?.style.setProperty('--main-menu-top', `${event.currentTarget.getBoundingClientRect().bottom + 8}px`); layoutRoot.current?.querySelector<HTMLButtonElement>('.excalidraw .main-menu-trigger')?.click() }}>☰</button>
           <div>
             <p className="eyebrow">LOCAL-FIRST · MVP</p>
-            <h1>討論白板</h1>
+            <h1>{t("討論白板")}</h1>
           </div>
-          <p className="focus-hint">{focusHint}</p>
+          <p className="focus-hint">{t(focusHint)}</p>
           <div className="toolbar-actions"><EditorHelp onOpenHelp={() => excalidrawApiRef.current?.updateScene({ appState: { openDialog: { name: 'help' } }, captureUpdate: CaptureUpdateAction.NEVER })} root={layoutRoot} language={canvasLanguage} onLanguage={setCanvasLanguage} />        <button type="button" className="summary-toggle" aria-expanded={!layout.collapsed} aria-controls="collaboration-content" onClick={() => setLayout(value => ({ ...value, collapsed: !value.collapsed }))}>
-          {layout.collapsed ? '展開協作' : '收合協作'}
+          {layout.collapsed ? t('展開協作') : t('收合協作')}
         </button>
-        {layout.collapsed && <div className="summary-compact" aria-label="協作狀態">
-          <span role="status">{saveState.status === 'saved' ? '已保存' : saveState.status === 'error' ? '保存失敗' : saveState.status === 'saving' ? '保存中' : '已就緒'}</span>
-          <span>{meetingPanelState.permission === 'paused' ? 'AI 已暫停' : meetingPanelState.permission !== 'active' ? '尚未授權 AI 協作' : meetingPanelState.connection === 'connected' ? 'AI 已連線' : 'AI 連線中斷'}</span><CollaborationPermissionInfo/>
-          {meetingPanelState.permission === 'active' && <button type="button" onPointerDown={e => e.preventDefault()} onClick={pauseMeeting}>暫停 AI</button>}
+        {layout.collapsed && <div className="summary-compact" aria-label={t("協作狀態")}>
+          <span role="status">{saveState.status === 'saved' ? t('已保存') : saveState.status === 'error' ? t('保存失敗') : saveState.status === 'saving' ? t('保存中') : t('已就緒')}</span>
+          <span>{meetingPanelState.permission === 'paused' ? t('AI 已暫停') : meetingPanelState.permission !== 'active' ? t('尚未授權 AI 協作') : meetingPanelState.connection === 'connected' ? t('AI 已連線') : t('AI 連線中斷')}</span><CollaborationPermissionInfo/>
+          {meetingPanelState.permission === 'active' && <button type="button" onPointerDown={e => e.preventDefault()} onClick={pauseMeeting}>{t("暫停 AI")}</button>}
         </div>}
 </div>
         </header>
         {documentImporting && <p role="status" className="document-import-status">正在準備文件，完成後會直接顯示在畫布…</p>}
-        {canvasImportError && <p role="alert">{canvasImportError}</p>}
+        {canvasImportError && <p role="alert">{t(canvasImportError)}</p>}
         <EditorToolbar root={layoutRoot} api={excalidrawApiRef} disabled={runtimeFrozen} language={canvasLanguage} />
         <TableCanvas root={layoutRoot} api={excalidrawApiRef} disabled={runtimeFrozen} en={canvasLanguage==='en'} />
         <PdfCanvasControls root={layoutRoot} api={excalidrawApiRef} load={loadCanvasPdf} mutate={runBoardMutation} disabled={runtimeFrozen} />
@@ -1930,7 +1937,7 @@ function AppInstance({
           onResume={resumeMeeting}
           onRevoke={revokeMeeting}
           onLocate={pendingMeetingLocate ? acceptMeetingLocate : undefined}
-          additionControl={meetingHost && meetingPanelState.permission === 'active' ? (<button type="button" aria-pressed={meetingHost.additionEnabled()} aria-label={meetingHost.additionEnabled() ? '停止 AI 新增' : '允許 AI 新增文字、圖形與指定素材'} onClick={() => {
+          additionControl={meetingHost && meetingPanelState.permission === 'active' ? (<button type="button" aria-pressed={meetingHost.additionEnabled()} aria-label={meetingHost.additionEnabled() ? t('停止 AI 新增') : t('允許 AI 新增文字、圖形與指定素材')} onClick={() => {
             const enabled = !meetingHost.additionEnabled()
             if (!meetingHost.setAdditionEnabled(enabled)) setMeetingControlError('無法安全啟用新增；請確認儲存空間與分頁狀態。')
             else {
@@ -1939,8 +1946,8 @@ function AppInstance({
                 setMeetingControlError('新增權限已更新，但自動續接通知未送達；請在原對話告知。'))
             }
             setMeetingRevision(value => value + 1)
-          }}><span>新增</span><small>{meetingHost.additionEnabled() ? '已開啟' : '未開啟'}</small></button>) : undefined}
-          modificationControl={meetingHost && meetingPanelState.permission === 'active' ? (<button type="button" aria-pressed={meetingHost.modificationEnabled()} aria-label={meetingHost.modificationEnabled() ? '停止 AI 修改並取消等待' : '允許 AI 修改既有內容'} onPointerDown={event => {
+          }}><span>{t("新增")}</span><small>{t(meetingHost.additionEnabled() ? '已開啟' : '未開啟')}</small></button>) : undefined}
+          modificationControl={meetingHost && meetingPanelState.permission === 'active' ? (<button type="button" aria-pressed={meetingHost.modificationEnabled()} aria-label={meetingHost.modificationEnabled() ? t('停止 AI 修改並取消等待') : t('允許 AI 修改既有內容')} onPointerDown={event => {
             // Keep the editor occupied until the click cancels pending writes.
             if (meetingHost.modificationEnabled()) event.preventDefault()
           }} onClick={() => {
@@ -1952,7 +1959,7 @@ function AppInstance({
                 setMeetingControlError('修改權限已更新，但自動續接通知未送達；請在原對話告知。'))
             }
             setMeetingRevision(value => value + 1)
-          }}><span>修改</span><small>{meetingHost.modificationEnabled() ? '已開啟' : '未開啟'}</small></button>) : undefined}
+          }}><span>{t("修改")}</span><small>{t(meetingHost.modificationEnabled() ? '已開啟' : '未開啟')}</small></button>) : undefined}
         >
         {meetingHost && meetingPanelState.permission === 'active' && <section aria-label="AI 修改權限">
 
@@ -1960,7 +1967,7 @@ function AppInstance({
           <p role="status">{(() => {
             const result = modificationRuntimeRef.current?.status().lastResult
             if (!result) return '尚無修改結果。'
-            const labels = {saved:'已保存', 'applied-unsaved':'已套用，尚未保存', unknown:'結果未確認，請查詢收據', rejected:'未套用', prepared:'準備中'}
+            const labels = {saved:t('已保存'), 'applied-unsaved':'已套用，尚未保存', unknown:'結果未確認，請查詢收據', rejected:'未套用', prepared:'準備中'}
             return `最近修改：${labels[result.status]}。`
           })()}</p>
         </section>}

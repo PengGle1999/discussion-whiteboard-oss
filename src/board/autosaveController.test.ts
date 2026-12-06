@@ -1,3 +1,4 @@
+import { SharedGenerationRepository } from '../shared/sharedClient'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { BoardState } from './boardStore'
 import { encodeWorkspaceSnapshot, type WorkspaceDraft } from './workspaceCodec'
@@ -801,4 +802,32 @@ describe('AutosaveController completion and state', () => {
     expect(controller.getState().status).toBe('saved')
     expect(observed).toEqual(['saving', 'saved', 'saving', 'saved'])
   })
+})
+
+// Manual file save must invalidate the older debounce candidate through the
+// same controller, rather than committing a newer sequence around it.
+it('manual shared save does not leave an older autosave to conflict afterwards', async () => {
+ let latest=0, revision=1
+ const seen:number[]=[]
+ const fetcher=vi.spyOn(globalThis,'fetch').mockImplementation(async (_url,options)=>{
+  const body=JSON.parse(options!.body as string)
+  let result:any=null, ok=true
+  if(body.method==='getActivePointer') result={activeGenerationId:'generation'}
+  if(body.method==='commitWorkspace') {
+   const seq=body.args[1].body.sequence;seen.push(seq)
+   if(seq<=latest)ok=false;else {latest=seq;revision++}
+  }
+  return new Response(JSON.stringify(ok?{revision,result}:{error:'workspace-sequence-conflict'}),{status:ok?200:409,headers:{'Content-Type':'application/json'}})
+ })
+ try {
+  const shared=new SharedGenerationRepository({id:'test',name:'test',revision:1,preferences:{},createdAt:''},()=>{})
+  await shared.getActivePointer()
+  const controller=createController({repository:{readLatest:async()=>null,readPreviousKnownGood:async()=>null,commit:s=>shared.commitWorkspace('generation',s)}})
+  shared.setCurrentSnapshotProvider(()=>encodeWorkspaceSnapshot(draft(2,2)))
+  shared.setCurrentWorkspaceFlusher(()=>controller.commitNow(draft(2,2)))
+  controller.markMaterialChange(draft(1,1));await flushEncoding()
+  await shared.saveBoard();await advance(1000)
+  expect(controller.getState().status).toBe('saved')
+  expect(seen).toEqual([2])
+ } finally {fetcher.mockRestore()}
 })

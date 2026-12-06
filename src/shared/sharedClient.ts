@@ -19,6 +19,7 @@ export class SharedGenerationRepository implements GenerationRepository {
   private pending: { path: string; body: unknown } | null = null
   private draft: StoredWorkspaceSnapshot | null = null
   private currentSnapshot: (() => Promise<StoredWorkspaceSnapshot>) | null = null
+  private currentWorkspaceFlusher: (() => Promise<StoredWorkspaceSnapshot>) | null = null
   private committedSnapshot: string | null = null
   private loadedGeneration: string | null = null
   private localBlobs = new Map<string, Blob>()
@@ -33,7 +34,10 @@ export class SharedGenerationRepository implements GenerationRepository {
   async flushDraft() {
     await this.queue
     if (this.failed) throw this.failed
-    if (this.currentSnapshot && this.loadedGeneration) await this.commitWorkspace(this.loadedGeneration, await this.currentSnapshot())
+    // Manual saves share the autosave queue; a capture-only write can overtake
+    // its older debounce candidate. Capture stays separate for conflict rescue.
+    if (this.currentWorkspaceFlusher) await this.currentWorkspaceFlusher()
+    else if (this.currentSnapshot && this.loadedGeneration) await this.commitWorkspace(this.loadedGeneration, await this.currentSnapshot())
     await this.queue
     if (this.failed) throw this.failed
   }
@@ -66,6 +70,7 @@ export class SharedGenerationRepository implements GenerationRepository {
     }
     return this.lifecycle('save-as', { name, newId: crypto.randomUUID(), leaveSource })
   }
+  setCurrentWorkspaceFlusher(flush: () => Promise<StoredWorkspaceSnapshot>) { this.currentWorkspaceFlusher = flush; return () => { if (this.currentWorkspaceFlusher === flush) this.currentWorkspaceFlusher = null } }
   setCurrentSnapshotProvider(provider: () => Promise<StoredWorkspaceSnapshot>) { this.currentSnapshot = provider; return () => { if (this.currentSnapshot === provider) this.currentSnapshot = null } }
   private confirmed(method: string, args: unknown[], result: unknown) {
     if (method === 'commitWorkspace') this.committedSnapshot = JSON.stringify(args[1])

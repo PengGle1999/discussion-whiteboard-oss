@@ -1,4 +1,5 @@
 import JSZip from 'jszip'
+import {checkOfficeSvg} from './officeSvg'
 export type OfficeFormat = 'docx' | 'pptx'
 export const OFFICE_LIMITS = {input:5*1024*1024,entries:2000,entry:8*1024*1024,total:32*1024*1024,pages:100} as const
 const fail=(code:string):never=>{throw new Error(code)}
@@ -68,15 +69,18 @@ export async function validateOfficePackage(buffer:ArrayBuffer,format:OfficeForm
  let contentTypes='',xmlNodes=0,totalPixels=0
  for(const [name,size] of sizes){
   if(name.endsWith('/'))continue
-  // XLSX printer settings are inert device metadata, not embedded objects.
+  // XLSX/PPTX printer settings are bounded inert device metadata, not embedded objects.
   // The preview never applies them; retain all byte bounds and reject other binaries.
-  const printerSettings=format==='xlsx'&&/^xl\/printerSettings\/printerSettings[1-9]\d*\.bin$/.test(name)
-  if(/(?:vbaProject|activeX|oleObject|afchunk)/i.test(name)||(!printerSettings&&/\.(?:bin|html?|svg|svgz|js|exe|dll|wmf|emf)$/i.test(name)))fail('office-unsupported-content')
+  const printerSettings=(format==='xlsx'&&/^xl\/printerSettings\/printerSettings[1-9]\d*\.bin$/.test(name))
+   ||(format==='pptx'&&/^ppt\/printerSettings\/printerSettings[1-9]\d*\.bin$/.test(name))
+  const svg=format==='pptx'&&/^ppt\/media\/[^/]+\.svg$/i.test(name)
+  if(/(?:vbaProject|activeX|oleObject|afchunk)/i.test(name)||(!printerSettings&&!svg&&/\.(?:bin|html?|svg|svgz|js|exe|dll|wmf|emf)$/i.test(name)))fail('office-unsupported-content')
   const entry=zip.file(name);if(!entry)fail('office-format')
   const data=await boundedEntry(entry!,size)
   // Bounded opaque WDP edit layers are removed before PPT rendering; no WDP decoder runs.
   const wdp=format==='pptx'&&/^ppt\/media\/[^/]+\.wdp$/i.test(name)
-  if(wdp){if(data.length<8||![73,73,188,1].every((v,i)=>data[i]===v))fail('office-unsupported-content')}
+  if(svg){totalPixels+=checkOfficeSvg(data);if(totalPixels>32_000_000)fail('office-size')}
+  else if(wdp){if(data.length<8||![73,73,188,1].every((v,i)=>data[i]===v))fail('office-unsupported-content')}
   else if(/^(?:word|ppt)\/media\//i.test(name)){totalPixels+=checkRaster(data);if(totalPixels>32_000_000)fail('office-size')}
   if(/\.(?:xml|rels)$/i.test(name)){
    const xml=new TextDecoder('utf-8',{fatal:true}).decode(data)

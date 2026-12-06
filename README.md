@@ -62,3 +62,8 @@ Office 排版為近似呈現，Excel 使用已保存公式結果，不含 OCR。
 ## 版本與更新
 
 白板右上「更新」提供手動檢查。啟動檢查預設關閉，可自行勾選並隨設定檔保存；每次頁面啟動最多一次，不背景輪詢或自動安裝。查詢只送至 GitHub 公開版本 API，不含白板內容；GitHub 可見連線 IP 及一般請求資訊。只通知正式 Release，離線或限流不影響編輯。見 [版本說明與更新方式](docs/releases.md)／[維護者發布流程](docs/releasing.md)。
+
+英文介面進度：工作版本已補白板清單、設定組與存檔操作；詳見 [語言範圍](docs/localization.md) 與 [中英操作指南](docs/user-guide.md)。此批尚未包含在 v0.1.1。
+
+
+未發布候選已補 PPT 靜態 SVG 與 Excel 內嵌圖片、九類傳統圖表、雙軸／對數／反向軸與七類新版圖表預覽；3D／曲面／地圖等仍有缺口，詳見[支援與實際畫面驗收](docs/testing/media-preview-validation.md)。

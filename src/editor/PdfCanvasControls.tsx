@@ -1,3 +1,4 @@
+import { useUiLanguage } from '../i18n/language'
 import type {DocumentFormat} from '../preview/documentFormat'
 import {useEffect,useLayoutEffect,useRef,useState,type RefObject} from 'react'
 import {createPortal} from 'react-dom'
@@ -10,6 +11,7 @@ import {PdfTextTools,type PdfTextTarget} from './PdfTextTools'
 import {placeDocumentControls} from './pdfInteractionGeometry'
 type Target={format:DocumentFormat;id:string;attachmentId:string;page:number;version:number;left:number;top:number;locked:boolean;textTarget:PdfTextTarget}
 export function PdfCanvasControls({root,api,load,mutate,disabled}:{root:RefObject<HTMLElement|null>;api:RefObject<ExcalidrawImperativeAPI|null>;load:(id:string)=>Promise<Blob>;mutate:(operation:()=>Promise<void>)=>Promise<unknown>;disabled:boolean}){
+ const { t } = useUiLanguage()
  const [target,setTarget]=useState<Target|null>(null),[session,setSession]=useState<PdfSession|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('')
  const controls=useRef<HTMLDivElement>(null)
  useLayoutEffect(()=>{
@@ -61,6 +63,6 @@ export function PdfCanvasControls({root,api,load,mutate,disabled}:{root:RefObjec
   <span>{busy?'翻頁中…':`${target.page} / ${session?.pages??'…'}`}</span>
   <button disabled={disabled||busy||target.locked||!session||target.page>=session.pages} onClick={()=>void turn(target.page+1)} aria-label={`${label} 下一頁`}>›</button>
   {target.format==='pdf'&&<PdfTextTools key={`${target.id}:${target.page}`} target={target.textTarget} session={session} api={api} mutate={mutate} disabled={disabled||busy}/>}
-  {error&&<span role="alert">{error}</span>}
+  {error&&<span role="alert">{t(error)}</span>}
  </div>,document.body)
 }

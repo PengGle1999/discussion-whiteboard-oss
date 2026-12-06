@@ -6,11 +6,13 @@
 |---|---|
 | ![中文畫布](images/synthetic-board.jpg) | ![English canvas demo](images/synthetic-board-en.jpg) |
 
-**語言範圍 / Language coverage:** English 選項目前翻譯畫布工具列與部分原生控制項；主標題、白板清單、儲存操作及部分狀態仍為中文。以下為實際畫面，未將未翻譯的 UI 改圖成英文；完整介面英文化仍待完成。
-The English option currently translates the canvas toolbar and some upstream controls. The app header, library, save actions and some status messages remain Chinese. These are actual, unretouched screenshots, not a claim of complete localization.
+**語言範圍 / Language coverage:** 下次更新的工作版本已補英文清單、設定組、存檔對話框、主標題與滑鼠說明；v0.1.1 尚未包含此批修正。AI 協作、節點與部分文件狀態仍待翻譯。上方畫布示例保留原發布版本；下方新版清單圖為實際介面，未改圖翻譯。
+The working version for the next update adds English library, profile, save-dialog, header and mouse-help controls; v0.1.1 does not include these changes. Collaboration, checkpoints and some document/status messages remain untranslated. The canvas images above show the original release; the new library images below are actual UI screenshots, not retouched translations.
 
 這是真實介面的合成展示，內容不是使用者文件，也沒有接通 AI。畫面於隔離候選環境建立、儲存、離開後重新開啟確認；不是全功能驗收或產品效果示意圖。
 This is an actual UI screenshot with newly authored synthetic content, no user documents and no connected AI. Creating, saving, leaving and reopening were observed in an isolated candidate. It is not proof of every feature.
+
+See [localization coverage](localization.md) for verified scope and remaining gaps.
 
 ## 五分鐘開始 / A five-minute walkthrough
 
@@ -20,9 +22,9 @@ This is an actual UI screenshot with newly authored synthetic content, no user d
 4. 左上主選單按「儲存」。背景草稿不等於正式存檔。 / Choose Save in the top-left menu. A recovery draft is not an explicit save.
 5. 主選單「離開白板」，依需要選儲存、另存新檔、不儲存或取消；回到清單再開啟。 / Leave through the menu and choose Save, Save as, Don't save or Cancel, then reopen from the library.
 
-| 中文展示主選單 | English-content demo menu (partially localized) |
+| 中文展示主選單 | English main menu (working version) |
 |---|---|
-| ![中文主選單](images/synthetic-save-menu.jpg) | ![Menu in English canvas mode](images/synthetic-save-menu-en.jpg) |
+| ![中文主選單](images/save-menu-zh.png) | ![Menu in English canvas mode](images/save-menu-en.png) |
 
 | 目前介面文字 / Current label | English meaning |
 |---|---|
@@ -33,15 +35,19 @@ This is an actual UI screenshot with newly authored synthetic content, no user d
 | 設定檔 | Preference profiles |
 | 不儲存 / 取消 | Don't save / Cancel |
 
-The project Save action is 儲存. The separate upstream “Save to...” action is not the same control.
+The project Save action is 儲存 / Save. The separate upstream “Save to...” action is not the same control.
+
+![English leave confirmation](images/leave-en.png)
 
 ## 白板與設定 / Boards and preferences
 
-| 中文展示清單 | English-named demo in current library |
+| 中文展示清單 | English library (working version) |
 |---|---|
-| ![中文清單](images/synthetic-library.jpg) | ![Current library with English demo](images/synthetic-library-en.jpg) |
+| ![中文清單](images/library-zh.png) | ![English library](images/library-en.png) |
 
-The library itself is not yet localized. Use these mappings:
+Choose English in the library language selector. Language is stored with the active preference profile; before opening a board, the library uses this browser’s last choice. Existing board/profile names and document contents are never translated.
+
+清單可直接選 English。開啟白板後依其設定組載入語言；清單尚未載入設定組時使用此瀏覽器上次選擇。既有名稱與文件內容不翻譯。
 
 | 目前介面文字 / Current label | English meaning |
 |---|---|

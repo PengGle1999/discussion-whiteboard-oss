@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { MeetingPanel } from "./MeetingPanel";
 
 describe("MeetingPanel", () => {
-  afterEach(cleanup);
+  afterEach(() => { cleanup(); localStorage.clear(); });
   it('shows the proposed duration only before consent and the same deadline while paused or disconnected', () => {
     const deadline = new Date(2026, 9, 24, 15, 30).getTime();
     const view = render(<MeetingPanel state={{ connection: 'disconnected', permission: 'none' }}
@@ -86,4 +86,18 @@ describe("MeetingPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "撤銷授權" }));
     expect(onPause).toHaveBeenCalledOnce(); expect(onRevoke).toHaveBeenCalledOnce();
   });
+});
+
+it('uses English without authorizing a disconnected or expired session', () => {
+ localStorage.setItem('discussion-whiteboard.canvas-language.v1', 'en');
+ const grant = vi.fn(); const request = vi.fn();
+ const view = render(<MeetingPanel state={{connection:'disconnected',permission:'none'}} grantLabel="配對並授權" onGrant={grant} onRequestReview={request}/>);
+ expect(screen.getByRole('heading',{name:'Meeting collaboration'})).toBeVisible();
+ expect(screen.getByRole('button',{name:'Ask AI to review'})).toBeDisabled();
+ fireEvent.click(screen.getByRole('button',{name:'Pair and authorize'}));
+ expect(grant).toHaveBeenCalledTimes(1);
+ view.rerender(<MeetingPanel state={{connection:'connected',permission:'expired'}} onGrant={grant} onRequestReview={request}/>);
+ expect(screen.getByText('Read permission expired')).toBeVisible();
+ expect(screen.getByRole('button',{name:'Authorize reading'})).toBeDisabled();
+ expect(request).not.toHaveBeenCalled();
 });
