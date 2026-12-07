@@ -66,7 +66,9 @@ export function chartSvg(chart:ChartView,width:number,height:number):string{
  const drawnX=new Set<string>()
  for(const g of chart.groups.filter(g=>['scatter','bubble'].includes(g.kind))){const key=g.categoryAxis?.id??'default';if(drawnX.has(key))continue;drawnX.add(key);const scale=xScale(chart.groups.filter(p=>(p.categoryAxis?.id??'default')===key),g.categoryAxis);for(const v of scale.ticks)text(left+scale.fraction(v)*pw,g.categoryAxis?.position==='t'?top-8:bottom+16,Number(v.toPrecision(4)).toString())}
  out.push(`<defs><clipPath id="chart-plot"><rect x="${left}" y="${top}" width="${pw}" height="${ph}"/></clipPath></defs>`)
- for(const g of chart.groups){
+ const layers=chart.groups.slice().sort((a,b)=>Number(a.kind==='line')-Number(b.kind==='line'))
+ const labeled=new Set<string>()
+ for(const g of layers){
   const vs=valueScale(chart.groups.filter(p=>p.valueAxis?.id===g.valueAxis?.id),g.valueAxis),xs=xScale(chart.groups.filter(p=>p.categoryAxis?.id===g.categoryAxis?.id),g.categoryAxis)
   const y=(v:number)=>bottom-vs.fraction(v)*ph,hx=(v:number)=>left+vs.fraction(v)*pw,xx=(v:number)=>left+xs.fraction(v)*pw
   const n=Math.max(1,...g.series.map(s=>s.values.length)),step=(horizontal?ph:pw)/n,stacked=['stacked','percentStacked'].includes(g.grouping),positive=Array(n).fill(0),negative=Array(n).fill(0)
@@ -116,7 +118,7 @@ export function chartSvg(chart:ChartView,width:number,height:number):string{
    if(['line','scatter','bubble'].includes(g.kind)){const maxSize=bubbleMax;for(let i=0;i<points.length;i++){const p=points[i];if(p)out.push(`<circle cx="${p.x}" cy="${p.y}" r="${g.kind==='bubble'?Math.max(2,Math.sqrt(Math.abs(s.sizes[i]??0)/maxSize)*20):3}" fill="${s.color}" fill-opacity=".8"/>`)}}
   })
   out.push('</g>')
-  if(!['scatter','bubble'].includes(g.kind)&&n<=24){for(let i=0;i<n;i++){const label=g.series[0]?.categories[i]||String(i+1);if(horizontal)text(g.categoryAxis?.position==='r'?right+6:left-6,top+(index(i)+.5)*step+4,label,g.categoryAxis?.position==='r'?'start':'end');else text(cx(i),g.categoryAxis?.position==='t'?top-8:bottom+16,label)}}
+  if(!['scatter','bubble'].includes(g.kind)&&n<=24&&!labeled.has(g.categoryAxis?.position??'')){labeled.add(g.categoryAxis?.position??'');for(let i=0;i<n;i++){const label=g.series[0]?.categories[i]||String(i+1);if(horizontal)text(g.categoryAxis?.position==='r'?right+6:left-6,top+(index(i)+.5)*step+4,label,g.categoryAxis?.position==='r'?'start':'end');else text(cx(i),g.categoryAxis?.position==='t'?top-8:bottom+16,label)}}
  }
  const legend=chart.groups.length===1&&['pie','doughnut'].includes(chart.groups[0].kind)?(all[0]?.values??[]).map((_,i)=>({name:all[0].categories[i]||String(i+1),color:palette[i%palette.length]})):all
  let legendX=left;for(const s of legend.slice(0,8)){out.push(`<rect x="${legendX}" y="${h-28}" width="9" height="9" fill="${s.color}"/>`);text(legendX+13,h-19,s.name.slice(0,18),'start');legendX+=Math.min(150,26+s.name.length*6);if(legendX>w-100)break}

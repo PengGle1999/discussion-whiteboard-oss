@@ -131,7 +131,27 @@ At 1440 x 900 with special-3d.xlsx, Browse worksheet ended at y=892 at scroll of
 - Reversed surface, contour clipped to 12–32, display divisor 10 with crossing at 20, daily dates with unequal intervals.
 - [Linear fit and fixed ±3 Y errors](axis-trend.jpg) and [shared-axis 3D area and line](axis-mixed.jpg).
 
-十張合成工作表均已在白板查看，儲存重開驗證最後一張組合圖。三維投影仍為簡化預覽。未涵蓋多軸組合、月年日期刻度、非線性趨勢與自訂誤差，也未比對 Excel 原生像素或 Linux 畫面。
+十張合成工作表均已在白板查看，儲存重開驗證最後一張組合圖。三維投影仍為簡化預覽。該批未涵蓋多軸組合、月年日期刻度、非線性趨勢與自訂誤差，也未比對 Excel 原生像素或 Linux 畫面。
+
+## Secondary axes and overlays / 雙軸與趨勢
+
+2026-12-07 — Windows in-app browser, local build based on 2bab17e. Import [overlays.xlsx](../../src/preview/fixtures/remaining-charts/overlays.xlsx) via attachments and browse all nine sheets.
+
+- [Dual axes](overlay-dual.jpg): standard 3D area and line, shared categories, independent linear value axes (0–4000 and 0–40). The area must not hide any orange segment.
+- [Months](overlay-months.jpg) and years: January, February, April, June and 2023, 2024, 2026, 2028 retain gaps. Labels include intervening periods.
+- Exponential, logarithmic, power, [polynomial](overlay-poly.jpg) and trailing two-point average on category-based 3D lines. Polynomial degrees 2–6 require more observations than the degree. No forecast or forced intercept.
+- [Custom Y errors](overlay-errors.jpg): positive 8/3/12/6 and negative 2/9/1/12. Saved and reloaded this sheet, then returned to the month view.
+
+九張合成工作表已逐張檢視。使用檔內快取，不計算外部公式。該批雙軸驗證共用分類的三維面積與折線組合，趨勢與誤差限一般分類折線。未驗 Linux 或 Excel 像素一致性。
+
+## Column and line combinations / 柱線組合與首屏
+
+2026-12-07 — Independent Linux report for 2bab17e: axis-gallery.xlsx passed all ten sheet switches, individual saves and reopens at 1440×1700, Chromium 141. Download SHA-256 matched. Two follow-ups below were verified locally on Windows only.
+
+- [Column workbook](../../src/preview/fixtures/remaining-charts/columns.xlsx): checked [3D dual-axis columns with line](columns-dual.jpg), shared-axis columns with line, and 2D line-first ordering. The 3D combination uses vertical standard or clustered columns with a standard line on common categories.
+- At 1440×900 from scroll offset 0, Browse worksheet moved the page to 447. The first chart occupied y=557–833. [Contour sheet](contour-viewport.jpg) showed eight bands from 12 to 32 instead of the original 8 to 40.
+
+本機已驗三張柱線圖、首屏定位與等高線圖例。新版尚未經 Linux 複驗。超出視窗高度的物件仍需捲動。
 
 ## Update conditions
 

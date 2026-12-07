@@ -46,7 +46,19 @@ export function Workbook({target,load,change,refresh,bounds}:{bounds?:{width:num
   window.addEventListener('resize',place)
   return()=>{observer?.disconnect();window.removeEventListener('resize',place)}
  },[target.left,target.top,target.width,target.height,target.zoom,availableWidth,availableHeight,browsing,bounds?.left,bounds?.top])
- const controls=<div ref={controlsRef} style={{position:'absolute',display:'flex',alignItems:'flex-start',gap:4,flexWrap:'wrap',maxWidth:Math.max(1,availableWidth-16),maxHeight:Math.max(1,availableHeight-16),overflow:'auto',pointerEvents:'auto'}} onPointerDown={e=>{e.preventDefault();e.stopPropagation()}}><button disabled={!target.interactive} onClick={()=>setBrowsing(value=>!value)}>{browsing?'結束瀏覽':'瀏覽工作表'}</button>{refresh&&<button disabled={!target.interactive||refreshing} onClick={()=>{setRefreshing(true);setError('');void refresh(target.id,target.source).catch(()=>setError('無法更新預覽，請重新選取工作簿後再試。')).finally(()=>setRefreshing(false))}}>{refreshing?'更新中…':'更新完整預覽'}</button>}{!browsing&&error&&<span role="alert">{t(error)}</span>}{book?.sheets[target.source.sheet]?.warnings?.length ? <details style={{maxWidth:420,background:'white',padding:4}}><summary>{t('部分內容未呈現')}</summary><ul>{book.sheets[target.source.sheet].warnings!.map((warning,index)=><li key={index}>{t(warning)}</li>)}</ul></details>:null}</div>
+ const toggleBrowse=()=>{
+  if(!browsing){
+   const center=(bounds?.top??0)+target.top+target.height/2
+   const half=target.height*target.zoom/2
+   const bottom=window.innerHeight-64
+   if(center+half>bottom||center-half<0){
+    const offset=Math.min(center+half-bottom,center-half-12)
+    window.scrollBy(0,Math.round(center-half<0?center-half-12:offset))
+   }
+  }
+  setBrowsing(!browsing)
+ }
+ const controls=<div ref={controlsRef} style={{position:'absolute',display:'flex',alignItems:'flex-start',gap:4,flexWrap:'wrap',maxWidth:Math.max(1,availableWidth-16),maxHeight:Math.max(1,availableHeight-16),overflow:'auto',pointerEvents:'auto'}} onPointerDown={e=>{e.preventDefault();e.stopPropagation()}}><button disabled={!target.interactive} onClick={toggleBrowse}>{browsing?'結束瀏覽':'瀏覽工作表'}</button>{refresh&&<button disabled={!target.interactive||refreshing} onClick={()=>{setRefreshing(true);setError('');void refresh(target.id,target.source).catch(()=>setError('無法更新預覽，請重新選取工作簿後再試。')).finally(()=>setRefreshing(false))}}>{refreshing?'更新中…':'更新完整預覽'}</button>}{!browsing&&error&&<span role="alert">{t(error)}</span>}{book?.sheets[target.source.sheet]?.warnings?.length ? <details style={{maxWidth:420,background:'white',padding:4}}><summary>{t('部分內容未呈現')}</summary><ul>{book.sheets[target.source.sheet].warnings!.map((warning,index)=><li key={index}>{t(warning)}</li>)}</ul></details>:null}</div>
  if(!browsing)return controls
  const sheet=book?.sheets[target.source.sheet]
  const layout=sheet?spreadsheetPreviewLayout(sheet):{width:700,height:target.height*700/target.width,bodyHeight:Math.max(1,target.height*700/target.width-38),scale:1}

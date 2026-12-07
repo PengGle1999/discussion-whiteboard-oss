@@ -1,7 +1,8 @@
+import {fitTrend} from './spreadsheetTrend'
 import {child,children,content,descendants,parseXml,val,type XmlNode} from './spreadsheetXml'
 type Shape='box'|'cylinder'|'cone'|'pyramid'|'coneToMax'|'pyramidToMax'
-type Series3d={line:boolean;trend:boolean;error:number;name:string;values:number[];categories:string[];shape:Shape;explosions:number[];pointColors:(string|undefined)[]}
-export type Chart3dView={kind:''|'bar3D'|'surface3D'|'surface'|'line3D'|'area3D'|'pie3D';title:string;warnings:string[];series:Series3d[];rotX:number;rotY:number;gapWidth:number;gapDepth:number;horizontal:boolean;grouping:string;wireframe:boolean;rightAngle:boolean;perspective:number;hPercent:number;depthPercent:number;axis?:{min?:number;max?:number;log?:number;reverse:boolean};reverseCategories?:boolean;reverseSeries?:boolean;dates?:number[];divisor?:number;crossing?:number}
+type Series3d={line:boolean;secondary:boolean;trend?:{model:string;points:ReturnType<typeof fitTrend>};error?:{plus:number[];minus:number[]};name:string;values:number[];categories:string[];shape:Shape;explosions:number[];pointColors:(string|undefined)[]}
+export type Chart3dView={kind:''|'bar3D'|'surface3D'|'surface'|'line3D'|'area3D'|'pie3D';title:string;warnings:string[];series:Series3d[];rotX:number;rotY:number;gapWidth:number;gapDepth:number;horizontal:boolean;grouping:string;wireframe:boolean;rightAngle:boolean;perspective:number;hPercent:number;depthPercent:number;axis?:{min?:number;max?:number;log?:number;reverse:boolean};reverseCategories?:boolean;reverseSeries?:boolean;dates?:number[];ticks?:{x:number;label:string}[];secondary?:{min?:number;max?:number;reverse:boolean};divisor?:number;crossing?:number}
 const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]!))
 const colors=['#4472c4','#ed7d31','#70ad47','#a64d79','#00a6a6']
 const contourColors=['#334155','#1d4ed8','#0f766e','#7c3aed','#a21caf','#9a3412','#b91c1c']
@@ -23,7 +24,20 @@ export function parseChart3d(xml:string,date1904=false):Chart3dView|null{
  const groups=plot.children.filter(n=>/Chart$/.test(n.name));if(!groups.some(g=>/3DChart$/.test(g.name)||g.name==='surfaceChart'))return null
  const view:Chart3dView={kind:'',title:descendants(root,'title').flatMap(t=>descendants(t,'t').map(content)).join(''),warnings:[],series:[],rotX:15,rotY:20,gapWidth:150,gapDepth:150,horizontal:false,grouping:'standard',wireframe:false,rightAngle:false,perspective:30,hPercent:100,depthPercent:100}
  try{
-  const mixed=groups.length===2&&new Set(groups.map(g=>g.name)).size===2&&groups.every(g=>['area3DChart','line3DChart'].includes(g.name)&&val(g,'grouping','standard')==='standard')&&children(groups[0],'axId').map(x=>x.attrs.val).join(',')===children(groups[1],'axId').map(x=>x.attrs.val).join(',')
+  const columns=groups.find(g=>g.name==='bar3DChart')
+  const columnLine=groups.length===2&&columns&&val(columns,'barDir','col')==='col'&&['standard','clustered'].includes(val(columns,'grouping','clustered'))&&groups.some(g=>g.name==='line3DChart'&&val(g,'grouping','standard')==='standard')
+  if(columnLine&&groups[0]!==columns)groups.reverse()
+  const mixed=columnLine||groups.length===2&&new Set(groups.map(g=>g.name)).size===2&&groups.every(g=>['area3DChart','line3DChart'].includes(g.name)&&val(g,'grouping','standard')==='standard')
+  const axes=children(plot,'valAx')
+  const bindings=groups.map(group=>children(group,'axId').map(x=>x.attrs.val))
+  const axisFor=(i:number)=>axes.filter(axis=>bindings[i].includes(val(axis,'axId')))
+  const dual=mixed&&axes.length===2
+  if(dual){
+   if(axes.some(a=>child(child(a,'scaling'),'logBase')))throw Error('雙軸組合限線性數值軸')
+   const ids=axes.map(axis=>val(axis,'axId'))
+   const common=bindings.map(row=>row.filter(id=>!ids.includes(id)).sort().join(','))
+   if(!common[0]||common[0]!==common[1]||axisFor(0).length!==1||axisFor(1).length!==1||axisFor(0)[0]===axisFor(1)[0])throw Error('雙軸組合需要共用分類與獨立數值軸')
+  }else if(mixed&&bindings[0].join(',')!==bindings[1].join(','))throw Error('軸對應不一致')
   if(groups.length!==1&&!mixed)throw Error('未支援 3D 組合圖')
   const g=groups[0];if(!['bar3DChart','surface3DChart','surfaceChart','line3DChart','area3DChart','pie3DChart'].includes(g.name))throw Error(`未支援 3D 圖表類型：${g.name}`)
   const v=descendants(root,'view3D')[0]
@@ -32,12 +46,16 @@ export function parseChart3d(xml:string,date1904=false):Chart3dView|null{
   for(const axis of plot.children.filter(n=>/Ax$/.test(n.name))){
    const scaling=child(axis,'scaling'),orientation=val(scaling,'orientation','minMax');if(!['minMax','maxMin'].includes(orientation))throw Error('3D 軸方向無效')
    if(axis.name==='dateAx'){
-    if(!['line3DChart','area3DChart'].includes(g.name)||['months','years'].includes(val(axis,'baseTimeUnit')))throw Error('日期軸限日距折線或面積圖')
+    if(!['line3DChart','area3DChart'].includes(g.name))throw Error('日期軸限折線或面積圖')
     view.reverseCategories=orientation==='maxMin'
    }
+   const secondary=dual&&axis===axisFor(1)[0]
+   if(secondary&&(child(axis,'dispUnits')||child(axis,'crossesAt')))throw Error('次軸未支援單位或自訂交叉')
    if(child(axis,'crossesAt')||child(axis,'dispUnits')){
     if(axis.name!=='valAx'||g.name.startsWith('surface'))throw Error('未支援此軸的交叉或單位')
-    if(child(axis,'crossesAt')){
+    const secondary=dual&&axis===axisFor(1)[0]
+   if(secondary&&(child(axis,'dispUnits')||child(axis,'crossesAt')))throw Error('次軸未支援單位或自訂交叉')
+   if(child(axis,'crossesAt')){
      const x=Number(val(axis,'crossesAt','NaN'))
      if(!Number.isFinite(x)||Math.abs(x)>1e100)throw Error('交叉位置無效')
      view.crossing=x
@@ -51,7 +69,11 @@ export function parseChart3d(xml:string,date1904=false):Chart3dView|null{
     }
    }
    const number=(key:string)=>{const raw=val(scaling,key);if(!raw)return undefined;const v=Number(raw);if(!Number.isFinite(v)||Math.abs(v)>1e100)throw Error('3D 軸數值無效');return v}
-   if(axis.name==='valAx'){if(view.axis)throw Error('未支援 3D 多數值軸');view.axis={min:number('min'),max:number('max'),log:number('logBase'),reverse:orientation==='maxMin'}}
+   if(secondary){
+    const min=number('min'),max=number('max')
+    if(number('logBase')!==undefined||(min!==undefined&&max!==undefined&&min>=max))throw Error('次軸範圍無效或非線性')
+    view.secondary={min,max,reverse:orientation==='maxMin'}
+   }else if(axis.name==='valAx'){if(view.axis)throw Error('未支援 3D 多數值軸');view.axis={min:number('min'),max:number('max'),log:number('logBase'),reverse:orientation==='maxMin'}}
    else {if(['min','max','logBase'].some(k=>child(scaling,k)))throw Error('未支援 3D 分類軸數值範圍');if(axis.name==='catAx')view.reverseCategories=orientation==='maxMin';if(axis.name==='serAx')view.reverseSeries=orientation==='maxMin'}
   }
   view.grouping=val(g,'grouping',g.name==='bar3DChart'?'clustered':'standard');if(!['standard','clustered','stacked','percentStacked'].includes(view.grouping)||(g.name!=='bar3DChart'&&view.grouping==='clustered'))throw Error('未支援 3D grouping')
@@ -62,10 +84,22 @@ export function parseChart3d(xml:string,date1904=false):Chart3dView|null{
    const line=groups.some(group=>group.name==='line3DChart'&&group.children.includes(s))
    const trend=child(s,'trendline'),err=child(s,'errBars')
    if((trend||err)&&(!line||view.grouping!=='standard'||view.axis?.log||child(plot,'dateAx')))throw Error('趨勢與誤差線限一般線性折線圖')
-   if(trend&&(values.length<2||children(s,'trendline').length!==1||val(trend,'trendlineType')!=='linear'||trend.children.some(x=>!['trendlineType','spPr','name'].includes(x.name))))throw Error('僅支援線性趨勢')
-   const error=err?Number(val(err,'val','NaN')):0
-   if(err&&(children(s,'errBars').length!==1||val(err,'errDir','y')!=='y'||val(err,'errValType')!=='fixedVal'||val(err,'errBarType','both')!=='both'||!(error>0&&error<=1e100)))throw Error('僅支援固定雙向誤差')
-   return {line,trend:!!trend,error,name:content(child(tx,'v'))||(tx?cache(tx).join(''):`系列 ${i+1}`),values,categories:cache(child(s,'cat')),shape:shape as Shape,explosions,pointColors}})
+   if(trend&&(children(s,'trendline').length!==1||trend.children.some(x=>!['trendlineType','spPr','name','order','period','dispEq','dispRSqr'].includes(x.name))))throw Error('未支援趨勢線配置')
+   const model=val(trend,'trendlineType')
+   const fitted=trend?{model,points:fitTrend(values,model,numeric(trend,'order',2,2,6),numeric(trend,'period',2,2,2000))}:undefined
+   let error
+   if(err){
+    const type=val(err,'errValType'),dir=val(err,'errBarType','both')
+    if(children(s,'errBars').length!==1||val(err,'errDir','y')!=='y'||!['cust','fixedVal'].includes(type)||!['both','plus','minus'].includes(dir))throw Error('未支援誤差線配置')
+    const side=(key:string)=>{
+     if(dir!=='both'&&key!==dir)return values.map(()=>0)
+     const data=type==='cust'?cache(child(err,key)):values.map(()=>val(err,'val'))
+     if(data.length!==values.length||data.some(x=>!x.trim()||!(Number(x)>=0&&Number(x)<=1e100)))throw Error('誤差值無效或長度不符')
+     return data.map(Number)
+    }
+    error={plus:side('plus'),minus:side('minus')}
+   }
+   return {line,secondary:dual&&groups[1].children.includes(s),trend:fitted,error,name:content(child(tx,'v'))||(tx?cache(tx).join(''):`系列 ${i+1}`),values,categories:cache(child(s,'cat')),shape:shape as Shape,explosions,pointColors}})
   const first=view.series[0];if(!first||view.series.some(s=>s.values.length!==first.values.length||s.categories.length!==s.values.length||s.categories.some((c,i)=>c!==first.categories[i])))throw Error('3D 圖表需要完整且一致的分類／系列矩陣')
   if(g.name.startsWith('surface')&&(ss.length<2||first.values.length<2))throw Error('3D 曲面需要至少 2 × 2 完整矩陣')
   if(g.name==='pie3DChart'&&(ss.length!==1||first.values.some(x=>x<0)||!first.values.some(x=>x>0)))throw Error('未支援多系列、負值或全零 3D 圓餅圖')
@@ -74,6 +108,29 @@ export function parseChart3d(xml:string,date1904=false):Chart3dView|null{
    if(dates.some((v,i)=>!first.categories[i].trim()||!Number.isInteger(v)||v<0||v>(date1904?2957003:2958465)||(i>0&&v<=dates[i-1])))throw Error('日期軸需要遞增的整日序號')
    view.dates=dates
    for(const series of view.series)series.categories=dates.map(v=>!date1904&&v===60?'1900-02-29':new Date(Date.UTC(date1904?1904:1899,date1904?0:11,date1904?1:31)+(v-(!date1904&&v>60?1:0))*86400000).toISOString().slice(0,10))
+  }
+  if(view.dates){
+   const axis=child(plot,'dateAx'),base=val(axis,'baseTimeUnit','days'),major=val(axis,'majorTimeUnit',base)
+   if(!['days','months','years'].includes(base)||!['days','months','years'].includes(major))throw Error('日期單位無效')
+   if(major!=='days'){
+    // Retain intra-month positions, even when labels only show years.
+    const calendar=first.categories.map(date=>{
+     const [y,m,d]=date.split('-').map(Number)
+     const days=y===1900&&m===2?29:new Date(Date.UTC(y,m,0)).getUTCDate()
+     const month=m-1+(d-1)/days
+     return major==='years'?y+month/12:y*12+month
+    })
+    view.dates=calendar
+    const start=calendar[0],span=calendar[calendar.length-1]-start
+    const step=Number(val(axis,'majorUnit','1'))
+    if(!Number.isInteger(step)||step<1||step>120000)throw Error('日期主刻度無效')
+    const stride=step*Math.max(1,Math.ceil(span/(step*5)))
+    view.ticks=[]
+    for(let k=0;k<=span+1e-8;k+=stride){
+     const v=Math.floor(start)+k,label=major==='years'?String(v):Math.floor(v/12)+'-'+String(v%12+1).padStart(2,'0')
+     view.ticks.push({x:k/(span||1),label})
+    }
+   }
   }
   if(view.grouping==='percentStacked'&&view.series.some(s=>s.values.some(x=>x<0)))view.warnings.push('正負值分開堆疊，分母為分類內絕對值總和')
   if(view.axis){const a=view.axis;if(a.min!==undefined&&a.max!==undefined&&a.min>=a.max)throw Error('3D 軸上下限無效');if(a.log!==undefined&&(a.log<2||a.log>1000||[a.min,a.max].some(v=>v!==undefined&&v<=0)||view.series.some(s=>s.values.some(v=>v<=0))||['stacked','percentStacked'].includes(view.grouping)))throw Error('3D 對數軸需要非堆疊正值');if(a.log!==undefined&&(view.crossing??1)<=0)throw Error('對數交叉值須為正')}
@@ -91,15 +148,32 @@ export function render3d(c:Chart3dView,width:number,height:number):string{
  const text=(x:number,y:number,s:string)=>out.push(`<text x="${x}" y="${y}">${esc(s.slice(0,160))}</text>`)
  text(18,22,c.title||'圖表（保存的資料）')
  if(!c.kind||!c.series.length){text(18,55,c.warnings[0]||'無法預覽 3D 圖表');return out.join('')+'</g></svg>'}
- const n=c.series[0].values.length,ns=c.series.length,vals=c.series.flatMap(s=>s.values),norm=c.axis?.log!==undefined?1:Math.max(...vals.map(Math.abs),...c.series.map(s=>s.error))||1
+ const n=c.series[0].values.length,ns=c.series.length,vals=c.series.flatMap(s=>s.values),norm=c.axis?.log!==undefined?1:Math.max(...vals.map(Math.abs),...c.series.flatMap(s=>s.error?[...s.error.plus,...s.error.minus]:[]))||1
  // Percentages have independent category denominators: a large unrelated category must not underflow a small one.
  const denominators=Array.from({length:n},(_,i)=>c.grouping==='percentStacked'?(Math.max(...c.series.map(s=>Math.abs(s.values[i])))||1):norm)
  const values=c.series.map(s=>s.values.map((v,i)=>v/denominators[i])),starts=values.map(s=>s.map(()=>0)),ends=values.map(s=>s.slice()),stacked=['stacked','percentStacked'].includes(c.grouping)
  for(let i=0;i<n;i++){let positive=0,negative=0;const total=values.reduce((a,s)=>a+Math.abs(s[i]),0)||1;for(let s=0;s<ns;s++){let v=values[s][i];if(c.grouping==='percentStacked')v/=total;if(stacked){starts[s][i]=v>=0?positive:negative;ends[s][i]=starts[s][i]+v;if(v>=0)positive+=v;else negative+=v}}}
  const unit=c.grouping==='percentStacked'?1:norm,log=c.axis?.log!==undefined
- const lo=c.axis?.min!==undefined?c.axis.min/unit:log?Math.min(...values.flat()):Math.min(0,...starts.flat(),...ends.flatMap((row,s)=>row.map(v=>v-c.series[s].error/norm))),hi=c.axis?.max!==undefined?c.axis.max/unit:Math.max(0,...ends.flatMap((row,s)=>row.map(v=>v+c.series[s].error/norm))),top=hi===lo?hi+(log?hi:1):hi
+ const limits=(secondary:boolean)=>{
+  const series=c.series.filter(s=>Boolean(s.secondary)===secondary)
+  const low=series.flatMap(s=>s.values.map((v,i)=>v-(s.error?.minus[i]??0)))
+  const high=series.flatMap(s=>s.values.map((v,i)=>v+(s.error?.plus[i]??0)))
+  const fitted=series.flatMap(s=>s.trend?.points.map(p=>p.y)??[])
+  return [Math.min(0,...low,...fitted),Math.max(0,...high,...fitted)]
+ }
+ const [lower,upper]=limits(false)
+ const simple=!stacked&&!log
+ const lo=c.axis?.min!==undefined?c.axis.min/unit:log?Math.min(...values.flat()):simple?lower/unit:Math.min(0,...starts.flat(),...ends.flat())
+ const hi=c.axis?.max!==undefined?c.axis.max/unit:simple?upper/unit:Math.max(0,...ends.flat()),top=hi===lo?hi+(log?hi:1):hi
+ const [low2,high2]=limits(true),min2=c.secondary?.min??low2,max2=c.secondary?.max??(high2===min2?min2+1:high2)
+ if(c.secondary&&max2<=min2)throw Error('次軸上下限無效')
  const transform=(v:number)=>log?Math.log(v===0?lo:v):v,a=transform(lo),range=transform(top)-a,fy=(v:number)=>{const f=(transform(v)-a)/range;return c.axis?.reverse?1-f:f}
- if(!Number.isFinite(range)||range<=0||ends.flat().some(v=>!Number.isFinite(fy(v))||Math.abs(fy(v))>1e6))throw Error('spreadsheet-chart-limit')
+ const at=(s:number,v:number)=>{
+  if(!c.series[s].secondary)return fy(v)
+  const fraction=(v*norm-min2)/(max2-min2)
+  return c.secondary?.reverse?1-fraction:fraction
+ }
+ if(!Number.isFinite(range)||range<=0||ends.some((row,s)=>row.some(v=>!Number.isFinite(at(s,v))||Math.abs(at(s,v))>1e6)))throw Error('spreadsheet-chart-limit')
  out.push(`<g data-axis-min="${lo*unit}" data-axis-max="${top*unit}">`)
  const rx=c.rotX*Math.PI/180,ry=c.rotY*Math.PI/180,sy=c.hPercent/100,sz=c.depthPercent/100
  // Positive camera depth means nearer: positive elevation approaches the top (+Y), and Z recedes at zero elevation.
@@ -115,7 +189,7 @@ export function render3d(c:Chart3dView,width:number,height:number):string{
   // Clip in chart coordinates before projection, preserving line slopes.
   if(c.axis){const coordinate=c.horizontal&&c.kind==='bar3D'?0:1;for(const [level,above] of [[0,true],[1,false]] as const){const result:P[]=[];for(let i=0;i<(closed?p.length:p.length-1);i++){const a=p[i],b=p[(i+1)%p.length],inside=(v:P)=>above?v[coordinate]>=level:v[coordinate]<=level,ai=inside(a),bi=inside(b);if(ai)result.push(a);if(ai!==bi){const t=(level-a[coordinate])/(b[coordinate]-a[coordinate]),point:P=[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),a[2]+t*(b[2]-a[2])];point[coordinate]=level;result.push(point)}if(!closed&&i===p.length-2&&bi)result.push(b)}p=result;if(p.length<(closed?3:2))return}}
   if(primitives.length>=40000)throw Error('spreadsheet-chart-limit');primitives.push({p,fill,attrs,closed,depth:p.reduce((a,q)=>a+camera(q)[2],0)/p.length})}
- const xAt=(i:number)=>c.dates&&n>1?(c.dates[i]-c.dates[0])/(c.dates[n-1]-c.dates[0]):i/Math.max(1,n-1)
+ const xAt=(i:number)=>c.kind==='bar3D'?(i+.5)/n:c.dates&&n>1?(c.dates[i]-c.dates[0])/(c.dates[n-1]-c.dates[0]):i/Math.max(1,n-1)
  const orient=(p:P):P=>c.horizontal&&c.kind==='bar3D'?[p[1],p[0],p[2]]:p
  const data=(s:number,i:number)=>`data-value="${c.series[s].values[i]}" data-series="${s}" data-category="${i}"`
  const segment=(s:number,i:number)=>`data-start="${starts[s][i]*(c.grouping==='percentStacked'?1:norm)}" data-end="${ends[s][i]*(c.grouping==='percentStacked'?1:norm)}"`
@@ -135,27 +209,38 @@ export function render3d(c:Chart3dView,width:number,height:number):string{
  }
  if(c.kind==='bar3D'){
   const cluster=1/(1+c.gapWidth/100),depth=1/(1+c.gapDepth/100)
-  for(let i=0;i<n;i++)for(let s=0;s<ns;s++){const standard=c.grouping==='standard',count=c.grouping==='clustered'?ns:1,bw=cluster/n/count,x0=(i+(1-cluster)/2)/n+(count>1?s*bw:0),z0=standard?(s+(1-depth)/2)/ns:(1-depth)/2;box(x0,x0+bw*.92,fy(starts[s][i]),fy(ends[s][i]),z0,z0+depth/(standard?ns:1),s,i)}
- }else if(c.kind==='line3D'||c.kind==='area3D'){
-  if(n===1)for(let s=0;s<ns;s++){const x=.5,y=fy(ends[s][0]),z=stacked?.5:(s+.5)/ns;add([[x-.004,y-.004,z],[x+.004,y-.004,z],[x+.004,y+.004,z],[x-.004,y+.004,z]],colors[s%colors.length],`data-primitive="point" ${data(s,0)}`)}
-  for(let s=0;s<ns;s++)for(let i=0;i<n-1;i++){const z=stacked?.5:(s+.5)/ns,a:P=[xAt(i),fy(ends[s][i]),z],b:P=[xAt(i+1),fy(ends[s][i+1]),z],color=colors[s%colors.length];if(c.series[s].line)add([a,b],'none',`data-primitive="line" ${data(s,i)} stroke="${color}" stroke-width="2"`,false);else add([a,b,[xAt(i+1),fy(starts[s][i+1]),z],[xAt(i),fy(starts[s][i]),z]],color,`data-primitive="area" ${data(s,i)} ${segment(s,i)}`)}
+  const bars=c.series.map((_,s)=>s).filter(s=>!c.series[s].line)
+  for(let i=0;i<n;i++)bars.forEach((s,index)=>{
+   const standard=c.grouping==='standard',count=c.grouping==='clustered'?bars.length:1
+   const bw=cluster/n/count,x0=(i+(1-cluster)/2)/n+index*(count>1?bw:0)
+   const z0=standard?(index+(1-depth)/2)/bars.length:(1-depth)/2
+   box(x0,x0+bw*.92,fy(starts[s][i]),fy(ends[s][i]),z0,z0+depth/(standard?bars.length:1),s,i)
+  })
+ }
+ if(c.kind==='line3D'||c.kind==='area3D'||(c.kind==='bar3D'&&c.series.some(s=>s.line))){
+  const drawsCurve=(s:number)=>c.kind!=='bar3D'||c.series[s].line
+  const layer=(s:number)=>c.kind==='bar3D'||stacked?.5:(s+.5)/ns
+  if(n===1)for(let s=0;s<ns;s++)if(drawsCurve(s)){const x=.5,y=at(s,ends[s][0]),z=layer(s);add([[x-.004,y-.004,z],[x+.004,y-.004,z],[x+.004,y+.004,z],[x-.004,y+.004,z]],colors[s%colors.length],`data-primitive="point" ${data(s,0)}`)}
+  for(let s=0;s<ns;s++)if(drawsCurve(s))for(let i=0;i<n-1;i++){const z=layer(s),a:P=[xAt(i),at(s,ends[s][i]),z],b:P=[xAt(i+1),at(s,ends[s][i+1]),z],color=colors[s%colors.length];if(c.series[s].line)add([a,b],'none',`data-primitive="line" ${data(s,i)} stroke="${color}" stroke-width="${c.secondary?3:2}"`,false);else add([a,b,[xAt(i+1),at(s,starts[s][i+1]),z],[xAt(i),at(s,starts[s][i]),z]],color,`data-primitive="area" ${data(s,i)} ${segment(s,i)}`)}
   c.series.forEach((series,s)=>{
-   const z=(s+.5)/ns
+   const z=layer(s)
    if(series.error)ends[s].forEach((v,i)=>{
-    const x=xAt(i),delta=series.error/norm
-    add([[x,fy(v-delta),z],[x,fy(v+delta),z]],'none','data-primitive="error" stroke="#334155" stroke-width="2"',false)
+    const x=xAt(i),minus=series.error!.minus[i],plus=series.error!.plus[i]
+    add([[x,at(s,v-minus/norm),z],[x,at(s,v+plus/norm),z]],'none',`data-primitive="error" data-minus="${minus}" data-plus="${plus}" stroke="#334155" stroke-width="2"`,false)
    })
    if(series.trend){
-    const mid=(n-1)/2,mean=values[s].reduce((a,v)=>a+v,0)/n
-    const slope=values[s].reduce((a,v,i)=>a+(i-mid)*(v-mean),0)/(n*(n*n-1)/12)
-    add([[0,fy(mean-slope*mid),z],[1,fy(mean+slope*mid),z]],'none','data-primitive="trend" stroke="#7c3aed" stroke-dasharray="5 3" stroke-width="2"',false)
+    const {model,points}=series.trend
+    const point=(p:typeof points[number]):P=>[xAt(p.x*(n-1)),at(s,p.y/norm),z]
+    for(let i=1;i<points.length;i++)add([point(points[i-1]),point(points[i])],'none',`data-primitive="trend" data-model="${model}" stroke="#7c3aed" ${model==='linear'?'stroke-dasharray="5 3"':''} stroke-width="2"`,false)
    }
   })
+ }else if(c.kind==='bar3D'){
+  // Pure columns were rendered above.
  }else if(c.kind==='pie3D'){
   const total=values[0].reduce((a,b)=>a+b,0),radius=.45/(1+Math.max(...c.series[0].explosions)/100);let angle=0
   for(let i=0;i<n;i++){const span=values[0][i]/total*Math.PI*2,steps=Math.max(1,Math.ceil(span/(Math.PI/24))),offset=radius*c.series[0].explosions[i]/100,cx=.5+Math.cos(angle+span/2)*offset,cz=.5+Math.sin(angle+span/2)*offset,top:P[]=[[cx,.6,cz]],bottom:P[]=[[cx,.4,cz]],color=c.series[0].pointColors[i]??colors[i%colors.length],attrs=`data-primitive="pie" data-explosion="${c.series[0].explosions[i]}" ${data(0,i)}`;for(let k=0;k<=steps;k++){const a=angle+span*k/steps,x=cx+radius*Math.cos(a),z=cz+radius*Math.sin(a);top.push([x,.6,z]);bottom.push([x,.4,z])}add(top,color,attrs);add(bottom,color,attrs);for(let k=0;k<top.length;k++){const j=(k+1)%top.length;add([top[k],top[j],bottom[j],bottom[k]],color,attrs)}angle+=span}
  }else{
-  const p=(s:number,i:number):P=>[i/(n-1),fy(values[s][i]),s/(ns-1)],minimum=Math.min(...values.flat()),maximum=Math.max(...values.flat()),vmin=fy(minimum),vrange=fy(maximum)-vmin
+  const p=(s:number,i:number):P=>[i/(n-1),fy(values[s][i]),s/(ns-1)],minimum=c.axis?.min===undefined?Math.min(...values.flat()):lo,maximum=c.axis?.max===undefined?Math.max(...values.flat()):top,vmin=fy(minimum),vrange=fy(maximum)-vmin
   // Clip triangles at explicit levels; this produces contour bands, not a flattened surface mesh.
   const clip=(poly:P[],level:number,above:boolean):P[]=>{const result:P[]=[];for(let k=0;k<poly.length;k++){const a=poly[k],b=poly[(k+1)%poly.length],ain=above?a[1]>=level:a[1]<=level,bin=above?b[1]>=level:b[1]<=level;if(ain)result.push(a);if(ain!==bin){const t=(level-a[1])/(b[1]-a[1]);result.push([a[0]+t*(b[0]-a[0]),level,a[2]+t*(b[2]-a[2])])}}return result}
   if(c.kind==='surface')add([[0,0,0],[1,0,0],[1,0,1],[0,0,1],[0,0,0]],'none','data-primitive="contour-boundary"',false)
@@ -172,20 +257,44 @@ export function render3d(c:Chart3dView,width:number,height:number):string{
    out.push(`<rect x="${x}" y="${y-9}" width="11" height="9" fill="${c.wireframe?contourColors[k]:bands[k]}"/>`);text(x+15,y,label)
   }
  }
- primitives.sort((a,b)=>a.depth-b.depth)
+ // A solid foreground area can otherwise hide the entire secondary series.
+ const overlay=(attrs:string)=>Number(/data-primitive="(line|trend|error|point)"/.test(attrs))
+ primitives.sort((a,b)=>overlay(a.attrs)-overlay(b.attrs)||a.depth-b.depth)
  if(c.crossing!==undefined){
   const y=Math.max(0,Math.min(1,fy(c.crossing/unit)))
   add([orient([0,y,0]),orient([1,y,0])],'none',`data-crossing="${c.crossing}" stroke="#334155" stroke-width="1.5"`,false)
+ }
+ const models=[...new Set(c.series.flatMap(s=>s.trend?[s.trend.model]:[]))]
+ if(models.length){
+  const names:Record<string,string>={linear:'線性',power:'冪次',log:'對數',poly:'多項式',exp:'指數',movingAvg:'移動平均'}
+  text(18,c.divisor?54:40,'紫線 · '+models.map(m=>names[m]).join(' / '))
  }
  if(c.divisor)text(18,40,'顯示單位 × '+c.divisor)
  for(const p of primitives)out.push(`<path d="${path(p.p)}${p.closed?'Z':''}" fill="${p.fill}" ${p.attrs.includes('stroke=')?'':'stroke="#64748b"'} ${p.attrs.includes('stroke-width=')?'':'stroke-width=".6"'} ${p.attrs}/>`)
  if(c.kind!=='pie3D'){
   if(c.kind!=='surface')for(let i=0;i<=4;i++){const f=i/4,q=project(orient([0,f,0]));text(q[0]-40,q[1],Number(((log?Math.exp(a+range*(c.axis?.reverse?1-f:f)):lo+range*(c.axis?.reverse?1-f:f))*(c.grouping==='percentStacked'?100:norm)/(c.divisor??1)).toPrecision(3))+(c.grouping==='percentStacked'?'%':''))}
-  for(let i=0;i<n&&i<24;i++){const q=project(orient([c.kind==='bar3D'?(i+.5)/n:xAt(i),0,0]));if(!c.dates||i===0||i===n-1||(xAt(i)-xAt(i-1)>.25&&1-xAt(i)>.25))text(q[0]-(c.dates?30:8),q[1]+16,c.series[0].categories[i])}
+  if(c.secondary){
+   out.push(`<g data-secondary-max="${max2}">`)
+   for(let i=0;i<=4;i++){
+    const f=i/4,q=project([1,f,1])
+    text(q[0]+8,q[1],String(Number((min2+(max2-min2)*(c.secondary.reverse?1-f:f)).toPrecision(4))))
+   }
+   out.push('</g>')
+  }
+  const sameYear=c.ticks?.every(t=>t.label.length===7&&t.label.slice(0,4)===c.ticks![0].label.slice(0,4))
+  if(c.ticks)for(const tick of c.ticks){
+   const q=project([tick.x,0,0])
+   const label=sameYear&&tick.x!==0?tick.label.slice(5)+'月':tick.label
+   const left=sameYear&&tick.x===0?label.length*5:label.length*3
+   out.push(`<g data-tick="${tick.label}">`)
+   text(q[0]-left,q[1]+16,label)
+   out.push('</g>')
+  }
+  else for(let i=0;i<n&&i<24;i++){const q=project(orient([c.kind==='bar3D'?(i+.5)/n:xAt(i),0,0]));if(!c.dates||i===0||i===n-1||(xAt(i)-xAt(i-1)>.25&&1-xAt(i)>.25))text(q[0]-(c.dates?30:8),q[1]+16,c.series[0].categories[i])}
  }
  const legend=(x:number,y:number,color:string,label:string)=>{out.push(`<rect x="${x}" y="${y-9}" width="10" height="10" fill="${color}"/>`);text(x+15,y,label)}
  if(isSurface){for(const s of [0,ns-1]){const q=project([1,0,s/(ns-1)]);text(Math.min(w-110,q[0]+8),q[1]+4,c.series[s].name)}}
- else if(c.kind!=='pie3D')for(let s=0;s<ns&&s<8;s++)legend(18+(s%4)*(w-36)/4,h-46+Math.floor(s/4)*15,colors[s%colors.length],c.series[s].name)
+ else if(c.kind!=='pie3D')for(let s=0;s<ns&&s<8;s++)legend(18+(s%4)*(w-36)/4,h-46+Math.floor(s/4)*15,colors[s%colors.length],c.series[s].name+(c.secondary?(c.series[s].secondary?' (右軸)':' (左軸)'):''))
  if(c.kind==='pie3D')for(let i=0;i<n&&i<12;i++)legend(18+(i%4)*(w-36)/4,h-65+Math.floor(i/4)*14,c.series[0].pointColors[i]??colors[i%colors.length],`${c.series[0].categories[i]}: ${c.series[0].values[i]}`)
  text(18,h-8,'簡化幾何／保存快取；非 Office 像素等價'+(c.kind==='surface'?'；等高線俯視':''));out.push('</g></g></svg>');const svg=out.join('');if(svg.length>8*1024*1024)throw Error('spreadsheet-chart-limit');return svg
 }

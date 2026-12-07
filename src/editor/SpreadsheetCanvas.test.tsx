@@ -65,3 +65,12 @@ it('keeps controls inside the viewport when the canvas extends below it',()=>{
  const controls=screen.getByRole('button',{name:'瀏覽工作表'}).parentElement!
  expect(parseFloat(controls.style.top)+180).toBeLessThanOrEqual(window.innerHeight-8)
 })
+
+it('reveals a workbook below the fold only on explicit browse',()=>{
+ const scroll=vi.spyOn(window,'scrollBy').mockImplementation(()=>{})
+ const target={id:'book',source:{version:1 as const,attachmentId:'file',sheet:0},left:0,top:750,width:700,height:300,angle:0,zoom:1,interactive:true}
+ render(<Workbook target={target} bounds={{top:180,width:1200,height:1500}} load={vi.fn(async()=>new Blob())} change={vi.fn()}/>)
+ expect(scroll).not.toHaveBeenCalled()
+ fireEvent.click(screen.getByRole('button',{name:'瀏覽工作表'}))
+ expect(scroll).toHaveBeenCalledOnce()
+})

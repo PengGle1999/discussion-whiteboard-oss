@@ -283,19 +283,49 @@
       "bytes": 2863
     },
     {
+      "path": "docs/testing/columns-dual.jpg",
+      "sha256": "875483118cbb8d66239f157070b99e9c1243da2b2e44826b4ab9dd4db7f1c30e",
+      "bytes": 25023
+    },
+    {
+      "path": "docs/testing/contour-viewport.jpg",
+      "sha256": "c404789f8b5a7746e5c440dfc5a51a247815ea2874ef0e7ee97efdca2291e8eb",
+      "bytes": 30728
+    },
+    {
       "path": "docs/testing/excalidraw-font-assets.sha256",
       "sha256": "f5e4716ef94124f4c2f1780965159a0d90238fd015acfdc9a9b1defda30f13b8",
       "bytes": 31759
     },
     {
       "path": "docs/testing/media-preview-validation.md",
-      "sha256": "d9e06d963b096bff32999b8010b64c388e558bf220f6d7f75533bcec4ccde0b4",
-      "bytes": 19394
+      "sha256": "d7da2eb351a8a947746f73da895451f56fc44dac8b5d92741acf034583346535",
+      "bytes": 21538
     },
     {
       "path": "docs/testing/offline-map-acceptance.jpg",
       "sha256": "d0077edf30550d3484c9222364669cd8c13c45943abdaa32efff5421b4e6f20e",
       "bytes": 70646
+    },
+    {
+      "path": "docs/testing/overlay-dual.jpg",
+      "sha256": "2ed830d71c271321472bb7f8dcb55aef743c5d17b29557486380b3a67f790b73",
+      "bytes": 17588
+    },
+    {
+      "path": "docs/testing/overlay-errors.jpg",
+      "sha256": "4bbf0d8d195abbcf887824b910abfc8f338f1e7effd1ef067af2bfd0ade28ea5",
+      "bytes": 17332
+    },
+    {
+      "path": "docs/testing/overlay-months.jpg",
+      "sha256": "f98c22a0904c2b4e6b7703fec8604cd3fbc1b2424ade9cec344a84a39039ae7e",
+      "bytes": 25897
+    },
+    {
+      "path": "docs/testing/overlay-poly.jpg",
+      "sha256": "db2c4f741c7923490085aa90c9bf8527531d1da5e7589ee0eacb2562f7d3f7b4",
+      "bytes": 17100
     },
     {
       "path": "docs/testing/platform-validation.md",
@@ -2604,13 +2634,13 @@
     },
     {
       "path": "src/editor/SpreadsheetCanvas.test.tsx",
-      "sha256": "531111f2c96765501bb3fbe0cafe23e43393d924bd3a576d8f3d64e521564fd2",
-      "bytes": 4966
+      "sha256": "0724287ed4d8601181896fa0df0e27bb1c9cd6acf023d987f63561450a534b03",
+      "bytes": 5536
     },
     {
       "path": "src/editor/SpreadsheetCanvas.tsx",
-      "sha256": "55a33ac02cd2925a72d80e13500c75e39a7cdf79bb073620e49434335e62f1ca",
-      "bytes": 11198
+      "sha256": "a3b73660a6d10f91f7cae45a64cac3a049099c58dd9606bb231489880320214f",
+      "bytes": 11573
     },
     {
       "path": "src/editor/TableAppearance.test.tsx",
@@ -3443,14 +3473,29 @@
       "bytes": 8831
     },
     {
+      "path": "src/preview/fixtures/remaining-charts/columns.xlsx",
+      "sha256": "6289b0003ca619ad5eb530c48ed1adabfe1ab3f15996b2216151a022dbb813b2",
+      "bytes": 11646
+    },
+    {
       "path": "src/preview/fixtures/remaining-charts/generate-axis.py",
       "sha256": "9bf57361798ddf6451772f6f273c0f323f91e68fb40830980004a10cb495b722",
       "bytes": 5086
     },
     {
+      "path": "src/preview/fixtures/remaining-charts/generate-columns.py",
+      "sha256": "79eef1501f6638b29f2f2b8c1852242193b2a9375a4338b0eb94da2a34fecc92",
+      "bytes": 1892
+    },
+    {
       "path": "src/preview/fixtures/remaining-charts/generate-map.py",
       "sha256": "538e9ea4eec86a867fb7457576f20bca3b7e271382a9991bf467cd74a1875843",
       "bytes": 4152
+    },
+    {
+      "path": "src/preview/fixtures/remaining-charts/generate-overlays.py",
+      "sha256": "f24cfbe162f30cf991191f2064a4bba5de2cd90e6fee688183e83490aea62733",
+      "bytes": 3058
     },
     {
       "path": "src/preview/fixtures/remaining-charts/generate-special.py",
@@ -3471,6 +3516,11 @@
       "path": "src/preview/fixtures/remaining-charts/map-manifest.json",
       "sha256": "43c5b84eaaf4dd8430f1f18afdd2d255b087ee55ebdd78ca088cdfe7ba2be0e4",
       "bytes": 371
+    },
+    {
+      "path": "src/preview/fixtures/remaining-charts/overlays.xlsx",
+      "sha256": "81a3107b7df226e4a3b78e53429f462344b4904a0da5e4cba50b5b2d780d5eb6",
+      "bytes": 25932
     },
     {
       "path": "src/preview/fixtures/remaining-charts/special-3d.xlsx",
@@ -3644,8 +3694,8 @@
     },
     {
       "path": "src/preview/remainingCharts.test.ts",
-      "sha256": "d7cd0b4d55fbd83fa3dc6bbc301217c5d7e734a55ead9e1b7461af2b0b305d23",
-      "bytes": 2547
+      "sha256": "c22250cb0f66450f4798371aad9845eee1951f09e346b2c4fcaae5ae63d5c49c",
+      "bytes": 4014
     },
     {
       "path": "src/preview/spreadsheet.test.ts",
@@ -3674,8 +3724,8 @@
     },
     {
       "path": "src/preview/spreadsheetChart.ts",
-      "sha256": "b59c8d5ff1a74f0a039c4fd79b88d9e8e014984466542d3e735378fc62ff7595",
-      "bytes": 14348
+      "sha256": "4a4697494f2348edd580de4b59d893a738fa7b1b1628c1254cd2acd7b2d02c62",
+      "bytes": 14555
     },
     {
       "path": "src/preview/spreadsheetChart3d.expanded.test.ts",
@@ -3694,8 +3744,8 @@
     },
     {
       "path": "src/preview/spreadsheetChart3d.ts",
-      "sha256": "b6742914dea24574e22129d57555b1f1044543c8d80f5463e882798f1a3b6d27",
-      "bytes": 26480
+      "sha256": "100b6c3539f20bf160bcb9ceb378dfa35c9451840289b76d57ba92142adfbd31",
+      "bytes": 32676
     },
     {
       "path": "src/preview/spreadsheetChartAxes.test.ts",
@@ -3791,6 +3841,16 @@
       "path": "src/preview/spreadsheetRuntime.ts",
       "sha256": "6d9e1c724f916e76977852b09f501d8bf2efc799ad9e20247e9c0f60f85765d5",
       "bytes": 1325
+    },
+    {
+      "path": "src/preview/spreadsheetTrend.test.ts",
+      "sha256": "bb4a7634c521c26b30e1951da539af18d6c1950b6ff60e9c3e0d8abb944924f4",
+      "bytes": 766
+    },
+    {
+      "path": "src/preview/spreadsheetTrend.ts",
+      "sha256": "868685f24e9abb86a4cee1408d6ece6eb21110f92841eb9dae462d97397ca120",
+      "bytes": 1910
     },
     {
       "path": "src/preview/spreadsheetXml.ts",
