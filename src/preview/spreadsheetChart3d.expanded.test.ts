@@ -11,8 +11,20 @@ describe('expanded cached chart geometry',()=>{
  it('honors zero/reverse rotation, dimensions and perspective',()=>{const base=fixture('bar3DChart');for(const xml of [base.replace('rotX val="30"','rotX val="0"'),base.replace('rotY val="20"','rotY val="220"'),base.replace('</view3D>','<hPercent val="200"/><depthPercent val="200"/></view3D>'),base.replace('</view3D>','<perspective val="100"/></view3D>')]){expect(parseChart3d(xml)?.kind).toBe('bar3D');expect(render(xml)).not.toEqual(render(base));expect(render(xml)).not.toMatch(/NaN|Infinity/)}})
  it('keeps right-angle front edges perpendicular and ignores perspective',()=>{const xml=fixture('bar3DChart','','<rAngAx val="1"/>'),svg=render(xml),doc=new DOMParser().parseFromString(svg,'image/svg+xml'),front=doc.querySelector('[data-face="front"]')!,pairs=[...front.getAttribute('d')!.matchAll(/[ML]([-\d.]+),([-\d.]+)/g)].map(m=>[Number(m[1]),Number(m[2])]);expect(pairs[0][1]).toBe(pairs[1][1]);expect(pairs[1][0]).toBe(pairs[2][0]);expect(render(xml.replace('</view3D>','<perspective val="200"/></view3D>'))).toBe(svg)})
  it.each(['coneToMax','pyramidToMax'])('renders a truncated %s at its cached value',shape=>{const xml=fixture('bar3DChart',`<shape val="${shape}"/>`);expect(parseChart3d(xml)?.kind).toBe('bar3D');expect(render(xml)).toContain(`data-shape="${shape}"`);expect(render(xml)).not.toMatch(/NaN|Infinity/)})
- it('rejects negative percent stacks rather than choosing a denominator',()=>{expect(parseChart3d(fixture('bar3DChart','<grouping val="percentStacked"/>','',[[-2,4],[3,1]]))?.kind).toBe('')})
- it('rejects ambiguous pie matrices and unsupported shape semantics',()=>{expect(parseChart3d(fixture('pie3DChart'))?.kind).toBe('');expect(parseChart3d(fixture('bar3DChart','<shape val="coneToMax"/><grouping val="stacked"/>'))?.kind).toBe('')})
+ it('uses absolute totals for signed stacks',()=>{
+  const svg=render(fixture('bar3DChart','<grouping val="percentStacked"/>','',[[-2,4],[3,1]]))
+  expect(svg).toContain('data-end="-0.4"')
+  expect(Number(/data-start="0" data-end="(0[.]6[^"]*)"/.exec(svg)?.[1])).toBeCloseTo(.6)
+ })
+ it('keeps ambiguous pies unsupported and joins stacked ToMax segments',()=>{
+  expect(parseChart3d(fixture('pie3DChart'))?.kind).toBe('')
+  for(const shape of ['coneToMax','pyramidToMax']){
+   const svg=render(fixture('bar3DChart','<shape val="'+shape+'"/><grouping val="stacked"/>'))
+   expect(svg).toContain('data-start="2" data-end="5"')
+   const faces=(s:number)=>Array.from(new DOMParser().parseFromString(svg,'image/svg+xml').querySelectorAll('[data-category="0"][data-series="'+s+'"]'),p=>p.getAttribute('d'))
+   expect(faces(0).some(d=>faces(1).includes(d))).toBe(true)
+  }
+ })
 })
 
 describe('percentage and camera numerical regressions',()=>{

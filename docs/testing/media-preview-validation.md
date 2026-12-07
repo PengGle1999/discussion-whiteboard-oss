@@ -112,7 +112,7 @@ Windows in-app browser acceptance used `special-3d.xlsx` (four sheets written th
 
 Verification: 178 files / 1,868 registered tests passed before the final three boundary corrections; the final affected 3D suite passed 47 tests across three files and the final type-check/production build passed. A final namespace-validation correction passed 32 targeted tests across three files (binary decoder, special 3D and packaged workbooks), followed by another successful type-check/production build. Two additional official-cache tests passed independently. No dependency was added. Test totals include test registrations imported by the map integration fixture; they are not counts of distinct user scenarios.
 
-Remaining work: date axes, explicit crossing positions/display units, custom surface value scales, mixed 3D combinations, negative percentage stacks, stacked ToMax shapes, non-pie point styling and trend/error-line settings; missing or formula-only map values, ambiguous names and oversized geographic caches. Unsupported placeholders preserve evidence but do not complete those feature requests. Native Excel-generated end-to-end map and Linux corrected-version acceptance remain unverified.
+Earlier gaps (see follow-up below): date axes, explicit crossing positions/display units, custom surface value scales, mixed 3D combinations, negative percentage stacks, stacked ToMax shapes, non-pie point styling and trend/error-line settings; missing or formula-only map values, ambiguous names and oversized geographic caches. Unsupported placeholders preserve evidence but do not complete those feature requests. Native Excel-generated end-to-end map and Linux corrected-version acceptance remain unverified.
 
 ![Binary map on the canvas](binary-map-acceptance.jpg)
 ![Special logarithmic 3D chart](special-3d-acceptance.jpg)
@@ -122,6 +122,16 @@ Remaining work: date axes, explicit crossing positions/display units, custom sur
 The Linux tester reported incorrect numbering, blocked space-separated lists and SVG slides, and offscreen worksheet controls. Windows in-app browser testing used the four matching SHA-256 originals, kept outside the public tree. Both list-tab.docx and list-space.docx showed 1 and 2 on canvas. pptx-svg.pptx showed a green rectangle and pptx-png.pptx retained its yellow inset. The SVG file stores SVG bytes under both PNG and SVG names. Static SVG validation still applies. Number materialization covers simple top-level decimal labels ending in a period. Other numbering styles were not verified.
 
 At 1440 x 900 with special-3d.xlsx, Browse worksheet ended at y=892 at scroll offsets 0 and 738 and could be activated from the first screen. This tests control placement, not the Linux environment or visibility of every worksheet object. Follow-up Windows acceptance in a fresh tab verified canvas status for both Word files, both presentations and the workbook on reopen. Undo changed only the newly imported card to Original retained. Redo restored Preview on canvas. The final App and card suites passed 107 tests. Linux retest pending.
+
+## Axis gallery / 特殊配置驗收
+
+2026-12-07 — Imported [axis-gallery.xlsx](../../src/preview/fixtures/remaining-charts/axis-gallery.xlsx) through the local whiteboard attachment chooser. Inspected ten sheets in the Windows in-app browser. Saved and reloaded the last sheet with both series visible.
+
+- Signed percent stacks, stacked coneToMax and pyramidToMax, single RGB bar override.
+- Reversed surface, contour clipped to 12–32, display divisor 10 with crossing at 20, daily dates with unequal intervals.
+- [Linear fit and fixed ±3 Y errors](axis-trend.jpg) and [shared-axis 3D area and line](axis-mixed.jpg).
+
+十張合成工作表均已在白板查看，儲存重開驗證最後一張組合圖。三維投影仍為簡化預覽。未涵蓋多軸組合、月年日期刻度、非線性趨勢與自訂誤差，也未比對 Excel 原生像素或 Linux 畫面。
 
 ## Update conditions
 
