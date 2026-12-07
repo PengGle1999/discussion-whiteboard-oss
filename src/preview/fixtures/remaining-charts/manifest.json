@@ -1,0 +1,1796 @@
+{
+  "created_at": "2026-12-06T21:15:28.286694+08:00",
+  "frozen": true,
+  "source": "Synthetic data only",
+  "tools": {
+    "python": "3.12.6",
+    "openpyxl": "3.1.5"
+  },
+  "oracle": [
+    {
+      "sheet": "bar_horizontal",
+      "chart_class": "BarChart3D",
+      "xml_tag": "bar3DChart",
+      "settings": {
+        "type": "bar",
+        "grouping": "clustered",
+        "shape": "box"
+      },
+      "view3D": {
+        "rotX": 15,
+        "rotY": 20,
+        "rAngAx": true
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'bar_horizontal'!$B$2:$B$5",
+          "category_formula": "'bar_horizontal'!$A$2:$A$5",
+          "name_formula": "'bar_horizontal'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'bar_horizontal'!$C$2:$C$5",
+          "category_formula": "'bar_horizontal'!$A$2:$A$5",
+          "name_formula": "'bar_horizontal'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "bar_horizontal_stacked",
+      "chart_class": "BarChart3D",
+      "xml_tag": "bar3DChart",
+      "settings": {
+        "type": "bar",
+        "grouping": "stacked",
+        "shape": "box"
+      },
+      "view3D": {
+        "rotX": 15,
+        "rotY": 20,
+        "rAngAx": true
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'bar_horizontal_stacked'!$B$2:$B$5",
+          "category_formula": "'bar_horizontal_stacked'!$A$2:$A$5",
+          "name_formula": "'bar_horizontal_stacked'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'bar_horizontal_stacked'!$C$2:$C$5",
+          "category_formula": "'bar_horizontal_stacked'!$A$2:$A$5",
+          "name_formula": "'bar_horizontal_stacked'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "bar_horizontal_percent",
+      "chart_class": "BarChart3D",
+      "xml_tag": "bar3DChart",
+      "settings": {
+        "type": "bar",
+        "grouping": "percentStacked",
+        "shape": "box"
+      },
+      "view3D": {
+        "rotX": 15,
+        "rotY": 20,
+        "rAngAx": true
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'bar_horizontal_percent'!$B$2:$B$5",
+          "category_formula": "'bar_horizontal_percent'!$A$2:$A$5",
+          "name_formula": "'bar_horizontal_percent'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'bar_horizontal_percent'!$C$2:$C$5",
+          "category_formula": "'bar_horizontal_percent'!$A$2:$A$5",
+          "name_formula": "'bar_horizontal_percent'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "column_stacked",
+      "chart_class": "BarChart3D",
+      "xml_tag": "bar3DChart",
+      "settings": {
+        "type": "col",
+        "grouping": "stacked",
+        "shape": "box"
+      },
+      "view3D": {
+        "rotX": 15,
+        "rotY": 20,
+        "rAngAx": true
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'column_stacked'!$B$2:$B$5",
+          "category_formula": "'column_stacked'!$A$2:$A$5",
+          "name_formula": "'column_stacked'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'column_stacked'!$C$2:$C$5",
+          "category_formula": "'column_stacked'!$A$2:$A$5",
+          "name_formula": "'column_stacked'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "column_percent",
+      "chart_class": "BarChart3D",
+      "xml_tag": "bar3DChart",
+      "settings": {
+        "type": "col",
+        "grouping": "percentStacked",
+        "shape": "box"
+      },
+      "view3D": {
+        "rotX": 15,
+        "rotY": 20,
+        "rAngAx": true
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'column_percent'!$B$2:$B$5",
+          "category_formula": "'column_percent'!$A$2:$A$5",
+          "name_formula": "'column_percent'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'column_percent'!$C$2:$C$5",
+          "category_formula": "'column_percent'!$A$2:$A$5",
+          "name_formula": "'column_percent'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "column_depth_standard",
+      "chart_class": "BarChart3D",
+      "xml_tag": "bar3DChart",
+      "settings": {
+        "type": "col",
+        "grouping": "standard",
+        "shape": "box"
+      },
+      "view3D": {
+        "rotX": 15,
+        "rotY": 20,
+        "rAngAx": true
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'column_depth_standard'!$B$2:$B$5",
+          "category_formula": "'column_depth_standard'!$A$2:$A$5",
+          "name_formula": "'column_depth_standard'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'column_depth_standard'!$C$2:$C$5",
+          "category_formula": "'column_depth_standard'!$A$2:$A$5",
+          "name_formula": "'column_depth_standard'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "column_cylinder",
+      "chart_class": "BarChart3D",
+      "xml_tag": "bar3DChart",
+      "settings": {
+        "type": "col",
+        "grouping": "clustered",
+        "shape": "cylinder"
+      },
+      "view3D": {
+        "rotX": 15,
+        "rotY": 20,
+        "rAngAx": true
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'column_cylinder'!$B$2:$B$5",
+          "category_formula": "'column_cylinder'!$A$2:$A$5",
+          "name_formula": "'column_cylinder'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'column_cylinder'!$C$2:$C$5",
+          "category_formula": "'column_cylinder'!$A$2:$A$5",
+          "name_formula": "'column_cylinder'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "column_cone",
+      "chart_class": "BarChart3D",
+      "xml_tag": "bar3DChart",
+      "settings": {
+        "type": "col",
+        "grouping": "clustered",
+        "shape": "cone"
+      },
+      "view3D": {
+        "rotX": 15,
+        "rotY": 20,
+        "rAngAx": true
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'column_cone'!$B$2:$B$5",
+          "category_formula": "'column_cone'!$A$2:$A$5",
+          "name_formula": "'column_cone'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'column_cone'!$C$2:$C$5",
+          "category_formula": "'column_cone'!$A$2:$A$5",
+          "name_formula": "'column_cone'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "column_pyramid",
+      "chart_class": "BarChart3D",
+      "xml_tag": "bar3DChart",
+      "settings": {
+        "type": "col",
+        "grouping": "clustered",
+        "shape": "pyramid"
+      },
+      "view3D": {
+        "rotX": 15,
+        "rotY": 20,
+        "rAngAx": true
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'column_pyramid'!$B$2:$B$5",
+          "category_formula": "'column_pyramid'!$A$2:$A$5",
+          "name_formula": "'column_pyramid'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'column_pyramid'!$C$2:$C$5",
+          "category_formula": "'column_pyramid'!$A$2:$A$5",
+          "name_formula": "'column_pyramid'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "column_view_zero",
+      "chart_class": "BarChart3D",
+      "xml_tag": "bar3DChart",
+      "settings": {
+        "type": "col",
+        "grouping": "clustered",
+        "shape": "box"
+      },
+      "view3D": {
+        "rotX": 0,
+        "rotY": 0,
+        "rAngAx": true
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'column_view_zero'!$B$2:$B$5",
+          "category_formula": "'column_view_zero'!$A$2:$A$5",
+          "name_formula": "'column_view_zero'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'column_view_zero'!$C$2:$C$5",
+          "category_formula": "'column_view_zero'!$A$2:$A$5",
+          "name_formula": "'column_view_zero'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "column_view_180",
+      "chart_class": "BarChart3D",
+      "xml_tag": "bar3DChart",
+      "settings": {
+        "type": "col",
+        "grouping": "clustered",
+        "shape": "box"
+      },
+      "view3D": {
+        "rotX": 25,
+        "rotY": 180,
+        "rAngAx": true
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'column_view_180'!$B$2:$B$5",
+          "category_formula": "'column_view_180'!$A$2:$A$5",
+          "name_formula": "'column_view_180'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'column_view_180'!$C$2:$C$5",
+          "category_formula": "'column_view_180'!$A$2:$A$5",
+          "name_formula": "'column_view_180'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "column_perspective",
+      "chart_class": "BarChart3D",
+      "xml_tag": "bar3DChart",
+      "settings": {
+        "type": "col",
+        "grouping": "clustered",
+        "shape": "box"
+      },
+      "view3D": {
+        "rotX": 35,
+        "rotY": 45,
+        "rAngAx": false,
+        "perspective": 30,
+        "hPercent": 150,
+        "depthPercent": 200
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'column_perspective'!$B$2:$B$5",
+          "category_formula": "'column_perspective'!$A$2:$A$5",
+          "name_formula": "'column_perspective'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'column_perspective'!$C$2:$C$5",
+          "category_formula": "'column_perspective'!$A$2:$A$5",
+          "name_formula": "'column_perspective'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "column_negative_stacked",
+      "chart_class": "BarChart3D",
+      "xml_tag": "bar3DChart",
+      "settings": {
+        "type": "col",
+        "grouping": "stacked",
+        "shape": "box"
+      },
+      "view3D": {
+        "rotX": 15,
+        "rotY": 20,
+        "rAngAx": true
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          -10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          -30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            -10,
+            20,
+            -30,
+            40
+          ],
+          "value_formula": "'column_negative_stacked'!$B$2:$B$5",
+          "category_formula": "'column_negative_stacked'!$A$2:$A$5",
+          "name_formula": "'column_negative_stacked'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'column_negative_stacked'!$C$2:$C$5",
+          "category_formula": "'column_negative_stacked'!$A$2:$A$5",
+          "name_formula": "'column_negative_stacked'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "line_3d",
+      "chart_class": "LineChart3D",
+      "xml_tag": "line3DChart",
+      "settings": {
+        "grouping": "standard"
+      },
+      "view3D": null,
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'line_3d'!$B$2:$B$5",
+          "category_formula": "'line_3d'!$A$2:$A$5",
+          "name_formula": "'line_3d'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'line_3d'!$C$2:$C$5",
+          "category_formula": "'line_3d'!$A$2:$A$5",
+          "name_formula": "'line_3d'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "area_3d",
+      "chart_class": "AreaChart3D",
+      "xml_tag": "area3DChart",
+      "settings": {
+        "grouping": "standard"
+      },
+      "view3D": null,
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'area_3d'!$B$2:$B$5",
+          "category_formula": "'area_3d'!$A$2:$A$5",
+          "name_formula": "'area_3d'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'area_3d'!$C$2:$C$5",
+          "category_formula": "'area_3d'!$A$2:$A$5",
+          "name_formula": "'area_3d'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "area_3d_stacked",
+      "chart_class": "AreaChart3D",
+      "xml_tag": "area3DChart",
+      "settings": {
+        "grouping": "stacked"
+      },
+      "view3D": null,
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'area_3d_stacked'!$B$2:$B$5",
+          "category_formula": "'area_3d_stacked'!$A$2:$A$5",
+          "name_formula": "'area_3d_stacked'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'area_3d_stacked'!$C$2:$C$5",
+          "category_formula": "'area_3d_stacked'!$A$2:$A$5",
+          "name_formula": "'area_3d_stacked'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "area_3d_percent",
+      "chart_class": "AreaChart3D",
+      "xml_tag": "area3DChart",
+      "settings": {
+        "grouping": "percentStacked"
+      },
+      "view3D": null,
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'area_3d_percent'!$B$2:$B$5",
+          "category_formula": "'area_3d_percent'!$A$2:$A$5",
+          "name_formula": "'area_3d_percent'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'area_3d_percent'!$C$2:$C$5",
+          "category_formula": "'area_3d_percent'!$A$2:$A$5",
+          "name_formula": "'area_3d_percent'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "pie_3d",
+      "chart_class": "PieChart3D",
+      "xml_tag": "pie3DChart",
+      "settings": {},
+      "view3D": null,
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'pie_3d'!$B$2:$B$5",
+          "category_formula": "'pie_3d'!$A$2:$A$5",
+          "name_formula": "'pie_3d'!B1"
+        }
+      ]
+    },
+    {
+      "sheet": "surface_3d_filled",
+      "chart_class": "SurfaceChart3D",
+      "xml_tag": "surface3DChart",
+      "settings": {
+        "wireframe": false
+      },
+      "view3D": {
+        "rotX": 35,
+        "rotY": 45,
+        "rAngAx": false,
+        "perspective": 30,
+        "hPercent": 150,
+        "depthPercent": 200
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'surface_3d_filled'!$B$2:$B$5",
+          "category_formula": "'surface_3d_filled'!$A$2:$A$5",
+          "name_formula": "'surface_3d_filled'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'surface_3d_filled'!$C$2:$C$5",
+          "category_formula": "'surface_3d_filled'!$A$2:$A$5",
+          "name_formula": "'surface_3d_filled'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "surface_2d_filled",
+      "chart_class": "SurfaceChart",
+      "xml_tag": "surfaceChart",
+      "settings": {
+        "wireframe": false
+      },
+      "view3D": {
+        "rotX": 90,
+        "rotY": 0,
+        "rAngAx": false,
+        "perspective": 0
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'surface_2d_filled'!$B$2:$B$5",
+          "category_formula": "'surface_2d_filled'!$A$2:$A$5",
+          "name_formula": "'surface_2d_filled'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'surface_2d_filled'!$C$2:$C$5",
+          "category_formula": "'surface_2d_filled'!$A$2:$A$5",
+          "name_formula": "'surface_2d_filled'!C1"
+        }
+      ]
+    },
+    {
+      "sheet": "surface_2d_contour",
+      "chart_class": "SurfaceChart",
+      "xml_tag": "surfaceChart",
+      "settings": {
+        "wireframe": true
+      },
+      "view3D": {
+        "rotX": 90,
+        "rotY": 0,
+        "rAngAx": false,
+        "perspective": 0
+      },
+      "expected_rows": [
+        [
+          "Category",
+          "Units A",
+          "Units B"
+        ],
+        [
+          "A",
+          10,
+          8
+        ],
+        [
+          "B",
+          20,
+          16
+        ],
+        [
+          "C",
+          30,
+          12
+        ],
+        [
+          "D",
+          40,
+          24
+        ]
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "series": [
+        {
+          "name": "Units A",
+          "values": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "value_formula": "'surface_2d_contour'!$B$2:$B$5",
+          "category_formula": "'surface_2d_contour'!$A$2:$A$5",
+          "name_formula": "'surface_2d_contour'!B1"
+        },
+        {
+          "name": "Units B",
+          "values": [
+            8,
+            16,
+            12,
+            24
+          ],
+          "value_formula": "'surface_2d_contour'!$C$2:$C$5",
+          "category_formula": "'surface_2d_contour'!$A$2:$A$5",
+          "name_formula": "'surface_2d_contour'!C1"
+        }
+      ]
+    }
+  ],
+  "readback": [
+    {
+      "sheet": "bar_horizontal",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "bar_horizontal_stacked",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "bar_horizontal_percent",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "column_stacked",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "column_percent",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "column_depth_standard",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "column_cylinder",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "column_cone",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "column_pyramid",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "column_view_zero",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "VIEW_DISCREPANCY",
+      "model_view_discrepancies": [
+        {
+          "attribute": "rotX",
+          "expected": 0,
+          "actual": 15.0
+        },
+        {
+          "attribute": "rotY",
+          "expected": 0,
+          "actual": 20
+        }
+      ],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "column_view_180",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "VIEW_DISCREPANCY",
+      "model_view_discrepancies": [
+        {
+          "attribute": "rotX",
+          "expected": 25,
+          "actual": 15.0
+        },
+        {
+          "attribute": "rotY",
+          "expected": 180,
+          "actual": 20
+        }
+      ],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "column_perspective",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "VIEW_DISCREPANCY",
+      "model_view_discrepancies": [
+        {
+          "attribute": "rotX",
+          "expected": 35,
+          "actual": 15.0
+        },
+        {
+          "attribute": "rotY",
+          "expected": 45,
+          "actual": 20
+        },
+        {
+          "attribute": "rAngAx",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "attribute": "perspective",
+          "expected": 30,
+          "actual": null
+        },
+        {
+          "attribute": "hPercent",
+          "expected": 150,
+          "actual": null
+        },
+        {
+          "attribute": "depthPercent",
+          "expected": 200,
+          "actual": null
+        }
+      ],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "column_negative_stacked",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "line_3d",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "area_3d",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "area_3d_stacked",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "area_3d_percent",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "pie_3d",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "surface_3d_filled",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "VIEW_DISCREPANCY",
+      "model_view_discrepancies": [
+        {
+          "attribute": "rotX",
+          "expected": 35,
+          "actual": 15.0
+        },
+        {
+          "attribute": "rotY",
+          "expected": 45,
+          "actual": 20
+        },
+        {
+          "attribute": "rAngAx",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "attribute": "perspective",
+          "expected": 30,
+          "actual": null
+        },
+        {
+          "attribute": "hPercent",
+          "expected": 150,
+          "actual": null
+        },
+        {
+          "attribute": "depthPercent",
+          "expected": 200,
+          "actual": null
+        }
+      ],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "surface_2d_filled",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    },
+    {
+      "sheet": "surface_2d_contour",
+      "source_cells": "PASS",
+      "caches_and_formula_references": "PASS",
+      "public_model_readback": "PASS",
+      "model_view_discrepancies": [],
+      "serialized_xml_readback": "PASS"
+    }
+  ],
+  "limitations": [
+    "Not generated or visually validated by native Microsoft Excel.",
+    "Same-library public-model readback plus standard-library XML verification, independent of product parser.",
+    "PieChart3D, LineChart3D and AreaChart3D lack public view3D model in openpyxl 3.1.5; generated without explicit view3D.",
+    "No coneToMax/pyramidToMax, 3D line stacked/percent, or 3D wireframe surface variants generated.",
+    "Caches authored with public openpyxl data models from matching source cells; no chart XML is authored."
+  ],
+  "files": [
+    {
+      "name": "advanced-3d.xlsx",
+      "bytes": 54788,
+      "sha256": "7ff49909def5dac85548044c2c9b953cf308e89eb27385d96a00ae1e347cd33b"
+    },
+    {
+      "name": "generate.py",
+      "bytes": 9415,
+      "sha256": "3559fd396543827ef4d0d5ae9e251f7a6108da12853d15f99db7741a61173b36"
+    }
+  ]
+}

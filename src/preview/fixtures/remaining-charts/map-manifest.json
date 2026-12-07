@@ -1,0 +1,12 @@
+{
+  "source": "Manually authored chartEx XML in openpyxl XLSX packaging; fictional geometry only",
+  "sha256": "28718ea2f351f9df53be67c33ee3b38f8f6a6170d06c51381eac55c56c0e8fce",
+  "expected": {
+    "map_clear": {
+      "west": 10,
+      "east": 30,
+      "rings": 2
+    },
+    "map_binary_unsupported": "explicit unsupported notice, original retained"
+  }
+}

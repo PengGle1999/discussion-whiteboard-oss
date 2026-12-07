@@ -1,7 +1,8 @@
 import {child,children,content,descendants,parseXml,type XmlNode} from './spreadsheetXml'
+import {parseMap,renderMap,type MapView} from './spreadsheetChartMap'
 type HierarchyNode={label:string;value:number;children:HierarchyNode[]}
 type Box={label:string;q1:number;median:number;q3:number;low:number;high:number;outliers:number[]}
-export type ChartExView={title:string;kind:string;values:number[];labels:string[];levels:string[][];tree:HierarchyNode;bars:{start:number;end:number}[];boxes:Box[];warnings:string[]}
+export type ChartExView={title:string;kind:string;values:number[];labels:string[];levels:string[][];tree:HierarchyNode;bars:{start:number;end:number}[];boxes:Box[];warnings:string[];map?:MapView}
 const colors=['#4472c4','#ed7d31','#70ad47','#ffc000','#5b9bd5','#8064a2']
 const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]!))
 function level(n:XmlNode):(string|null)[]{
@@ -18,7 +19,10 @@ export function parseChartEx(xml:string):ChartExView{
  if(series.length!==1&&!pareto)return fail('新版圖表多系列或組合配置尚未支援')
  if(series.some(n=>['1','true'].includes(n.attrs.hidden)))return fail('新版圖表隱藏系列配置尚未支援')
  const s=series[0],kind=s.attrs.layoutId
- if(kind==='regionMap')return fail(descendants(s,'geoCache').length?'地圖圖表已有內嵌地理快取，但其編碼／區域對應尚未支援；未載入外部地圖':'地圖圖表未包含地理快取，無法離線解析區域邊界；未載入外部地圖')
+ if(kind==='regionMap'){
+  try{model.map=parseMap(root);model.kind=kind;model.warnings.push(...model.map.warnings);return model}
+  catch(error){if(error instanceof Error&&error.message==='spreadsheet-map-limit')throw error;return fail(`${error instanceof Error?error.message:'地圖快取無效'}；未載入外部地圖`)}
+ }
  if(!['waterfall','funnel','treemap','sunburst','boxWhisker','clusteredColumn'].includes(kind))return fail(`新版圖表 ${kind||'未知'} 的分箱／統計配置尚未支援`)
  const id=child(s,'dataId')?.attrs.val,data=descendants(root,'data').filter(d=>d.attrs.id===id)
  if(data.length!==1)return fail('新版圖表缺少唯一內嵌資料來源')
@@ -75,6 +79,7 @@ export function parseChartEx(xml:string):ChartExView{
 }
 /** Emit owned SVG only; source text is escaped and source markup is never copied. */
 export function chartExSvg(c:ChartExView,width:number,height:number):string{
+ if(c.map)return renderMap(c.map,width,height,c.title||undefined)
  const w=Math.max(240,Math.min(1600,width)),h=Math.max(180,Math.min(1200,height)),left=40,top=44,pw=w-80,ph=h-96
  const out=[`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" font-size="11" fill="#303846">`]
  const text=(x:number,y:number,t:string)=>out.push(`<text x="${x}" y="${y}" text-anchor="middle">${esc(t.slice(0,120))}</text>`)

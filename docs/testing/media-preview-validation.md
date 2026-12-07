@@ -64,13 +64,40 @@ The follow-up candidate passed 1,764 tests in 169 files and the production/type-
 
 ## Independent workbook follow-up / 獨立活頁簿驗收
 
-The post-66a4b3d candidate passed 1,804 tests across 173 files and the production/type-check build. Static review found no blocking issue. It adds explicit custom-split pie-of-pie/bar-of-pie, bounded orthographic clustered box columns and surface3D wireframes. These are simplified previews, not Office pixel-equivalent rendering. Automatic/threshold splits, other 3D configurations, filled surfaces/contours and map polygon decoding remain unsupported.
+The post-66a4b3d candidate passed 1,804 tests across 173 files and the production/type-check build. Static review found no blocking issue. It adds explicit custom-split pie-of-pie/bar-of-pie, bounded orthographic clustered box columns and surface3D wireframes. These are simplified previews, not Office pixel-equivalent rendering. At that stage, automatic/threshold splits, other 3D configurations, filled surfaces/contours and map polygon decoding were unsupported; the following section records the subsequent expansion.
 
 Two independent writer-generated XLSX fixtures (XlsxWriter and openpyxl) are maintained under `src/preview/fixtures/independent-charts`, with a generator, hashes and numeric oracles. Nine traditional and six advanced worksheets pass parser integration assertions. The six advanced sheets were each visually inspected in the Windows in-app browser; formal Save followed by opening a new tab retained the surface preview and the traditional dual-axis preview. This is not an Excel-desktop or Linux acceptance result. Excel desktop launch did not yield a usable session.
 
 The openpyxl workbook exposed ExcelJS's prefix-sensitive drawing parser. After original-package safety validation, ExcelJS now receives a disposable cell-only ZIP copy; media parsing still consumes the untouched original. Regression tests retain tables, hyperlinks, merged cells, formatting and chart content. No external fetch or formula execution was introduced.
 
 During acceptance, an old tab retained the earlier script bundle even after reload; a new tab loaded the rebuilt bundle. Imported objects could also lie below the initial viewport: panning revealed the preserved objects. Initial import/reopen visibility remains a usability follow-up, not data loss.
+
+## Extended 3D, surfaces and offline maps / 三維、曲面與離線地圖
+
+The next candidate after `6d07d61` implements the following **simplified cached-data previews**. These do not claim Office pixel-level equivalence.
+
+| Family | Supported configuration | Remaining limits |
+|---|---|---|
+| 3D columns/bars | Horizontal/vertical; clustered, depth-separated standard, stacked and positive percent-stacked; box, cylinder, cone, pyramid; non-stacked ToMax truncation | Negative percent stacks and stacked ToMax are rejected |
+| 3D line/area | Standard, stacked, positive percent-stacked; shared depth for stacked areas | Custom point styles, trend/error lines and special axes remain unsupported |
+| 3D pie | One complete nonnegative cached series | Exploded, multi-series, negative and all-zero pies are rejected |
+| Surface | Filled/wireframe 3D; 2D filled contours and contour lines, using triangular linear interpolation and eight equal bands | Office band styling and advanced axes are not reproduced |
+| 3D view | Zero/reversed rotation, orthographic and perspective views, height/depth ratios | Material, lighting and font styling are simplified; mixed 3D chart combinations rejected |
+| Map | `geoCache/clear`, numeric cached values, explicit `entityId` dimension and matching polygon data; bounded Bing point decompression; equirectangular schematic | Binary cache serialization, name-only geocoding and missing boundaries are unsupported; no remote lookup or basemap |
+
+The independent openpyxl workbook contains 21 worksheets. Its source cells, saved caches and XML view settings are recorded in `src/preview/fixtures/remaining-charts/manifest.json`. openpyxl readback resets some view settings, so XML verification is recorded separately and the original fixture is never re-saved. The map workbook is **manually authored chartEx XML in an XLSX package with fictional rectangular regions**, not an independently generated Office map. The decoder also uses the published Bing algorithm vector as an independent numerical oracle.
+
+Source specifications: [GeoPolygon](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/0462abd6-817c-4313-b795-e4fc87ef43f9), [point compression](https://learn.microsoft.com/en-us/bingmaps/rest-services/elevations/point-compression-algorithm), [entity identifiers](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/0bad2d53-91bb-4c50-a5af-b38831ee7123), [geoCache](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/e926e112-d64d-45d3-b536-dfd73ca93db0).
+
+Security: no new dependency, formula execution, network request or raw SVG passthrough. Maps are bounded to 20,000 decoded points and 2,000 values; repeated longitude wrapping has constant work per point and rejects excess span early. 3D retains 2,000 source points, 64 series, 40,000 geometry primitives and an 8 MiB generated SVG limit, in addition to workbook-wide media budgets.
+
+
+Final verification: 176 test files / 1,841 tests passed, with type-check and production build passing. The bounded static reviews closed the percent-normalisation, depth-order and longitude-wrap findings; dependency lock fingerprints remained unchanged.
+
+Screen acceptance (2026-12-06, Windows in-app browser): all 21 independent 3D/surface worksheets and both map worksheets were inspected in isolated storage. Review exposed a stacked-area depth gap; stacked series now share depth, with edge-coincidence regressions. Final-build rechecks covered stacked/percent areas, line contrast, pie legend colours, filled surface bands and coloured contour keys. Formal Save and a new-tab reopen retained the chart and map previews; the binary-map sheet visibly explains its unsupported cache. New tabs were used because an older tab retained a previous bundle. Native Excel generation and Linux execution were not verified.
+
+![Final contour preview](advanced-chart-contour-acceptance.jpg)
+![Offline fictional regions](offline-map-acceptance.jpg)
 
 ## Update conditions
 

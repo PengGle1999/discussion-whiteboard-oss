@@ -1,8 +1,11 @@
 import {child,children,content,descendants,parseXml,val,type XmlNode} from './spreadsheetXml'
-type Series3d={name:string;values:number[];categories:string[]}
-export type Chart3dView={kind:''|'bar3D'|'surface3D';title:string;warnings:string[];series:Series3d[];rotX:number;rotY:number;gapWidth:number;gapDepth:number}
+type Shape='box'|'cylinder'|'cone'|'pyramid'|'coneToMax'|'pyramidToMax'
+type Series3d={name:string;values:number[];categories:string[];shape:Shape}
+export type Chart3dView={kind:''|'bar3D'|'surface3D'|'surface'|'line3D'|'area3D'|'pie3D';title:string;warnings:string[];series:Series3d[];rotX:number;rotY:number;gapWidth:number;gapDepth:number;horizontal:boolean;grouping:string;wireframe:boolean;rightAngle:boolean;perspective:number;hPercent:number;depthPercent:number}
 const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]!))
 const colors=['#4472c4','#ed7d31','#70ad47','#a64d79','#00a6a6']
+const contourColors=['#334155','#1d4ed8','#0f766e','#7c3aed','#a21caf','#9a3412','#b91c1c']
+const bands=['#eff3ff','#c6dbef','#9ecae1','#6baed6','#4292c6','#2171b5','#08519c','#08306b']
 function cache(n:XmlNode|undefined):string[]{
  if(!n)throw Error('3D 圖表缺少完整內嵌快取，未計算公式')
  const caches=['numCache','strCache','numLit','strLit'].flatMap(t=>descendants(n,t));if(caches.length!==1)throw Error('3D 圖表缺少單一完整內嵌快取')
@@ -12,65 +15,114 @@ function cache(n:XmlNode|undefined):string[]{
  for(const p of points){const i=Number(p.attrs.idx);if(!Number.isInteger(i)||i<0||i>=count||seen.has(i))throw Error('3D 快取索引缺失或重複');seen.add(i);out[i]=content(child(p,'v'))}
  if(seen.size!==count)throw Error('3D 圖表快取不完整');return out
 }
-/** Only an explicit, bounded right-angle parallel view is accepted. No source markup is emitted. */
+const numeric=(n:XmlNode|undefined,key:string,fallback:number,min:number,max:number)=>{const token=val(n,key,String(fallback)),x=Number(token);if(!/^[+-]?\d+$/.test(token)||!Number.isInteger(x)||x<min||x>max)throw Error(`3D ${key} 無效`);return x}
+const boolean=(n:XmlNode|undefined,key:string,fallback:boolean)=>{const v=val(n,key,fallback?'1':'0');if(!['1','0','true','false'].includes(v))throw Error(`3D ${key} 無效`);return v==='1'||v==='true'}
+/** Bounded cached-data schematic, never source SVG or formula evaluation. */
 export function parseChart3d(xml:string):Chart3dView|null{
  const root=parseXml(xml),plot=descendants(root,'plotArea')[0];if(!plot)return null
- const groups=plot.children.filter(n=>/Chart$/.test(n.name));if(!groups.some(g=>/3DChart$/.test(g.name)))return null
- const view:Chart3dView={kind:'',title:descendants(root,'title').flatMap(t=>descendants(t,'t').map(content)).join(''),warnings:[],series:[],rotX:0,rotY:0,gapWidth:150,gapDepth:150}
+ const groups=plot.children.filter(n=>/Chart$/.test(n.name));if(!groups.some(g=>/3DChart$/.test(g.name)||g.name==='surfaceChart'))return null
+ const view:Chart3dView={kind:'',title:descendants(root,'title').flatMap(t=>descendants(t,'t').map(content)).join(''),warnings:[],series:[],rotX:15,rotY:20,gapWidth:150,gapDepth:150,horizontal:false,grouping:'standard',wireframe:false,rightAngle:false,perspective:30,hPercent:100,depthPercent:100}
  try{
   if(groups.length!==1)throw Error('未支援 3D 組合圖')
-  const g=groups[0];if(!['bar3DChart','surface3DChart'].includes(g.name))throw Error(`未支援 3D 圖表類型：${g.name}`)
-  const v=descendants(root,'view3D')[0];if(!v||!['1','true'].includes(val(v,'rAngAx')))throw Error('3D 圖表需要明確正交視角 rAngAx；未支援透視')
-  view.rotX=Number(val(v,'rotX','NaN'));view.rotY=Number(val(v,'rotY','NaN'))
-  if(!Number.isInteger(view.rotX)||!Number.isInteger(view.rotY)||view.rotX<1||view.rotX>89||view.rotY<1||view.rotY>89)throw Error('未支援此 3D 視角；目前 rotX／rotY 限 1–89 度')
-  if(['perspective','hPercent','depthPercent'].some(k=>child(v,k)))throw Error('未支援 3D perspective／hPercent／depthPercent 覆寫')
-  if(descendants(g,'trendline').length||descendants(g,'errBars').length||descendants(g,'dPt').length)throw Error('未支援 3D 個別資料點、趨勢線或誤差線設定')
+  const g=groups[0];if(!['bar3DChart','surface3DChart','surfaceChart','line3DChart','area3DChart','pie3DChart'].includes(g.name))throw Error(`未支援 3D 圖表類型：${g.name}`)
+  const v=descendants(root,'view3D')[0]
+  view.rotX=numeric(v,'rotX',15,-90,90);view.rotY=numeric(v,'rotY',20,0,360);view.perspective=numeric(v,'perspective',30,0,240);view.hPercent=numeric(v,'hPercent',100,5,500);view.depthPercent=numeric(v,'depthPercent',100,20,2000);view.rightAngle=boolean(v,'rAngAx',false)
+  if(descendants(g,'trendline').length||descendants(g,'errBars').length||descendants(g,'dPt').length||descendants(g,'explosion').some(n=>Number(n.attrs.val)!==0))throw Error('未支援 3D 個別資料點、分離圓餅、趨勢線或誤差線設定')
   for(const axis of plot.children.filter(n=>/Ax$/.test(n.name))){const scaling=child(axis,'scaling');if(axis.name==='dateAx'||child(scaling,'min')||child(scaling,'max')||child(scaling,'logBase')||val(scaling,'orientation','minMax')!=='minMax'||child(axis,'crossesAt'))throw Error('未支援 3D 日期、自訂範圍、對數、反向或交叉座標軸')}
-  if(g.name==='bar3DChart'){
-   if(val(g,'barDir','col')!=='col'||val(g,'grouping','clustered')!=='clustered'||val(g,'shape','box')!=='box'||descendants(g,'ser').some(s=>child(s,'shape')&&val(s,'shape')!=='box'))throw Error('未支援 3D 水平、堆疊或非 box 柱狀圖')
-   view.gapWidth=Number(val(g,'gapWidth','150'));view.gapDepth=Number(val(g,'gapDepth','150'))
-   if(![view.gapWidth,view.gapDepth].every(n=>Number.isFinite(n)&&n>=0&&n<=500))throw Error('3D 柱間距無效')
-  }else if(!['1','true'].includes(val(g,'wireframe','0')))throw Error('未支援填色 3D 曲面；目前僅支援 wireframe 網格')
+  view.grouping=val(g,'grouping',g.name==='bar3DChart'?'clustered':'standard');if(!['standard','clustered','stacked','percentStacked'].includes(view.grouping)||(g.name!=='bar3DChart'&&view.grouping==='clustered'))throw Error('未支援 3D grouping')
+  const dir=val(g,'barDir','col');if(!['col','bar'].includes(dir))throw Error('3D barDir 無效');view.horizontal=dir==='bar'
+  view.gapWidth=numeric(g,'gapWidth',150,0,500);view.gapDepth=numeric(g,'gapDepth',150,0,500);view.wireframe=boolean(g,'wireframe',false)
   const ss=children(g,'ser');if(ss.length>64)throw Error('spreadsheet-chart-limit');let total=0
   if(ss.some((s,i)=>child(s,'order')&&Number(val(s,'order'))!==i))throw Error('未支援 3D 非文件順序的系列排列')
-  view.series=ss.map((s,i)=>{const raw=cache(child(s,'val'));total+=raw.length;if(total>2000)throw Error('spreadsheet-chart-limit');const values=raw.map(x=>{const n=Number(x);if(!x.trim()||!Number.isFinite(n)||Math.abs(n)>1e100)throw Error('3D 數值快取含無效值');return n});const tx=child(s,'tx');return {name:content(child(tx,'v'))||(tx?cache(tx).join(''):`系列 ${i+1}`),values,categories:cache(child(s,'cat'))}})
+  view.series=ss.map((s,i)=>{const shape=val(s,'shape',val(g,'shape','box'));if(!['box','cylinder','cone','pyramid','coneToMax','pyramidToMax'].includes(shape))throw Error('未支援 3D shape');if(shape.endsWith('ToMax')&&['stacked','percentStacked'].includes(view.grouping))throw Error('未支援堆疊 ToMax 截頂形狀');const raw=cache(child(s,'val'));total+=raw.length;if(total>2000)throw Error('spreadsheet-chart-limit');const values=raw.map(x=>{const n=Number(x);if(!x.trim()||!Number.isFinite(n)||Math.abs(n)>1e100)throw Error('3D 數值快取含無效值');return n});const tx=child(s,'tx');return {name:content(child(tx,'v'))||(tx?cache(tx).join(''):`系列 ${i+1}`),values,categories:cache(child(s,'cat')),shape:shape as Shape}})
   const first=view.series[0];if(!first||view.series.some(s=>s.values.length!==first.values.length||s.categories.length!==s.values.length||s.categories.some((c,i)=>c!==first.categories[i])))throw Error('3D 圖表需要完整且一致的分類／系列矩陣')
-  if(g.name==='surface3DChart'&&(ss.length<2||first.values.length<2))throw Error('3D 曲面需要至少 2 × 2 完整矩陣')
-  view.kind=g.name==='bar3DChart'?'bar3D':'surface3D'
-  view.warnings.push('3D 正交示意預覽；使用保存快取，非 Office 像素級重現')
+  if(g.name.startsWith('surface')&&(ss.length<2||first.values.length<2))throw Error('3D 曲面需要至少 2 × 2 完整矩陣')
+  if(g.name==='pie3DChart'&&(ss.length!==1||first.values.some(x=>x<0)||!first.values.some(x=>x>0)))throw Error('未支援多系列、負值或全零 3D 圓餅圖')
+  if(view.grouping==='percentStacked'&&view.series.some(s=>s.values.some(x=>x<0)))throw Error('未支援負值百分比堆疊，未猜測百分比分母')
+  view.kind=g.name.replace('Chart','') as Chart3dView['kind']
+  view.warnings.push('簡化幾何預覽；使用保存快取，非 Office 像素級重現；字型、材質、光照與標籤樣式簡化')
+  if(g.name.startsWith('surface'))view.warnings.push('曲面以三角形線性內插及等距色帶簡化；不重現 Office 色帶格式')
  }catch(e){if(e instanceof Error&&e.message==='spreadsheet-chart-limit')throw e;view.kind='';view.series=[];view.warnings.push(e instanceof Error?e.message:'3D 圖表無效')}
  return view
 }
-/** Right-angle affine projection: category X and value Y stay perpendicular; series depth recedes up/right. */
+type P=[number,number,number]
+/** Polygon painter projection. Dimensions are applied before a bounded perspective divide. */
 export function render3d(c:Chart3dView,width:number,height:number):string{
  const w=Number.isFinite(width)?Math.max(240,Math.min(1600,width)):600,h=Number.isFinite(height)?Math.max(180,Math.min(1200,height)):400
  const out=[`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" font-size="11" fill="#303846">`]
  const text=(x:number,y:number,s:string)=>out.push(`<text x="${x}" y="${y}">${esc(s.slice(0,160))}</text>`)
- text(18,22,c.title||'3D 圖表（保存的資料）')
+ text(18,22,c.title||'圖表（保存的資料）')
  if(!c.kind||!c.series.length){text(18,55,c.warnings[0]||'無法預覽 3D 圖表');return out.join('')+'</g></svg>'}
- const vals=c.series.flatMap(s=>s.values),norm=Math.max(...vals.map(Math.abs))||1,lo=Math.min(0,...vals.map(v=>v/norm)),hi=Math.max(0,...vals.map(v=>v/norm)),range=hi-lo||1
- const fy=(v:number)=>(v/norm-lo)/range,n=c.series[0].values.length,ns=c.series.length
- const dx=.45*Math.sin(c.rotY*Math.PI/180),dy=.45*Math.sin(c.rotX*Math.PI/180),pw=(w-100)/(1+dx),ph=(h-125)/(1+dy)
- type P=[number,number,number]
- const project=([x,y,z]:P):[number,number]=>[55+pw*(x+z*dx),h-70-ph*(y+z*dy)]
+ const n=c.series[0].values.length,ns=c.series.length,vals=c.series.flatMap(s=>s.values),norm=Math.max(...vals.map(Math.abs))||1
+ // Percentages have independent category denominators: a large unrelated category must not underflow a small one.
+ const denominators=Array.from({length:n},(_,i)=>c.grouping==='percentStacked'?(Math.max(...c.series.map(s=>Math.abs(s.values[i])))||1):norm)
+ const values=c.series.map(s=>s.values.map((v,i)=>v/denominators[i])),starts=values.map(s=>s.map(()=>0)),ends=values.map(s=>s.slice()),stacked=['stacked','percentStacked'].includes(c.grouping)
+ for(let i=0;i<n;i++){let positive=0,negative=0;const total=values.reduce((a,s)=>a+Math.abs(s[i]),0)||1;for(let s=0;s<ns;s++){let v=values[s][i];if(c.grouping==='percentStacked')v/=total;if(stacked){starts[s][i]=v>=0?positive:negative;ends[s][i]=starts[s][i]+v;if(v>=0)positive+=v;else negative+=v}}}
+ const lo=Math.min(0,...starts.flat(),...ends.flat()),hi=Math.max(0,...ends.flat()),range=hi-lo||1,fy=(v:number)=>(v-lo)/range
+ const rx=c.rotX*Math.PI/180,ry=c.rotY*Math.PI/180,sy=c.hPercent/100,sz=c.depthPercent/100
+ // Positive camera depth means nearer: positive elevation approaches the top (+Y), and Z recedes at zero elevation.
+ // Perspective magnification and ascending far-to-near painter order use this same convention.
+ const camera=([x,y,z]:P):P=>{if(c.kind==='surface')return [x-.5,z-.5,0];x-=.5;y=(y-.5)*sy;z=(z-.5)*sz;if(c.rightAngle)return [x*(Math.cos(ry)<0?-1:1)+z*.45*Math.sin(ry),y+z*.45*Math.sin(rx),-z*Math.cos(ry)+x*Math.sin(ry)+y*Math.sin(rx)];const xx=x*Math.cos(ry)+z*Math.sin(ry),zz=-x*Math.sin(ry)+z*Math.cos(ry);return [xx,y*Math.cos(rx)+zz*Math.sin(rx),y*Math.sin(rx)-zz*Math.cos(rx)]}
+ const radius=Math.sqrt(1+sy*sy+sz*sz),raw=(p:P):P=>{const q=camera(p);const scale=c.rightAngle||c.kind==='surface'?1:1/(1-q[2]/radius*c.perspective/300);return [q[0]*scale,q[1]*scale,q[2]]}
+ const corners=[0,1].flatMap(x=>[0,1].flatMap(y=>[0,1].map(z=>raw([x,y,z])))),xmin=Math.min(...corners.map(p=>p[0])),xmax=Math.max(...corners.map(p=>p[0])),ymin=Math.min(...corners.map(p=>p[1])),ymax=Math.max(...corners.map(p=>p[1]))
+ const isSurface=c.kind==='surface'||c.kind==='surface3D',surfaceHeader=isSurface?36:0
+ const scale=Math.min((w-120)/(xmax-xmin||1),Math.max(20,h-140-surfaceHeader)/(ymax-ymin||1)),project=(p:P)=>{const q=raw(p);return [w/2+(q[0]-(xmin+xmax)/2)*scale,(h-30+surfaceHeader)/2-(q[1]-(ymin+ymax)/2)*scale]}
  const path=(points:P[])=>points.map((p,i)=>`${i?'L':'M'}${project(p).map(v=>Number(v.toFixed(4))).join(',')}`).join(' ')
- const line=(points:P[],attrs='')=>out.push(`<path d="${path(points)}" fill="none" stroke="#64748b" ${attrs}/>`)
- for(let i=0;i<=4;i++){const f=i/4;line([[0,f,0],[1,f,0],[1,f,1]]);text(4,project([0,f,0])[1]+4,Number(((lo+f*range)*norm).toPrecision(3)).toString())}
- line([[0,0,0],[0,1,0]]);line([[0,0,0],[1,0,0],[1,0,1],[0,0,1],[0,0,0]])
- if(c.kind==='bar3D'){
-  const cluster=1/(1+c.gapWidth/100),bar=cluster/n/ns,depth=1/(1+c.gapDepth/100),z0=(1-depth)/2,z1=z0+depth
-  // All clustered bars share depth. Left-to-right painter order resolves their rightward extrusion overlap.
-  for(let i=0;i<n;i++)for(let s=0;s<ns;s++){
-   const v=c.series[s].values[i],x0=(i+(1-cluster)/2)/n+s*bar,x1=x0+bar*.92,y0=Math.min(fy(0),fy(v)),y1=Math.max(fy(0),fy(v)),color=colors[s%colors.length]
-   const faces:{name:string;p:P[];shade:number}[]=[{name:'top',p:[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],shade:.8},{name:'side',p:[[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]],shade:.6},{name:'front',p:[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],shade:1}]
-   for(const face of faces)out.push(`<path data-face="${face.name}" data-value="${v}" data-series="${s}" data-category="${i}" d="${path(face.p)}Z" fill="${color}" stroke="white" stroke-width=".5"/><path d="${path(face.p)}Z" fill="black" fill-opacity="${1-face.shade}" pointer-events="none"/>`)
+ const primitives:{p:P[];fill:string;attrs:string;closed:boolean;depth:number}[]=[]
+ const add=(p:P[],fill:string,attrs='',closed=true)=>{if(primitives.length>=40000)throw Error('spreadsheet-chart-limit');primitives.push({p,fill,attrs,closed,depth:p.reduce((a,q)=>a+camera(q)[2],0)/p.length})}
+ const orient=(p:P):P=>c.horizontal&&c.kind==='bar3D'?[p[1],p[0],p[2]]:p
+ const data=(s:number,i:number)=>`data-value="${c.series[s].values[i]}" data-series="${s}" data-category="${i}"`
+ const segment=(s:number,i:number)=>`data-start="${starts[s][i]*(c.grouping==='percentStacked'?1:norm)}" data-end="${ends[s][i]*(c.grouping==='percentStacked'?1:norm)}"`
+ const box=(x0:number,x1:number,y0:number,y1:number,z0:number,z1:number,s:number,i:number)=>{
+  const shape=c.series[s].shape,attrs=`${data(s,i)} ${segment(s,i)} data-shape="${shape}" data-primitive="bar"`,color=colors[s%colors.length]
+  if(shape==='box'){
+   const faces:P[][]=[[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]],[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],[[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],[[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]]]
+   faces.forEach((p,k)=>add(p.map(orient),color,`data-face="${['front','back','top','bottom','left','side'][k]}" ${attrs}`));return
   }
- }else{
-  // Wireframe deliberately has no opaque faces; all mesh edges remain visible, including rear edges.
-  const p=(s:number,i:number):P=>[i/(n-1),fy(c.series[s].values[i]),s/(ns-1)]
-  for(let s=ns-1;s>=0;s--)for(let i=0;i<n;i++){if(i+1<n)line([p(s,i),p(s,i+1)],`data-edge="category" data-series="${s}"`);if(s>0)line([p(s,i),p(s-1,i)],`data-edge="series" data-category="${i}"`);const [cx,cy]=project(p(s,i));out.push(`<circle cx="${cx}" cy="${cy}" r="2" fill="#4472c4" data-value="${c.series[s].values[i]}"><title>${esc(c.series[s].name.slice(0,100)+' / '+c.series[s].categories[i].slice(0,100))}: ${c.series[s].values[i]}</title></circle>`)}
+  const pyramid=shape.startsWith('pyramid'),count=pyramid?4:12,toMax=shape.endsWith('ToMax'),topRadius=shape==='cylinder'?1:toMax?Math.max(0,1-Math.abs(values[s][i])/(values[s][i]<0?Math.abs(lo)||1:hi||1)):0,base:P[]=[],top:P[]=[]
+  for(let k=0;k<count;k++){const a=2*Math.PI*k/count+(pyramid?Math.PI/4:0),r=pyramid?Math.SQRT2:1,x=(x0+x1)/2+Math.cos(a)*(x1-x0)/2*r,z=(z0+z1)/2+Math.sin(a)*(z1-z0)/2*r;base.push([x,y0,z]);top.push([(x0+x1)/2+(x-(x0+x1)/2)*topRadius,y1,(z0+z1)/2+(z-(z0+z1)/2)*topRadius])}
+  add(base.map(orient),color,attrs);if(topRadius>0)add(top.map(orient),color,attrs)
+  for(let k=0;k<count;k++)add([base[k],base[(k+1)%count],top[(k+1)%count],top[k]].map(orient),color,attrs)
  }
- for(let i=0;i<n&&i<24;i++){const p=project([c.kind==='bar3D'?(i+.5)/n:i/(n-1),0,0]);text(p[0]-8,p[1]+16,c.series[0].categories[i])}
- for(let s=0;s<ns&&s<12;s++){if(c.kind==='surface3D'){const p=project([1,0,s/(ns-1)]);text(p[0]+5,p[1],c.series[s].name)}else{text(55+s*110,h-35,c.series[s].name);out.push(`<rect x="${43+s*110}" y="${h-44}" width="9" height="9" fill="${colors[s%colors.length]}"/>`)}}
- text(18,h-8,'3D 正交示意；分類 →，高度＝數值'+(c.kind==='surface3D'?'，深度＝系列':''));out.push('</g></svg>');return out.join('')
+ if(c.kind!=='surface'&&c.kind!=='pie3D'){
+  for(let k=0;k<=4;k++)add(([[0,k/4,0],[1,k/4,0],[1,k/4,1]] as P[]).map(orient),'none','data-primitive="grid"',false)
+ }
+ if(c.kind==='bar3D'){
+  const cluster=1/(1+c.gapWidth/100),depth=1/(1+c.gapDepth/100)
+  for(let i=0;i<n;i++)for(let s=0;s<ns;s++){const standard=c.grouping==='standard',count=c.grouping==='clustered'?ns:1,bw=cluster/n/count,x0=(i+(1-cluster)/2)/n+(count>1?s*bw:0),z0=standard?(s+(1-depth)/2)/ns:(1-depth)/2;box(x0,x0+bw*.92,fy(starts[s][i]),fy(ends[s][i]),z0,z0+depth/(standard?ns:1),s,i)}
+ }else if(c.kind==='line3D'||c.kind==='area3D'){
+  if(n===1)for(let s=0;s<ns;s++){const x=.5,y=fy(ends[s][0]),z=stacked?.5:(s+.5)/ns;add([[x-.004,y-.004,z],[x+.004,y-.004,z],[x+.004,y+.004,z],[x-.004,y+.004,z]],colors[s%colors.length],`data-primitive="point" ${data(s,0)}`)}
+  for(let s=0;s<ns;s++)for(let i=0;i<n-1;i++){const z=stacked?.5:(s+.5)/ns,a:P=[i/(n-1),fy(ends[s][i]),z],b:P=[(i+1)/(n-1),fy(ends[s][i+1]),z],color=colors[s%colors.length];if(c.kind==='line3D')add([a,b],'none',`data-primitive="line" ${data(s,i)} stroke="${color}" stroke-width="2"`,false);else add([a,b,[(i+1)/(n-1),fy(starts[s][i+1]),z],[i/(n-1),fy(starts[s][i]),z]],color,`data-primitive="area" ${data(s,i)} ${segment(s,i)}`)}
+ }else if(c.kind==='pie3D'){
+  const total=values[0].reduce((a,b)=>a+b,0);let angle=0
+  for(let i=0;i<n;i++){const span=values[0][i]/total*Math.PI*2,steps=Math.max(1,Math.ceil(span/(Math.PI/24))),top:P[]=[[.5,.6,.5]],bottom:P[]=[[.5,.4,.5]],color=colors[i%colors.length],attrs=`data-primitive="pie" ${data(0,i)}`;for(let k=0;k<=steps;k++){const a=angle+span*k/steps,x=.5+.45*Math.cos(a),z=.5+.45*Math.sin(a);top.push([x,.6,z]);bottom.push([x,.4,z])}add(top,color,attrs);add(bottom,color,attrs);for(let k=0;k<top.length;k++){const j=(k+1)%top.length;add([top[k],top[j],bottom[j],bottom[k]],color,attrs)}angle+=span}
+ }else{
+  const p=(s:number,i:number):P=>[i/(n-1),fy(values[s][i]),s/(ns-1)],minimum=Math.min(...values.flat()),maximum=Math.max(...values.flat()),vmin=fy(minimum),vrange=fy(maximum)-vmin
+  // Clip triangles at explicit levels; this produces contour bands, not a flattened surface mesh.
+  const clip=(poly:P[],level:number,above:boolean):P[]=>{const result:P[]=[];for(let k=0;k<poly.length;k++){const a=poly[k],b=poly[(k+1)%poly.length],ain=above?a[1]>=level:a[1]<=level,bin=above?b[1]>=level:b[1]<=level;if(ain)result.push(a);if(ain!==bin){const t=(level-a[1])/(b[1]-a[1]);result.push([a[0]+t*(b[0]-a[0]),level,a[2]+t*(b[2]-a[2])])}}return result}
+  if(c.kind==='surface')add([[0,0,0],[1,0,0],[1,0,1],[0,0,1],[0,0,0]],'none','data-primitive="contour-boundary"',false)
+  if(c.wireframe&&c.kind==='surface3D')for(let s=ns-1;s>=0;s--)for(let i=0;i<n;i++){if(i+1<n)add([p(s,i),p(s,i+1)],'none',`data-primitive="mesh" data-edge="category" data-series="${s}" stroke="#4472c4" stroke-width="1.5"`,false);if(s>0)add([p(s,i),p(s-1,i)],'none',`data-primitive="mesh" data-edge="series" data-category="${i}" stroke="#4472c4" stroke-width="1.5"`,false)}
+  else for(let s=0;s<ns-1;s++)for(let i=0;i<n-1;i++)for(const triangle of [[p(s,i),p(s+1,i),p(s+1,i+1)],[p(s,i),p(s+1,i+1),p(s,i+1)]]){
+   if(c.wireframe){for(let k=1;k<8;k++){const level=vmin+vrange*k/8,points:P[]=[];for(let j=0;j<3;j++){const a=triangle[j],b=triangle[(j+1)%3];if((a[1]<level&&b[1]>=level)||(b[1]<level&&a[1]>=level)){const t=(level-a[1])/(b[1]-a[1]);points.push([a[0]+t*(b[0]-a[0]),level,a[2]+t*(b[2]-a[2])])}}if(points.length===2)add(points,'none',`data-primitive="contour" data-isoline="${k}" stroke="${contourColors[k-1]}" stroke-width="1.8"`,false)}}
+   else if(vrange===0)add(triangle,bands[0],'data-primitive="surface" data-band="0"')
+   else for(let k=0;k<8;k++){const poly=clip(clip(triangle,vmin+vrange*k/8,true),vmin+vrange*(k+1)/8,false);if(poly.length>=3)add(poly,bands[k],`data-primitive="surface" data-band="${k}"`)}
+  }
+  for(let s=0;s<ns;s++)for(let i=0;i<n;i++){const [cx,cy]=project(p(s,i));if(c.wireframe&&c.kind==='surface3D')out.push(`<circle cx="${cx}" cy="${cy}" r="2" fill="#4472c4" data-value="${c.series[s].values[i]}"><title>${esc(c.series[s].name.slice(0,100)+' / '+c.series[s].categories[i].slice(0,100))}: ${c.series[s].values[i]}</title></circle>`)}
+  text(18,42,`色帶 ${Number((minimum*norm).toPrecision(3))} ～ ${Number((maximum*norm).toPrecision(3))}；等距 8 級／線性內插`)
+  if(!(c.kind==='surface3D'&&c.wireframe))for(let k=0;k<(c.wireframe?7:8);k++){
+   const x=18+(k%4)*(w-36)/4,y=58+Math.floor(k/4)*16,level=(minimum+(maximum-minimum)*(c.wireframe?k+1:k)/8)*norm,label=c.wireframe?Number(level.toPrecision(3)).toString():`${Number(level.toPrecision(3))}–${Number(((minimum+(maximum-minimum)*(k+1)/8)*norm).toPrecision(3))}`
+   out.push(`<rect x="${x}" y="${y-9}" width="11" height="9" fill="${c.wireframe?contourColors[k]:bands[k]}"/>`);text(x+15,y,label)
+  }
+ }
+ primitives.sort((a,b)=>a.depth-b.depth)
+ for(const p of primitives)out.push(`<path d="${path(p.p)}${p.closed?'Z':''}" fill="${p.fill}" ${p.attrs.includes('stroke=')?'':'stroke="#64748b"'} ${p.attrs.includes('stroke-width=')?'':'stroke-width=".6"'} ${p.attrs}/>`)
+ if(c.kind!=='pie3D'){
+  if(c.kind!=='surface')for(let i=0;i<=4;i++){const f=i/4,q=project(orient([0,f,0]));text(q[0]-40,q[1],Number(((lo+range*f)*(c.grouping==='percentStacked'?100:norm)).toPrecision(3))+(c.grouping==='percentStacked'?'%':''))}
+  for(let i=0;i<n&&i<24;i++){const q=project(orient([c.kind==='bar3D'?(i+.5)/n:i/Math.max(1,n-1),0,0]));text(q[0]-8,q[1]+16,c.series[0].categories[i])}
+ }
+ const legend=(x:number,y:number,color:string,label:string)=>{out.push(`<rect x="${x}" y="${y-9}" width="10" height="10" fill="${color}"/>`);text(x+15,y,label)}
+ if(isSurface){for(const s of [0,ns-1]){const q=project([1,0,s/(ns-1)]);text(Math.min(w-110,q[0]+8),q[1]+4,c.series[s].name)}}
+ else if(c.kind!=='pie3D')for(let s=0;s<ns&&s<8;s++)legend(18+(s%4)*(w-36)/4,h-46+Math.floor(s/4)*15,colors[s%colors.length],c.series[s].name)
+ if(c.kind==='pie3D')for(let i=0;i<n&&i<12;i++)legend(18+(i%4)*(w-36)/4,h-65+Math.floor(i/4)*14,colors[i%colors.length],`${c.series[0].categories[i]}: ${c.series[0].values[i]}`)
+ text(18,h-8,'簡化幾何／保存快取；非 Office 像素等價'+(c.kind==='surface'?'；等高線俯視':''));out.push('</g></svg>');const svg=out.join('');if(svg.length>8*1024*1024)throw Error('spreadsheet-chart-limit');return svg
 }

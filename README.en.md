@@ -59,4 +59,4 @@ Use **Updates** in the board header for a manual check. Startup checking is off 
 Localization: the working version adds English library, profiles and file actions. See [coverage](docs/localization.md) and the [bilingual guide](docs/user-guide.md). These changes are not included in v0.1.1.
 
 
-The unreleased candidate adds bounded static PPT SVG and Excel embedded images, nine classic chart families, dual/log/reversed axes and seven modern chart families. 3D, surface, map and other advanced configurations remain incomplete; see [coverage and screen acceptance](docs/testing/media-preview-validation.md).
+The unreleased candidate adds static PPT SVG, Excel images, classic/modern charts, dual axes and bounded 3D/surface previews. Offline maps require clear embedded geometry and explicit entity identifiers. Binary geographic caches and some specialized configurations remain unsupported; see [coverage and screen acceptance](docs/testing/media-preview-validation.md).
