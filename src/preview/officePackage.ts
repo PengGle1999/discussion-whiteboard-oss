@@ -79,7 +79,7 @@ export async function validateOfficePackage(buffer:ArrayBuffer,format:OfficeForm
   const data=await boundedEntry(entry!,size)
   // Bounded opaque WDP edit layers are removed before PPT rendering; no WDP decoder runs.
   const wdp=format==='pptx'&&/^ppt\/media\/[^/]+\.wdp$/i.test(name)
-  if(svg){totalPixels+=checkOfficeSvg(data);if(totalPixels>32_000_000)fail('office-size')}
+  if(svg||(format==='pptx'&&/^ppt\/media\/[^/]+\.png$/i.test(name)&&new TextDecoder().decode(data.subarray(0,5))==='<svg ')){totalPixels+=checkOfficeSvg(data);if(totalPixels>32_000_000)fail('office-size')}
   else if(wdp){if(data.length<8||![73,73,188,1].every((v,i)=>data[i]===v))fail('office-unsupported-content')}
   else if(/^(?:word|ppt)\/media\//i.test(name)){totalPixels+=checkRaster(data);if(totalPixels>32_000_000)fail('office-size')}
   if(/\.(?:xml|rels)$/i.test(name)){

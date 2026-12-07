@@ -99,6 +99,30 @@ Screen acceptance (2026-12-06, Windows in-app browser): all 21 independent 3D/su
 ![Final contour preview](advanced-chart-contour-acceptance.jpg)
 ![Offline fictional regions](offline-map-acceptance.jpg)
 
+## Binary caches and special 3D configurations / 二進位快取與特殊三維配置
+
+Baseline `2e00c60` was committed and pushed to public `main` on 2026-12-07. The following changes are a later, uncommitted candidate, not a new Release. The preceding table describes the baseline; this section supersedes its binary-cache, exploded-pie and axis limitations only where stated.
+
+- Map decoding now accepts bounded raw-DEFLATE `geoCache/binary`, including the Z_SYNC_FLUSH termination observed in Microsoft's published [Map Chart samples](https://support.microsoft.com/en-us/excel/create-a-map-chart-in-excel). Decoded XML must have a chartEx clear root; the existing XML, point-count and output budgets still apply. Expansion stops at 8 MiB; encoded input is limited to 5,600,000 characters. It never executes formulas or requests a geocoding service.
+- The observed `1,` polygon ring prefix is accepted. When the entityId dimension is absent, each label must match exactly one stored geoData entityName. Numeric colorVal caches are accepted. Missing or ambiguous matches remain explicit unsupported cases, not inferred locations.
+- Eight binary cache parts from the official Microsoft sample decoded in a separate Node test. An independent Barbados polygon check returned 335 points within its expected geographic bounds. The original XLSX SHA-256 is `e2b7b267b7b6a8d33c2e5cf65521c919044b018e447bf1537bb19d5509fe2962`. This is **decoder evidence only**: its roughly 19 MiB chart XML, over one million polygon points and formula-only chart dimensions exceed this preview's current limits. The full official workbook did not pass canvas acceptance. The downloaded workbook is not redistributed.
+- 3D previews add explicit series order, pie/slice explosion and solid RGB slice colors; explicit min/max clipping, reversed category/value/series directions and positive non-stacked logarithmic value axes. A follow-up review reproduced and corrected horizontal clipping on the wrong coordinate, logarithmic underflow and rejection of non-contiguous order values.
+
+Windows in-app browser acceptance used `special-3d.xlsx` (four sheets written through openpyxl) and `binary-map.xlsx` (two schema-based fictional map sheets). Each 3D sheet, the binary map and its invalid-cache warning were inspected. Formal Save and a new-tab reopen retained the logarithmic line and binary map. The map first-sheet label remains `map_clear`, but package inspection confirms that its geometry is binary-only. Initial objects lay below the viewport and required panning; this visibility issue remains a separate usability follow-up. These are simplified previews, not Office pixel-equivalent rendering or Linux acceptance.
+
+Verification: 178 files / 1,868 registered tests passed before the final three boundary corrections; the final affected 3D suite passed 47 tests across three files and the final type-check/production build passed. A final namespace-validation correction passed 32 targeted tests across three files (binary decoder, special 3D and packaged workbooks), followed by another successful type-check/production build. Two additional official-cache tests passed independently. No dependency was added. Test totals include test registrations imported by the map integration fixture; they are not counts of distinct user scenarios.
+
+Remaining work: date axes, explicit crossing positions/display units, custom surface value scales, mixed 3D combinations, negative percentage stacks, stacked ToMax shapes, non-pie point styling and trend/error-line settings; missing or formula-only map values, ambiguous names and oversized geographic caches. Unsupported placeholders preserve evidence but do not complete those feature requests. Native Excel-generated end-to-end map and Linux corrected-version acceptance remain unverified.
+
+![Binary map on the canvas](binary-map-acceptance.jpg)
+![Special logarithmic 3D chart](special-3d-acceptance.jpg)
+
+## Original-file retest after 2e00c60 (2026-12-07)
+
+The Linux tester reported incorrect numbering, blocked space-separated lists and SVG slides, and offscreen worksheet controls. Windows in-app browser testing used the four matching SHA-256 originals, kept outside the public tree. Both list-tab.docx and list-space.docx showed 1 and 2 on canvas. pptx-svg.pptx showed a green rectangle and pptx-png.pptx retained its yellow inset. The SVG file stores SVG bytes under both PNG and SVG names. Static SVG validation still applies. Number materialization covers simple top-level decimal labels ending in a period. Other numbering styles were not verified.
+
+At 1440 x 900 with special-3d.xlsx, Browse worksheet ended at y=892 at scroll offsets 0 and 738 and could be activated from the first screen. This tests control placement, not the Linux environment or visibility of every worksheet object. Follow-up Windows acceptance in a fresh tab verified canvas status for both Word files, both presentations and the workbook on reopen. Undo changed only the newly imported card to Original retained. Redo restored Preview on canvas. The final App and card suites passed 107 tests. Linux retest pending.
+
 ## Update conditions
 
 Update this matrix and repeat affected screen checks when parser allowances, chart semantics, render bounds, worksheet controls or persistence behavior changes. Do not replace missing type support with a silent approximation.

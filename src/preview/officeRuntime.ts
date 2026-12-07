@@ -19,6 +19,31 @@ export function checkOfficeInWorker(buffer:ArrayBuffer,format:OfficeFormat,signa
   worker.postMessage({buffer:buffer.slice(0),format})
  })
 }
+// Snapshot clones lose CSS counter scope. Resolve simple decimal lists before pagination.
+export function materializeDecimalLists(content:HTMLElement,styles:HTMLElement){
+ const css=styles.textContent??''
+ const counters=new Map<string,number>()
+ for(const match of css.matchAll(/counter-reset:\s*([^;{}]+)/g)){
+  for(const item of match[1].matchAll(/(docx-num-\d+-0)\s+(-?\d+)/g))counters.set(item[1],Number(item[2]))
+ }
+ const suffixes=new Map<string,string>()
+ for(const rule of css.matchAll(/p\.(docx-num-\d+-0):before\s*\{([^{}]*)\}/g)){
+  const token=/content:\s*""counter\((docx-num-\d+-0), decimal\)"\.(\\9|\\a0)?"/.exec(rule[2])
+  if(token&&token[1]===rule[1])suffixes.set(rule[1],token[2]==='\\9'?'\t':token[2]?'\u00a0':'')
+ }
+ for(const p of content.querySelectorAll('p')){
+  const key=[...p.classList].find(k=>suffixes.has(k)&&counters.has(k))
+  if(!key)continue
+  const n=counters.get(key)!+1;counters.set(key,n)
+  const marker=p.ownerDocument.createElement('span')
+  marker.style.whiteSpace='pre';marker.style.tabSize='4'
+  marker.textContent=String(n)+'.'+suffixes.get(key)
+  p.prepend(marker);p.setAttribute('data-docx-decimal','')
+ }
+ const style=content.ownerDocument.createElement('style')
+ style.textContent='p[data-docx-decimal]::before{content:none!important}'
+ styles.append(style)
+}
 const localUrl=(value:string)=>/^(?:data:|blob:|#)/i.test(value)
 export function disableOfficeLinks(root:HTMLElement){
  for(const anchor of root.querySelectorAll('a')){
@@ -31,10 +56,10 @@ export function assertLocalOfficeDom(root:HTMLElement){
  const nodes=[root,...root.querySelectorAll<HTMLElement>('*')]
  if(nodes.length>30_000)throw new Error('office-size')
  const checkCss=(css:string)=>{
-  // docx-preview emits a CSS tab escape immediately before a closing quote
+  // docx-preview emits a CSS tab or nonbreaking-space escape immediately before a closing quote
   // in numbering content. Normalize only that escape for inspection; every
   // other escape remains rejected and URL/import checks still run.
-  css=css.replace(/\\9(?=")/g,'\t')
+  css=css.replace(/\\(?:9|a0)(?=")/g,'\t')
   if(/@import|\\/i.test(css))throw new Error('office-external-content')
   for(const match of css.matchAll(/url\(\s*(['"]?)(.*?)\1\s*\)/gi))if(!localUrl(match[2].trim()))throw new Error('office-external-content')
  }
@@ -87,6 +112,7 @@ export async function openOffice(blob:Blob,format:OfficeFormat,signal:AbortSigna
    const {renderAsync}=await import('docx-preview')
    const content=doc.createElement('div'),styles=doc.createElement('div');doc.body.append(styles,content)
    await bounded(renderAsync(buffer,content,styles,{inWrapper:false,useBase64URL:true,renderAltChunks:false,renderComments:false,renderChanges:false,ignoreLastRenderedPageBreak:false,breakPages:true}))
+   materializeDecimalLists(content,styles)
    await bounded(Promise.resolve(doc.fonts?.ready))
    await bounded(Promise.all([...content.querySelectorAll('img')].map(image=>typeof image.decode==='function'?image.decode():Promise.resolve())))
    const pages=paginateDocxSections([...doc.body.querySelectorAll<HTMLElement>('section.docx')]);count=pages.length

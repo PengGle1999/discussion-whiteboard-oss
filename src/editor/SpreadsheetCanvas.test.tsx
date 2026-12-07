@@ -58,3 +58,10 @@ it('shows embedded media at its anchor with accessible labels',()=>{
  expect(image.style.top).toBe('80px')
  expect(image.parentElement?.style.width).toBe('440px')
 })
+
+it('keeps controls inside the viewport when the canvas extends below it',()=>{
+ const target={id:'book',source:{version:1 as const,attachmentId:'file',sheet:0},left:0,top:950,width:700,height:200,angle:0,zoom:1,interactive:true}
+ render(<Workbook target={target} bounds={{top:180,left:0,width:1200,height:1500}} load={vi.fn()} change={vi.fn()}/>)
+ const controls=screen.getByRole('button',{name:'瀏覽工作表'}).parentElement!
+ expect(parseFloat(controls.style.top)+180).toBeLessThanOrEqual(window.innerHeight-8)
+})

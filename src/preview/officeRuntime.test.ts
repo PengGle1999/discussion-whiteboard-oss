@@ -109,3 +109,14 @@ it('renders SVG-only and SVG-with-PNG pictures in image context, waits for decod
   expect(revoked.length).toBeGreaterThan(0)
  }finally{Reflect.deleteProperty(HTMLImageElement.prototype,'decode')}
 },15000)
+
+it('preserves decimal starts and consecutive labels before snapshotting',async()=>{
+ const {materializeDecimalLists}=await import('./officeRuntime')
+ for(const sep of ['\\9','\\a0']){
+  const styles=document.createElement('div'),body=document.createElement('div')
+  styles.textContent='p.docx-num-5-0:before {content: ""counter(docx-num-5-0, decimal)".'+sep+'";} .docx {counter-reset: docx-num-5-0 3;}'
+  body.innerHTML='<p class="docx-num-5-0">A</p><p class="docx-num-5-0">B</p>'
+  materializeDecimalLists(body,styles)
+  expect([...body.querySelectorAll('span')].map(n=>n.textContent?.trim())).toEqual(['4.','5.'])
+ }
+})

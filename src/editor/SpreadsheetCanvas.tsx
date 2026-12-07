@@ -23,7 +23,7 @@ export const SpreadsheetGrid=memo(function SpreadsheetGrid({sheet,height,width=7
   </div>
  </div>
 })
-export function Workbook({target,load,change,refresh,bounds}:{bounds?:{width:number;height:number};target:Target;load:(id:string)=>Promise<Blob>;change:(id:string,sheet:number,view:SheetView)=>void;refresh?:(id:string,source:SpreadsheetSource)=>Promise<unknown>}){
+export function Workbook({target,load,change,refresh,bounds}:{bounds?:{width:number;height:number;left?:number;top?:number};target:Target;load:(id:string)=>Promise<Blob>;change:(id:string,sheet:number,view:SheetView)=>void;refresh?:(id:string,source:SpreadsheetSource)=>Promise<unknown>}){
  const { t } = useUiLanguage()
  const [refreshing,setRefreshing]=useState(false)
  const [book,setBook]=useState<WorkbookView|null>(null),[error,setError]=useState(''),[browsing,setBrowsing]=useState(false)
@@ -36,12 +36,16 @@ export function Workbook({target,load,change,refresh,bounds}:{bounds?:{width:num
   const node=controlsRef.current;if(!node)return
   const place=()=>{
    const size=node.getBoundingClientRect()
-   const position=placeDocumentControls(target.left+target.width/2-target.width*target.zoom/2,target.top+target.height/2+target.height*target.zoom/2+8,size.width,size.height,availableWidth,availableHeight,null)
-   node.style.left=`${position.left}px`;node.style.top=`${position.top}px`
+   const x=bounds?.left??0,y=bounds?.top??0
+   const dx=Math.max(0,-x),dy=Math.max(0,-y)
+   const position=placeDocumentControls(target.left+target.width/2-target.width*target.zoom/2-dx,target.top+target.height/2+target.height*target.zoom/2+8-dy,size.width,size.height,Math.min(availableWidth,window.innerWidth-x)-dx,Math.min(availableHeight,window.innerHeight-y)-dy,null)
+   node.style.left=`${position.left+dx}px`;node.style.top=`${position.top+dy}px`
   }
   place();const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(place)
-  observer?.observe(node);return()=>observer?.disconnect()
- },[target.left,target.top,target.width,target.height,target.zoom,availableWidth,availableHeight,browsing])
+  observer?.observe(node)
+  window.addEventListener('resize',place)
+  return()=>{observer?.disconnect();window.removeEventListener('resize',place)}
+ },[target.left,target.top,target.width,target.height,target.zoom,availableWidth,availableHeight,browsing,bounds?.left,bounds?.top])
  const controls=<div ref={controlsRef} style={{position:'absolute',display:'flex',alignItems:'flex-start',gap:4,flexWrap:'wrap',maxWidth:Math.max(1,availableWidth-16),maxHeight:Math.max(1,availableHeight-16),overflow:'auto',pointerEvents:'auto'}} onPointerDown={e=>{e.preventDefault();e.stopPropagation()}}><button disabled={!target.interactive} onClick={()=>setBrowsing(value=>!value)}>{browsing?'結束瀏覽':'瀏覽工作表'}</button>{refresh&&<button disabled={!target.interactive||refreshing} onClick={()=>{setRefreshing(true);setError('');void refresh(target.id,target.source).catch(()=>setError('無法更新預覽，請重新選取工作簿後再試。')).finally(()=>setRefreshing(false))}}>{refreshing?'更新中…':'更新完整預覽'}</button>}{!browsing&&error&&<span role="alert">{t(error)}</span>}{book?.sheets[target.source.sheet]?.warnings?.length ? <details style={{maxWidth:420,background:'white',padding:4}}><summary>{t('部分內容未呈現')}</summary><ul>{book.sheets[target.source.sheet].warnings!.map((warning,index)=><li key={index}>{t(warning)}</li>)}</ul></details>:null}</div>
  if(!browsing)return controls
  const sheet=book?.sheets[target.source.sheet]
@@ -66,12 +70,12 @@ export function SpreadsheetCanvas({root,api,load,mutate,disabled}:{root:RefObjec
    if(p.x+e.width*state.zoom.value/2<bounds.left||p.y+e.height*state.zoom.value/2<bounds.top||p.x-e.width*state.zoom.value/2>bounds.right||p.y-e.height*state.zoom.value/2>bounds.bottom)return []
    return [{id:e.id,source,left:p.x-bounds.left-e.width/2,top:p.y-bounds.top-e.height/2,width:e.width,height:e.height,angle:e.angle,zoom:state.zoom.value,interactive:!!state.selectedElementIds[e.id]&&!disabled&&!e.locked&&!state.viewModeEnabled&&state.activeTool.type==='selection'}]
   });setTargets(old=>JSON.stringify(old)===JSON.stringify(next)?old:next)
- };refresh();node?.addEventListener('whiteboard-pdf-scene',refresh);window.addEventListener('resize',refresh);return()=>{node?.removeEventListener('whiteboard-pdf-scene',refresh);window.removeEventListener('resize',refresh)}},[root,api,disabled])
+ };refresh();node?.addEventListener('whiteboard-pdf-scene',refresh);window.addEventListener('resize',refresh);window.addEventListener('scroll',refresh,true);return()=>{window.removeEventListener('scroll',refresh,true);node?.removeEventListener('whiteboard-pdf-scene',refresh);window.removeEventListener('resize',refresh)}},[root,api,disabled])
  const change=(id:string,sheet:number,view:SheetView)=>{void mutate(async()=>{if(!api.current||disabled)return;selectSpreadsheetSheet(api.current,id,sheet,view)}).catch(()=>setError('工作簿已變更，請重新選取。'))}
  const refresh=async(id:string,source:SpreadsheetSource)=>{
   const {openSpreadsheet}=await import('../preview/spreadsheetRuntime'),book=await openSpreadsheet(await load(source.attachmentId),new AbortController().signal)
   if(!book.sheets[source.sheet])throw new Error('spreadsheet-object-changed')
   return mutate(async()=>{if(!api.current||disabled)throw new Error('editor-busy');selectSpreadsheetSheet(api.current,id,source.sheet,book.sheets[source.sheet],source)})
  }
- return createPortal(<div className="spreadsheet-clip" style={{position:'fixed',...clip,pointerEvents:'none',overflow:'hidden',zIndex:17}}>{targets.map(target=><Workbook key={target.id} target={target} bounds={{width:clip.width,height:clip.height}} load={load} change={change} refresh={refresh}/>)}{error&&<span role="alert">{t(error)}</span>}</div>,document.body)
+ return createPortal(<div className="spreadsheet-clip" style={{position:'fixed',...clip,pointerEvents:'none',overflow:'hidden',zIndex:17}}>{targets.map(target=><Workbook key={target.id} target={target} bounds={clip} load={load} change={change} refresh={refresh}/>)}{error&&<span role="alert">{t(error)}</span>}</div>,document.body)
 }

@@ -11,6 +11,7 @@ const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
  * signed deltas in 1e-5 degrees. Never evaluate a formula or fetch geometry. */
 export function decodeMapRing(encoded:string,count:number):Point[]{
  if(!Number.isInteger(count)||count<1||count>maxPoints||encoded.length>maxPoints*11)throw Error('spreadsheet-map-limit')
+ encoded=encoded.replace(/^1,/,'')
  const points:Point[]=[];let z=0,factor=1,digits=0,lat=0,lon=0
  for(const c of encoded){
   const v=alphabet.indexOf(c);if(v<0||++digits>11)throw Error('地圖邊界編碼無效')
@@ -44,11 +45,14 @@ export function parseMap(root:XmlNode):MapView{
  const s=series[0],caches=descendants(s,'geoCache');if(caches.length!==1)throw Error('地圖圖表未包含地理快取，無法離線解析區域邊界')
  const clear=child(caches[0],'clear');if(!clear||child(caches[0],'binary'))throw Error('地圖圖表已有內嵌地理快取，但二進位編碼尚未支援')
  const data=descendants(root,'data').filter(d=>d.attrs.id===child(s,'dataId')?.attrs.val);if(data.length!==1)throw Error('地圖缺少唯一資料來源')
- const ids=dimension(data[0],'strDim','entityId'),labels=dimension(data[0],'strDim','cat'),raw=dimension(data[0],'numDim','val')
- if(ids.length!==labels.length||ids.length!==raw.length||new Set(ids).size!==ids.length)throw Error('地圖區域識別碼與數值對應不完整或重複')
- const values=raw.map(Number);if(values.some(v=>!Number.isFinite(v)||Math.abs(v)>1e100))throw Error('地圖數值無效')
  const results=child(clear,'geoDataEntityQueryResults')
  const entities=(results?children(results,'geoDataEntityQueryResult'):[]).flatMap(n=>children(n,'geoData'))
+ const labels=dimension(data[0],'strDim','cat'),hasIds=children(data[0],'strDim').some(n=>n.attrs.type==='entityId')
+ const ids=hasIds?dimension(data[0],'strDim','entityId'):labels.map(label=>{const matches=entities.filter(n=>n.attrs.entityName===label);if(matches.length!==1||!matches[0].attrs.entityId)throw Error('地圖名稱缺少唯一檔內區域對應');return matches[0].attrs.entityId})
+ const numberDims=children(data[0],'numDim').filter(n=>['val','colorVal'].includes(n.attrs.type));if(numberDims.length!==1)throw Error('地圖缺少唯一數值快取')
+ const raw=dimension(data[0],'numDim',numberDims[0].attrs.type)
+ if(ids.length!==labels.length||ids.length!==raw.length||new Set(ids).size!==ids.length)throw Error('地圖區域識別碼與數值對應不完整或重複')
+ const values=raw.map(Number);if(values.some(v=>!Number.isFinite(v)||Math.abs(v)>1e100))throw Error('地圖數值無效')
  let total=0,reference:number|undefined
  const regions=ids.map((entityId,i)=>{
   const matches=entities.filter(n=>n.attrs.entityId===entityId);if(matches.length!==1)throw Error('地圖區域缺少唯一內嵌邊界')

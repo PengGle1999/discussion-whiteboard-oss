@@ -2,7 +2,7 @@ import JSZip from 'jszip'
 import {parseChart3d,render3d,type Chart3dView} from './spreadsheetChart3d'
 import {child,children,content,descendants,parseXml,type XmlNode} from './spreadsheetXml'
 import {chartSvg,parseChart,type ChartView} from './spreadsheetChart'
-import {chartExSvg,parseChartEx,type ChartExView} from './spreadsheetChartEx'
+import {chartExSvg,parseChartExAsync,type ChartExView} from './spreadsheetChartEx'
 export type SheetMedia={kind:'image'|'chart';x:number;y:number;width:number;height:number;dataUrl:string;title?:string}
 type SheetTarget={name:string;rows:number[];columns:number[];media?:SheetMedia[];warnings?:string[]}
 function resolve(base:string,target:string){
@@ -71,7 +71,7 @@ export async function attachSpreadsheetMedia(buffer:ArrayBuffer,sheets:SheetTarg
      const rootTag=chartXml.replace(/<!--[\s\S]*?-->|<\?[\s\S]*?\?>/g,'').trim().match(/^<([^\s/>]+)/)?.[1]??''
      const rootNamespace=rootTag.includes(':')?`xmlns:${rootTag.split(':')[0]}`:'xmlns'
      const chartEx=chartRoot?.name==='chartSpace'&&chartRoot.attrs[rootNamespace]==='http://schemas.microsoft.com/office/drawing/2014/chartex'
-     const model=chartEx?parseChartEx(chartXml):(parseChart3d(chartXml)??parseChart(chartXml));sheet.warnings.push(...model.warnings)
+     const model=chartEx?await parseChartExAsync(chartXml):(parseChart3d(chartXml)??parseChart(chartXml));sheet.warnings.push(...model.warnings)
      sheet.media.push({kind:'chart',...p,width,height,title:model.title||title||'圖表',dataUrl:generatedChart(model,width,height)})
     }else {const warning='未支援的繪圖物件（圖形或新版圖表）';sheet.warnings.push(warning);sheet.media.push({kind:'chart',...p,width,height,title:title||warning,dataUrl:generatedChart({title:title||warning,groups:[],warnings:[warning]},width,height)})}
    }

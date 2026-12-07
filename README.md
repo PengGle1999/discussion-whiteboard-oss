@@ -66,4 +66,4 @@ Office 排版為近似呈現，Excel 使用已保存公式結果，不含 OCR。
 英文介面進度：工作版本已補白板清單、設定組與存檔操作；詳見 [語言範圍](docs/localization.md) 與 [中英操作指南](docs/user-guide.md)。此批尚未包含在 v0.1.1。
 
 
-未發布候選已補 PPT 靜態 SVG、Excel 圖片、傳統／新版圖表、雙軸及有界 3D／曲面預覽；地圖可離線讀取含明文邊界與區域識別碼的快取。二進位地圖快取與部分特殊配置仍未支援，詳見[支援與實際畫面驗收](docs/testing/media-preview-validation.md)。
+未發布候選已補 PPT 靜態 SVG、Excel 圖片、傳統／新版圖表、雙軸及有界 3D／曲面預覽；地圖可離線讀取明文或有界 raw-DEFLATE 二進位邊界快取，支援區域識別碼或快取內精確名稱對應；另補分離圓餅與反向／對數／指定範圍 3D 軸。部分特殊配置及缺少保存資料的地圖仍未支援，詳見[支援與實際畫面驗收](docs/testing/media-preview-validation.md)。

@@ -1,0 +1,19 @@
+{
+  "source": "openpyxl public API for special-3d; schema-based fictional map with Python raw DEFLATE sync flush",
+  "sheets": [
+    "exploded_pie",
+    "reversed_bounded_bars",
+    "logarithmic_line",
+    "reversed_categories"
+  ],
+  "expected_values": [
+    1,
+    10,
+    100,
+    40
+  ],
+  "files": {
+    "special-3d.xlsx": "b661af51601c3149d0867eff5e6b0b7dc6361815d45b98fdcbc0875e113fc4dd",
+    "binary-map.xlsx": "a8b9650aa80df1364d80ebdb5b1181b4bd5c46e30c13ce65187b946bffb9086a"
+  }
+}

@@ -66,3 +66,9 @@ it('keeps the combined image pixel budget for SVG packages',async()=>{
  const images=Object.fromEntries(Array.from({length:9},(_,i)=>[`ppt/media/vector${i}.svg`,'<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2000"><rect width="10" height="10"/></svg>']))
  await expect(validateOfficePackage(await fixture('pptx',images),'pptx')).rejects.toThrow('office-size')
 })
+
+it('validates SVG fallback bytes even under a PNG name',async()=>{
+ const image=(body:string)=>fixture('pptx',{'ppt/media/fallback.png':'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="95">'+body+'</svg>'})
+ await expect(validateOfficePackage(await image('<rect width="200" height="95"/>'),'pptx')).resolves.toBeUndefined()
+ await expect(validateOfficePackage(await image('<script/>'),'pptx')).rejects.toThrow()
+})

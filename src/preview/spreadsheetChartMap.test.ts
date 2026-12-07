@@ -35,3 +35,5 @@ describe('offline map cache',()=>{
   expect(parseMap(parseXml(xml)).regions[1].rings[0].map(p=>p[1])).toEqual([0,180,180,0,0])
  })
 })
+
+it('accepts the observed single-ring prefix and explicit cached entity names',()=>{const xml=mapFixture().replace(/pcaRings="/g,'pcaRings="1,').replace(/<cx:strDim type="entityId">[\s\S]*?<\/cx:strDim>/,'').replace('entityId="w"','entityId="w" entityName="West"').replace('entityId="e"','entityId="e" entityName="East"').replace('type="val"','type="colorVal"');expect(parseMap(parseXml(xml)).regions.map(r=>r.entityId)).toEqual(['w','e'])})

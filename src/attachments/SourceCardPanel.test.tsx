@@ -473,3 +473,14 @@ describe('SourceCardPanel', () => {
     await waitFor(() => expect(onExpand).toHaveBeenCalledWith('source-collapsed'))
   })
 })
+
+it('distinguishes a canvas preview from a missing original and a removed canvas object',()=>{
+ const props={onImport:vi.fn(),onDownload:vi.fn(),...previewCallbacks()}
+ const item={card:unavailableCard(),fileName:'book.xlsx',size:3,preview:null,unavailable:false,onCanvas:true}
+ const view=render(<SourceCardPanel {...props} cards={[item]}/>)
+ expect(screen.getByText('已在畫布顯示')).toBeInTheDocument()
+ view.rerender(<SourceCardPanel {...props} cards={[{...item,unavailable:true}]}/>)
+ expect(screen.getByText('attachment-missing')).toBeInTheDocument()
+ view.rerender(<SourceCardPanel {...props} cards={[{...item,onCanvas:false}]}/>)
+ expect(screen.getByText('原檔已保留')).toBeInTheDocument()
+})

@@ -8,7 +8,16 @@ const xml=(text:string)=>{const doc=new DOMParser().parseFromString(text,'applic
 export async function preparePptxFallback(buffer:ArrayBuffer):Promise<ArrayBuffer>{
  const zip=await JSZip.loadAsync(buffer)
  const wdp=new Set(Object.keys(zip.files).filter(name=>/^ppt\/media\/[^/]+\.wdp$/i.test(name)))
- if(!wdp.size)return buffer
+ // Some writers put identical SVG bytes in the PNG fallback. Use the validated SVG part.
+ const aliases=new Map<string,string>()
+ for(const path of Object.keys(zip.files).filter(n=>/^ppt\/media\/[^/]+\.png$/i.test(n))){
+  const bytes=await zip.file(path)!.async('uint8array')
+  if(new TextDecoder().decode(bytes.subarray(0,5))!=='<svg ')continue
+  const svg=path+'.svg'
+  if(zip.files[svg])unsupported()
+  zip.file(svg,bytes);aliases.set(path,svg)
+ }
+ if(!wdp.size&&!aliases.size)return buffer
  for(const name of Object.keys(zip.files).filter(name=>name.endsWith('.rels'))){
   const relDoc=xml(await zip.file(name)!.async('string'))
   const source=name.replace('/_rels/','/').replace(/\.rels$/,'')
@@ -22,6 +31,13 @@ export async function preparePptxFallback(buffer:ArrayBuffer):Promise<ArrayBuffe
    const url=new URL(target,'https://preview.invalid/'+source)
    return url.origin==='https://preview.invalid'?decodeURIComponent(url.pathname.slice(1)):''
   }
+  let changed=false
+  for(const rel of targets.values()){
+   if(!aliases.has(resolve(rel)))continue
+   if(rel.getAttribute('Type')!==relNs+'/image')unsupported()
+   rel.setAttribute('Target',rel.getAttribute('Target')!+'.svg');changed=true
+  }
+  if(changed)zip.file(name,new XMLSerializer().serializeToString(relDoc))
   const affected=[...targets].filter(([,rel])=>wdp.has(resolve(rel)))
   if(!affected.length)continue
   const part=zip.file(source);if(!part)unsupported()

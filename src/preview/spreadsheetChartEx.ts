@@ -1,5 +1,6 @@
 import {child,children,content,descendants,parseXml,type XmlNode} from './spreadsheetXml'
 import {parseMap,renderMap,type MapView} from './spreadsheetChartMap'
+import {decodeMapBinary} from './spreadsheetMapBinary'
 type HierarchyNode={label:string;value:number;children:HierarchyNode[]}
 type Box={label:string;q1:number;median:number;q3:number;low:number;high:number;outliers:number[]}
 export type ChartExView={title:string;kind:string;values:number[];labels:string[];levels:string[][];tree:HierarchyNode;bars:{start:number;end:number}[];boxes:Box[];warnings:string[];map?:MapView}
@@ -11,8 +12,16 @@ function level(n:XmlNode):(string|null)[]{
  for(const p of children(n,'pt')){const i=Number(p.attrs.idx);if(!Number.isInteger(i)||i<0||i>=count||values[i]!==null)throw new Error('office-format');values[i]=content(p)}return values
 }
 /** ChartEx caches differ from classic c:numCache. Never evaluate f references. */
-export function parseChartEx(xml:string):ChartExView{
- const root=parseXml(xml),title=descendants(root,'title')[0]
+export async function parseChartExAsync(xml:string):Promise<ChartExView>{
+ const root=parseXml(xml),series=descendants(root,'series').filter(s=>s.attrs.layoutId==='regionMap'&&!['1','true'].includes(s.attrs.hidden))
+ if(series.length===1){const caches=descendants(series[0],'geoCache');if(caches.length===1&&!child(caches[0],'clear')){
+  const binary=children(caches[0],'binary');if(binary.length===1){try{const clear=await decodeMapBinary(content(binary[0]));caches[0].children=[clear]}
+   catch(error){if(error instanceof Error&&error.message==='spreadsheet-map-limit')throw error;const model=parseChartEx('',root);model.warnings=['地圖二進位快取無法解壓或格式不支援；未載入外部地圖'];return model}}
+ }}
+ return parseChartEx('',root)
+}
+export function parseChartEx(xml:string,preparedRoot?:XmlNode):ChartExView{
+ const root=preparedRoot??parseXml(xml),title=descendants(root,'title')[0]
  const model:ChartExView={title:title?descendants(title,'t').map(content).join(''):'',kind:'',values:[],labels:[],levels:[],tree:{label:'',value:0,children:[]},bars:[],boxes:[],warnings:[]}
  const fail=(message:string)=>{model.warnings.push(message);return model}
  const series=descendants(root,'series'),pareto=series.length===2&&series[0].attrs.layoutId==='clusteredColumn'&&series[1].attrs.layoutId==='paretoLine'&&series[1].attrs.ownerIdx==='0'&&!child(series[1],'dataId')

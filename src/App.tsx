@@ -6,7 +6,7 @@ import {pdfError} from './preview/pdfLimits'
 import {officePreviewAdapter} from './preview/officePreviewAdapter'
 import {documentFormat} from './preview/documentFormat'
 import {pdfPreviewAdapter} from './preview/pdfPreviewAdapter'
-import {pdfPageDataUrl,insertPdfPage} from './editor/insertPdfPage'
+import {pdfPageDataUrl,insertPdfPage,documentSource} from './editor/insertPdfPage'
 import { createMeetingModifyRuntime } from './meeting/meetingModifyRuntime'
 import { LAYOUT_KEY, readLayout, type Layout } from './editor/layoutPreferences'
 import { EditorToolbar } from './editor/EditorToolbar'
@@ -14,7 +14,7 @@ import { TableCanvas } from './editor/TableCanvas'
 import { PdfCanvasControls } from './editor/PdfCanvasControls'
 import {DocumentAnchorControls} from './editor/DocumentAnchorControls'
 import {SpreadsheetCanvas} from './editor/SpreadsheetCanvas'
-import {insertSpreadsheet} from './editor/spreadsheetElement'
+import {insertSpreadsheet,spreadsheetSource} from './editor/spreadsheetElement'
 import {isSpreadsheet} from './preview/spreadsheetFormat'
 import {spreadsheetImportError} from './preview/spreadsheetError'
 import { tableFilesForSnapshot } from './editor/tableFiles'
@@ -458,6 +458,17 @@ type AppInstanceProps = {
   generationId?: string
 }
 
+function canvasSources(elements:readonly unknown[]){
+  const ids=new Set<string>()
+  for(const item of elements){
+    const element=item as {type?:string;isDeleted?:boolean;customData?:Record<string,unknown>}
+    if(element?.type!=='image'||element.isDeleted)continue
+    const id=(documentSource(element)??spreadsheetSource(element))?.attachmentId
+    if(typeof id==='string')ids.add(id)
+  }
+  return ids
+}
+
 function AppInstance({
   storage, repository, workspaceRepository, recovery, diagnosticsEnabled,
   persistBoard: persistBoardOverride, checkpointClient, generationRepository, reload,
@@ -583,6 +594,7 @@ function AppInstance({
     appState: recovery.body.scene.appState as unknown,
     files: recovery.body.scene.files as unknown,
   })
+  const [canvasIds,setCanvasIds]=useState(()=>canvasSources(scene.current.elements))
   const initialMeetingState = useMemo<MeetingConnectionState>(() => meetingAdapter?.getState() ?? {
     connection: 'disconnected', permission: 'none',
   }, [meetingAdapter])
@@ -1142,6 +1154,10 @@ function AppInstance({
       const dragging = Boolean(appState.selectedElementsAreBeingDragged)
       const released = wasDraggingScene.current && !dragging
       wasDraggingScene.current = dragging
+      if(!dragging && (change==='content'||released)){
+        const next=canvasSources(elements)
+        setCanvasIds(old=>old.size===next.size&&[...next].every(id=>old.has(id))?old:next)
+      }
       // Reuse bounded deferred capture while moving; release captures the exact
       // final scene even if only the interaction flag changed on that frame.
       if (dragging && change === 'content') autosave.markViewportChange(() => createDraft(store.getBoard()))
@@ -1785,6 +1801,7 @@ function AppInstance({
     const metadata = board.attachments.find((item) => item.id === card.attachmentId)
     return {
       card,
+      onCanvas: canvasIds.has(card.attachmentId),
       fileName: metadata?.fileName ?? '遺失附件 metadata',
       size: metadata?.size ?? 0,
       preview: previews[card.id]?.preview ?? null,

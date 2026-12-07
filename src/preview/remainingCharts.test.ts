@@ -20,6 +20,8 @@ describe('remaining chart workbook packages',()=>{
   const svg=decodeURIComponent(book.sheets[0].media![0].dataUrl)
   expect(svg).toContain('data-entity="west" data-value="10"')
   expect(svg).toContain('data-entity="east" data-value="30"')
-  expect(book.sheets[1].warnings!.join(' ')).toContain('二進位編碼尚未支援')
+  expect(book.sheets[1].warnings!.join(' ')).toContain('二進位快取無法解壓')
  })
 })
+
+it('imports binary maps and independently written special 3D configurations',async()=>{for(const name of ['special-3d.xlsx','binary-map.xlsx']){const book=await parseSpreadsheet(load(name));for(const sheet of book.sheets.filter(s=>s.name!=='map_binary_unsupported'))expect(decodeURIComponent(sheet.media![0].dataUrl),sheet.name).not.toMatch(/NaN|Infinity|無法預覽|未支援/)}})

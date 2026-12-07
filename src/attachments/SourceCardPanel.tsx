@@ -12,6 +12,7 @@ type CardView = {
   fileName: string
   size: number
   preview: PreviewResult | null
+  onCanvas?: boolean
   unavailable: boolean
 }
 
@@ -66,7 +67,7 @@ export function SourceCardPanel({
   onInsertPdfPage,
   onRemove,
 }: Props) {
-  const {t} = useUiLanguage()
+  const {t,language} = useUiLanguage()
   const [error, setError] = useState<string | null>(null)
   const operationToken = useRef(0)
   const restoredPdfRequests = useRef(new Set<string>())
@@ -143,7 +144,7 @@ export function SourceCardPanel({
       </label>
       {error && <p role="alert">{error}</p>}
       <ol className="source-card-list">
-        {cards.map(({ card, fileName, size, preview, unavailable }) => {
+        {cards.map(({ card, fileName, size, preview, unavailable, onCanvas }) => {
           const displayFileName = safeDisplayFileName(fileName)
           return (
             <li key={card.id} className="source-card" data-source-card-id={card.id}>
@@ -155,6 +156,9 @@ export function SourceCardPanel({
               }}>移除來源卡</button>}
               <span>{unavailable
                 ? 'attachment-missing'
+                : onCanvas ? (language==='en'?'Preview on canvas':'已在畫布顯示')
+                : card.preview.status === 'unavailable' && /\.(pdf|docx|pptx|xlsx)$/i.test(fileName)
+                  ? (language==='en'?'Original retained':'原檔已保留')
                 : card.preview.status === 'unavailable' ? '無可用預覽' : card.preview.status}</span>
               {!unavailable && card.preview.errorCode === 'preview-input-too-large' && <small>預覽限 5 MiB；原檔仍保留，可下載使用。</small>}
               {/\.(doc|ppt|docm|pptm)$/i.test(fileName) && <small>此格式暫不支援預覽；請另存為 DOCX／PPTX，原檔仍保留。</small>}
