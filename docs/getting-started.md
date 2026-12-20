@@ -2,14 +2,13 @@
 
 ## 狀態 / Status
 
-目前為本機預發布版本。2026-11-21 已在同一台 Windows 的全新隔離目錄完成乾淨安裝、建置與回歸；尚未驗證全新電腦或 Linux/macOS。
-Local pre-release. Clean installation, build and regression passed in a fresh isolated directory on the existing Windows machine on 2026-11-21. A fresh machine and Linux/macOS remain untested.
+從 [GitHub Releases](https://github.com/PengGle1999/discussion-whiteboard-oss/releases/latest) 下載 Source code (zip)。升級前請先閱讀[更新與備份說明](releases.md)。
+Download Source code (zip) from the latest stable release. Read the [backup and upgrade instructions](releases.md) before upgrading.
 
 ## 前置需求 / Prerequisites
 
 - 支援內建 `node:sqlite` 的 Node.js；既有驗證使用 24.19.0。 / Node.js with built-in `node:sqlite`; local validation used 24.19.0.
 - npm、現代瀏覽器；建置需保留 lockfile 與指定的 vendor 套件。 / npm, a modern browser, the lockfile and the pinned vendored package.
-- 正式公開倉庫網址待建立；不要從示範文字猜測下載位置。 / The public repository URL is not assigned yet.
 
 ## 從原始碼建置 / Build from source
 

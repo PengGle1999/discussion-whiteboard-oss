@@ -139,8 +139,8 @@
     },
     {
       "path": "docs/getting-started.md",
-      "sha256": "39c37088272b2223843b5780e40198a384a8d029eb30e20f56a9bdf66b62e403",
-      "bytes": 5172
+      "sha256": "55346e36a08a6dd16513e2d4c9a3e6aaee27a9630dcbdc091adf9deed65f0a0b",
+      "bytes": 4991
     },
     {
       "path": "docs/images/advanced-chart-dual-axis.jpg",
@@ -239,8 +239,8 @@
     },
     {
       "path": "docs/releases.md",
-      "sha256": "20ed41a969c2b50243f10018de54d3c07943baf5b2aa53f8978f9a41254dbccb",
-      "bytes": 3305
+      "sha256": "bc68ac52b42143912354ae6cfe2a83066428df14d43c0f9b2e583c5ad3bae509",
+      "bytes": 5008
     },
     {
       "path": "docs/releasing.md",
@@ -359,12 +359,12 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "f09157f8f1f5aa019e5ce2bdcce2b54d9ef5648006f100b4c99fa8b1f5f526a7",
+      "sha256": "2a07d64fc8c22e6bdbea5d707a4dcaef3b5d9d813b0425fd4e46b5d4ccdc8f01",
       "bytes": 338321
     },
     {
       "path": "package.json",
-      "sha256": "e4bae5772de6946ad7954739b56892e739331679ee5f313fd7f61dc903084fe9",
+      "sha256": "b61b6bf827ab440706b49e027de58aee156f163f4f8f48f487e5032d89e8deb3",
       "bytes": 1627
     },
     {

@@ -1,5 +1,26 @@
 # Release notes / 版本說明
 
+## v0.1.2
+
+### 文件預覽與儲存
+
+- 修正 Word 清單編號與部分文件被誤判為外部資源的問題，改善 PowerPoint 內嵌 SVG 和圖片相容性。
+- Excel 新增圖片、離線地圖、曲面、雙軸組合、年月刻度、趨勢線與自訂誤差線預覽。修正等高線色帶範圍，瀏覽時自動將工作表移入可視區。
+- 改善附件卡預覽狀態、儲存順序與英文介面。預覽依賴檔內快取，部分圖表簡化呈現，未支援的內容可能只保留原檔。
+- Windows 已檢視合成樣本。Linux 在提交 85e0087 通過 22 張工作表的切換、儲存、重開及三份原檔雜湊比對。
+
+### Document previews and saving
+
+- Fixed Word list numbering and false external-resource warnings. Improved embedded SVG and image handling in PowerPoint.
+- Added Excel images, offline maps, surfaces, dual-axis combinations, calendar ticks, trendlines and custom error bars. Corrected contour ranges and brought worksheets into view when browsing.
+- Improved attachment status, save ordering and English UI coverage. Previews rely on cached data. Some charts are simplified and unsupported files may only be available as downloads.
+- Windows checks covered synthetic samples. Independent Linux testing on commit 85e0087 verified switching, saving and reopening 22 sheets and matching hashes for three original workbooks.
+
+### 升級與回復 / Upgrade and rollback
+
+請下載下方 Source code (zip)，依更新說明備份並保留舊版。程式只通知更新，需手動安裝。
+Download Source code (zip) below. Keep the previous version and a backup as described in the update instructions. Update notifications require manual installation.
+
 ## v0.1.1
 
 Release v0.1.1 — 2026-12-01 / 正式版本 v0.1.1
