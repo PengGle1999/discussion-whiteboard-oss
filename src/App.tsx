@@ -20,7 +20,6 @@ import {spreadsheetImportError} from './preview/spreadsheetError'
 import { tableFilesForSnapshot } from './editor/tableFiles'
 import { EditorHelp } from './editor/EditorHelp'
 import { FontControlLabels } from './editor/FontControlLabels'
-import { CollaborationPermissionInfo } from './meeting/CollaborationPermissionInfo'
 import { MouseWheelBehavior } from './editor/MousePreferences'
 import { CtrlSelection } from './editor/CtrlSelection'
 import { HandPan } from './editor/HandPan'
@@ -30,7 +29,8 @@ import { createUndoRecorder } from './meeting/meetingUndoRecorder'
 import { MeetingUndoPanel } from './meeting/MeetingUndoPanel'
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentProps } from 'react'
 import { Excalidraw, MainMenu, getCommonBounds, CaptureUpdateAction } from '@excalidraw/excalidraw'
-import { SharedFileMenuContext } from './shared/SharedFileMenu'
+import { Glyph, KeyPoints, Objects, rail, type Dock } from './WorkspacePanels'
+import { SharedBoardNameContext, SharedFileMenuContext } from './shared/SharedFileMenu'
 import { SourceCardPanel } from './attachments/SourceCardPanel'
 import type { AttachmentRepository } from './attachments/attachmentRepository'
 import { IndexedDbAttachmentRepository } from './attachments/indexedDbAttachmentRepository'
@@ -87,6 +87,7 @@ import { createMeetingAddRuntime } from './meeting/meetingAddRuntime'
 import { createMeetingReadHost, type MeetingConnectionAdapter, type MeetingConnectionState } from './meeting/meetingReadHost'
 import { meetingEntryErrorMessage, type MeetingBrowserClient } from './meeting/meetingClient'
 import './styles.css'
+import './workspace.css'
 import '@excalidraw/excalidraw/index.css'
 
 const kindLabels: Record<KeyPointKind, string> = {
@@ -494,6 +495,10 @@ function AppInstance({
               <MainMenu.DefaultItems.ChangeCanvasBackground />
             </MainMenu>), [sharedFileMenu])
   type ReadyPreview = Extract<RegistryResult, { status: 'ready' }>
+  const [dock, setDock] = useState<Dock>(
+    meetingAdapterOverride || meetingClientOverride || meetingClientFactory ? 'ai' : 'notes')
+  const boardName = useContext(SharedBoardNameContext)
+  const [historySlot, setHistorySlot] = useState<HTMLDivElement | null>(null)
   const layoutRoot = useRef<HTMLElement>(null)
   const documentImports=useRef(new Set<AbortController>())
   const canvasImportBusy = useRef(false)
@@ -501,9 +506,17 @@ function AppInstance({
   const [canvasImportError, setCanvasImportError] = useState<string | null>(null)
   const {language:canvasLanguage,setLanguage:setCanvasLanguage,t}=useUiLanguage()
   const [layout, setLayout] = useState<Layout>(() => {
-    try { return readLayout(preferenceStorage) } catch { return { collapsed: false, position: null, pinned: true } }
+    try {
+      const initial = readLayout(preferenceStorage)
+      if (dock === 'ai') initial.collapsed = false
+      else if (window.matchMedia?.('(max-width: 620px)')?.matches) initial.collapsed = true
+      return initial
+    } catch { return { collapsed: false, position: null, pinned: true } }
   })
+  // A phone or meeting launch can override presentation without changing the desktop preference.
+  const initialLayout = useRef(layout)
   useEffect(() => {
+    if (layout === initialLayout.current || window.matchMedia?.('(max-width: 620px)')?.matches) return
     try { preferenceStorage.setItem(LAYOUT_KEY, JSON.stringify(layout)) } catch { /* Layout remains usable without storage. */ }
   }, [layout])
   const active = useRef(true)
@@ -1130,6 +1143,8 @@ function AppInstance({
 
   const classifySceneChange = useRef(createSceneChangeClassifier())
   const wasDraggingScene = useRef(false)
+  const viewportTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(viewportTimer.current), [])
   const handleSceneChange = useCallback<NonNullable<ComponentProps<typeof Excalidraw>['onChange']>>(
     (elements, appState, files) => {
       if (mutationGate.isFrozen()) return
@@ -1154,7 +1169,15 @@ function AppInstance({
       const dragging = Boolean(appState.selectedElementsAreBeingDragged)
       const released = wasDraggingScene.current && !dragging
       wasDraggingScene.current = dragging
+      if (change === 'viewport' && layoutRoot.current?.querySelector('.object-list')) {
+        clearTimeout(viewportTimer.current)
+        viewportTimer.current = setTimeout(() =>
+          layoutRoot.current?.dispatchEvent(new Event('whiteboard-view-settled')), 140)
+      }
       if(!dragging && (change==='content'||released)){
+        layoutRoot.current?.toggleAttribute('data-empty-canvas',
+          appState.viewBackgroundColor === '#ffffff' && !appState.gridModeEnabled && !elements.some(item => !item.isDeleted))
+        layoutRoot.current?.dispatchEvent(new Event('whiteboard-objects-changed'))
         const next=canvasSources(elements)
         setCanvasIds(old=>old.size===next.size&&[...next].every(id=>old.has(id))?old:next)
       }
@@ -1519,6 +1542,10 @@ function AppInstance({
       if (!target) return
       const result = await expandSourceCard(sourceCardId!)
       if (!isStillCurrent()) return
+      setDock('files')
+      setLayout(value => ({ ...value, collapsed: false }))
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+      if (!isStillCurrent()) return
       target.scrollIntoView({ block: 'nearest' })
       if (anchor.kind === 'image-region') return
       if (!result || result.status !== 'ready' || result.preview.kind !== 'text' || anchor.endUtf16 > result.preview.text.length) return
@@ -1776,11 +1803,35 @@ function AppInstance({
     }
   })
 
-  const addCard = (kind: KeyPointKind) => runBoardMutation(async () => {
+  const updateCard = async (id: string, text: string) => {
+    try {
+      return await runBoardMutation(async () => {
+        const rollback = store.editKeyPoint(id,text)
+        try {
+          const next = store.getBoard()
+          await persistBoard(next)
+          setBoard(next)
+          setError(null)
+          return true
+        } catch {
+          rollback()
+          await reconcileRollback()
+          setBoard(store.getBoard())
+          setError('board-save-failed')
+          return false
+        }
+      })
+    } catch {
+      setError('board-save-failed')
+      return false
+    }
+  }
+
+  const addCard = (kind: KeyPointKind, text: string) => runBoardMutation(async () => {
     setError(null)
     const card = bridge.createKeyPointCard({
       kind,
-      text: `${kindLabels[kind]}：請在 Codex 討論後替換這張重點卡。`,
+      text: text.trim() || (canvasLanguage === 'en' ? `${t(kindLabels[kind])}: Replace this card after discussing it in Codex.` : `${kindLabels[kind]}：請在 Codex 討論後替換這張重點卡。`),
     })
     try {
       const next = store.getBoard()
@@ -1819,14 +1870,76 @@ function AppInstance({
     permission: meetingPermission?.permission ?? meetingConnectionState.permission,
     remoteAckPending: meetingRemoteAckPending,
   }
+  const aiStatus = meetingClient?.getState().status === 'standby' ? t('待命')
+    : meetingPanelState.permission === 'expired' ? t('已到期')
+    : meetingPanelState.permission === 'paused' ? t('已暫停')
+    : meetingPanelState.permission !== 'active' ? t('未授權')
+    : meetingPanelState.connection === 'connected' ? t('可讀取') : t('未連線')
+  const openDock = (next: Dock) => {
+    setDock(next)
+    setLayout(value => value.collapsed ? { ...value, collapsed: false } : value)
+    layoutRoot.current?.querySelector('.summary-content')?.scrollTo?.(0, 0)
+  }
+  const toggleDock = () => setLayout(value => ({ ...value, collapsed: !value.collapsed }))
+  const heading = { objects: '物件', files: '來源', notes: '目前重點', history: '歷史', ai: 'AI 協作' }[dock]
   void meetingRevision
 
   return (
-    <main ref={layoutRoot} className={`app-shell${layout.collapsed ? ' summary-collapsed' : ''}`}>
+    <main ref={layoutRoot} className={`app-shell b-workspace${layout.collapsed ? ' summary-collapsed' : ''}`}>
       <FontControlLabels root={layoutRoot} language={canvasLanguage}/>
       <MouseWheelBehavior root={layoutRoot} disabled={runtimeFrozen}/>
       <CtrlSelection root={layoutRoot} api={excalidrawApiRef} disabled={runtimeFrozen}/>
       <HandPan root={layoutRoot} api={excalidrawApiRef} disabled={runtimeFrozen}/>
+      <header className="toolbar">
+        {/* Keep native outside-pointer dismissal from closing before this proxy toggles. */}
+        <button type="button" className="header-menu" data-prevent-outside-click aria-label={t("主選單")} title={t("主選單")} onClick={event => { layoutRoot.current?.style.setProperty('--main-menu-top', `${event.currentTarget.getBoundingClientRect().bottom + 8}px`); layoutRoot.current?.querySelector<HTMLButtonElement>('.excalidraw .main-menu-trigger')?.click() }}><Glyph name="menu"/></button>
+        <h1>{t('討論白板')}</h1>
+        {boardName && <div className="board-crumb"><Glyph name="arrow"/><strong title={boardName}>{boardName}</strong></div>}
+        <div className="workspace-save-state">
+          <output aria-live="polite" role="status" data-save-status={saveState.status}>
+            {recoveryNotice && `Recovered from ${recoveryNotice} · `}
+            {saveState.status === 'saving' && t('保存中')}
+            {saveState.status === 'saved' && t('草稿已保存')}
+            {saveState.status === 'error' && t('保存失敗')}
+            {saveState.status === 'recovered' && t('已就緒')}
+            {saveState.lastSavedAt && <time dateTime={saveState.lastSavedAt} title={saveState.lastSavedAt}> · {new Date(saveState.lastSavedAt).toLocaleTimeString(canvasLanguage)}</time>}
+          </output>
+          {saveState.status === 'error' && (
+            <>
+              <p>{saveState.errorCode === 'unsupported-workspace-state'
+                ? '畫布含有目前無法保存的資料格式。請先將白板另存為本機檔案，以保留目前內容。'
+                : saveState.errorCode === 'workspace-too-large'
+                  ? '畫布超過保存容量限制。請先將白板另存為本機檔案。'
+                  : '保存未完成。請先備份目前白板，再重試保存。'}</p>
+              <button type="button" disabled={runtimeFrozen} onClick={() => { void retrySave() }}>Retry save</button>
+            </>
+          )}
+        </div>
+        <div className="toolbar-actions">
+          <div className="workspace-history" ref={setHistorySlot}/>
+          <button className="workspace-search" title={t('搜尋物件')} aria-label={t('搜尋物件')} onClick={() => {
+            openDock('objects')
+            requestAnimationFrame(() => layoutRoot.current?.querySelector<HTMLInputElement>('.object-list input')?.focus())
+          }}><Glyph name="search"/></button>
+          <EditorHelp onOpenHelp={() => excalidrawApiRef.current?.updateScene({ appState: { openDialog: { name: 'help' } }, captureUpdate: CaptureUpdateAction.NEVER })} root={layoutRoot} language={canvasLanguage} onLanguage={setCanvasLanguage} />
+          <button type="button" className="ai-entry" data-active={meetingPanelState.permission === 'active'} aria-controls="collaboration-content"
+            aria-label={t('AI 協作')} aria-pressed={!layout.collapsed && dock === 'ai'} title={aiStatus}
+            onClick={() => openDock('ai')}>
+            {meetingPanelState.permission !== 'active' && <Glyph name="lock"/>}AI {aiStatus}
+          </button>
+          {meetingPanelState.permission === 'active' && (layout.collapsed || dock !== 'ai') &&
+            <button type="button" onPointerDown={e => e.preventDefault()} onClick={pauseMeeting}>{t("暫停 AI")}</button>}
+          {layout.collapsed && <button className="summary-toggle" aria-label={t('展開協作')} aria-expanded="false"
+            aria-controls="collaboration-content" onClick={toggleDock}><Glyph name="panel"/></button>}
+        </div>
+      </header>
+      <nav className="workspace-rail" aria-label={t('協作導覽')}>
+        {(Object.keys(rail) as (keyof typeof rail)[]).map(key =>
+          <button key={key} type="button" aria-pressed={!layout.collapsed && dock === key}
+            aria-controls="collaboration-content" onClick={() => openDock(key)}>
+            <Glyph name={key}/>{t(rail[key])}
+          </button>)}
+      </nav>
       <section className="canvas-panel" aria-label={t("討論白板畫布")}
         onDragOverCapture={event => {
           if (Array.from(event.dataTransfer.types).includes('Files')) event.preventDefault()
@@ -1849,27 +1962,9 @@ function AppInstance({
             } finally { canvasImportBusy.current=false }
           })()
         }}>
-        <header className="toolbar">
-          {/* Keep native outside-pointer dismissal from closing before this proxy toggles. */}
-          <button type="button" className="header-menu" data-prevent-outside-click aria-label={t("主選單")} title={t("主選單")} onClick={event => { layoutRoot.current?.style.setProperty('--main-menu-top', `${event.currentTarget.getBoundingClientRect().bottom + 8}px`); layoutRoot.current?.querySelector<HTMLButtonElement>('.excalidraw .main-menu-trigger')?.click() }}>☰</button>
-          <div>
-            <p className="eyebrow">LOCAL-FIRST · MVP</p>
-            <h1>{t("討論白板")}</h1>
-          </div>
-          <p className="focus-hint">{t(focusHint)}</p>
-          <div className="toolbar-actions"><EditorHelp onOpenHelp={() => excalidrawApiRef.current?.updateScene({ appState: { openDialog: { name: 'help' } }, captureUpdate: CaptureUpdateAction.NEVER })} root={layoutRoot} language={canvasLanguage} onLanguage={setCanvasLanguage} />        <button type="button" className="summary-toggle" aria-expanded={!layout.collapsed} aria-controls="collaboration-content" onClick={() => setLayout(value => ({ ...value, collapsed: !value.collapsed }))}>
-          {layout.collapsed ? t('展開協作') : t('收合協作')}
-        </button>
-        {layout.collapsed && <div className="summary-compact" aria-label={t("協作狀態")}>
-          <span role="status">{saveState.status === 'saved' ? t('已保存') : saveState.status === 'error' ? t('保存失敗') : saveState.status === 'saving' ? t('保存中') : t('已就緒')}</span>
-          <span>{meetingPanelState.permission === 'paused' ? t('AI 已暫停') : meetingPanelState.permission !== 'active' ? t('尚未授權 AI 協作') : meetingPanelState.connection === 'connected' ? t('AI 已連線') : t('AI 連線中斷')}</span><CollaborationPermissionInfo/>
-          {meetingPanelState.permission === 'active' && <button type="button" onPointerDown={e => e.preventDefault()} onClick={pauseMeeting}>{t("暫停 AI")}</button>}
-        </div>}
-</div>
-        </header>
         {documentImporting && <p role="status" className="document-import-status">正在準備文件，完成後會直接顯示在畫布…</p>}
         {canvasImportError && <p role="alert">{t(canvasImportError)}</p>}
-        <EditorToolbar root={layoutRoot} api={excalidrawApiRef} disabled={runtimeFrozen} language={canvasLanguage} />
+        <EditorToolbar onOpenPanel={openDock} historySlot={historySlot} root={layoutRoot} api={excalidrawApiRef} disabled={runtimeFrozen} language={canvasLanguage} />
         <TableCanvas root={layoutRoot} api={excalidrawApiRef} disabled={runtimeFrozen} en={canvasLanguage==='en'} />
         <PdfCanvasControls root={layoutRoot} api={excalidrawApiRef} load={loadCanvasPdf} mutate={runBoardMutation} disabled={runtimeFrozen} />
         <DocumentAnchorControls root={layoutRoot} api={excalidrawApiRef} load={loadCanvasPdf} mutate={runBoardMutation} disabled={runtimeFrozen}/>
@@ -1902,38 +1997,36 @@ function AppInstance({
         </div>
       </section>
 
-      <aside className="summary-panel" aria-label="AI 重點摘要">
-        <div id="collaboration-content" className="summary-content" hidden={layout.collapsed}>
-        <div className="workspace-save-state">
-          <output aria-live="polite" role="status" data-save-status={saveState.status}>
-            {recoveryNotice && `Recovered from ${recoveryNotice} · `}
-            {saveState.status === 'saving' && 'Saving…'}
-            {saveState.status === 'saved' && 'Saved'}
-            {saveState.status === 'error' && 'Save failed'}
-            {saveState.status === 'recovered' && 'Workspace ready'}
-            {saveState.lastSavedAt && ` · ${saveState.lastSavedAt}`}
-          </output>
-          {saveState.status === 'error' && (
-            <>
-              <p>{saveState.errorCode === 'unsupported-workspace-state'
-                ? '畫布含有目前無法保存的資料格式。請先將白板另存為本機檔案，以保留目前內容。'
-                : saveState.errorCode === 'workspace-too-large'
-                  ? '畫布超過保存容量限制。請先將白板另存為本機檔案。'
-                  : '保存未完成。請先備份目前白板，再重試保存。'}</p>
-              <button type="button" disabled={runtimeFrozen} onClick={() => { void retrySave() }}>Retry save</button>
-            </>
-          )}
+      <aside className="summary-panel" aria-label={t("AI 重點摘要")}>
+        <div id="collaboration-content" className="summary-content" data-panel={dock} hidden={layout.collapsed}
+          onKeyDown={e => {
+            if (e.key !== 'Escape' || e.defaultPrevented || e.target instanceof HTMLTextAreaElement) return
+            toggleDock()
+            layoutRoot.current?.querySelector<HTMLButtonElement>('.workspace-rail [aria-pressed=true], .ai-entry[aria-pressed=true]')?.focus()
+          }}>
+        <div className="dock-heading">
+          <h2>{t(heading)}</h2>
+          {dock === 'ai' && <span className="connection-badge" data-connected={meetingPanelState.connection === 'connected'}>
+            {t(meetingPanelState.connection === 'connected' ? '已連線' : '未連線')}
+          </span>}
+          <button className="summary-toggle" aria-label={t('收合協作')} aria-expanded="true" aria-controls="collaboration-content" onClick={toggleDock}><Glyph name="close"/></button>
         </div>
+        {dock === 'objects' && !layout.collapsed && <Objects root={layoutRoot} api={excalidrawApiRef} disabled={runtimeFrozen}
+          onLocate={() => { if (window.matchMedia?.('(max-width: 1060px)')?.matches) toggleDock() }}/>}
         {recovery.warningCodes.map((warningCode) => (
           <p role="alert" key={warningCode}>{warningCode}</p>
         ))}
-        <div>
-          <p className="eyebrow">AI 協作摘要</p>
-          <h2>目前重點</h2>
-          <p className="summary-copy">完整對話留在 Codex；這裡只放可快速瀏覽與調整的重點。</p>
-        </div>
-
-        <MeetingPanel
+        {error && <p role="alert">{error}</p>}
+        {reconciliationError && <p role="alert">{reconciliationError}</p>}
+        {board.attachments
+          .filter((metadata) => unavailableAttachmentIds.has(metadata.id))
+          .map((metadata) => (
+            <p role="alert" key={`missing-${metadata.id}`}>
+              {`attachment-missing: ${safeDisplayFileName(metadata.fileName)}`}
+            </p>
+          ))}
+        <div className="collab-section" hidden={dock !== 'ai'}>
+        <MeetingPanel embedded
           state={meetingPanelState}
           onRequestReview={meetingClient?.requestReview}
           grantTtlMs={meetingGrantTtlMs}
@@ -1963,7 +2056,7 @@ function AppInstance({
                 setMeetingControlError('新增權限已更新，但自動續接通知未送達；請在原對話告知。'))
             }
             setMeetingRevision(value => value + 1)
-          }}><span>{t("新增")}</span><small>{t(meetingHost.additionEnabled() ? '已開啟' : '未開啟')}</small></button>) : undefined}
+          }}><span>{t("新增物件")}</span><small>{t(meetingHost.additionEnabled() ? '已開啟' : '未開啟')}</small></button>) : undefined}
           modificationControl={meetingHost && meetingPanelState.permission === 'active' ? (<button type="button" aria-pressed={meetingHost.modificationEnabled()} aria-label={meetingHost.modificationEnabled() ? t('停止 AI 修改並取消等待') : t('允許 AI 修改既有內容')} onPointerDown={event => {
             // Keep the editor occupied until the click cancels pending writes.
             if (meetingHost.modificationEnabled()) event.preventDefault()
@@ -1976,23 +2069,23 @@ function AppInstance({
                 setMeetingControlError('修改權限已更新，但自動續接通知未送達；請在原對話告知。'))
             }
             setMeetingRevision(value => value + 1)
-          }}><span>{t("修改")}</span><small>{t(meetingHost.modificationEnabled() ? '已開啟' : '未開啟')}</small></button>) : undefined}
+          }}><span>{t("修改內容")}</span><small>{t(meetingHost.modificationEnabled() ? '已開啟' : '未開啟')}</small></button>) : undefined}
         >
-        {meetingHost && meetingPanelState.permission === 'active' && <section aria-label="AI 修改權限">
+        {meetingHost && meetingPanelState.permission === 'active' && <section aria-label={t("AI 修改權限")}>
 
-          <p>等待中的修改：{(modificationRuntimeRef.current?.status().waiting ?? []).length}；占用最多等待 25 秒，內容變更會重新核對。</p>
+          <p>{t('等待中的修改：')}{(modificationRuntimeRef.current?.status().waiting ?? []).length}{t('；占用最多等待 25 秒，內容變更會重新核對。')}</p>
           <p role="status">{(() => {
             const result = modificationRuntimeRef.current?.status().lastResult
-            if (!result) return '尚無修改結果。'
+            if (!result) return t('尚無修改結果。')
             const labels = {saved:t('已保存'), 'applied-unsaved':'已套用，尚未保存', unknown:'結果未確認，請查詢收據', rejected:'未套用', prepared:'準備中'}
-            return `最近修改：${labels[result.status]}。`
+            return `${t("最近修改：")}${t(labels[result.status])}${canvasLanguage === "en" ? "." : "。"}`
           })()}</p>
         </section>}
-        {meetingHost && meetingPanelState.permission === 'active' && <section aria-label="AI 新增權限">
+        {meetingHost && meetingPanelState.permission === 'active' && <section aria-label={t("AI 新增權限")}>
 
           {meetingHost.additionEnabled() && <>
-            <p>已允許 AI 新增；暫停或撤銷會議會阻止後續新增。</p>
-            <label>指定可用素材<input type="file" multiple onChange={event => {
+            <p>{t('已允許 AI 新增；暫停或撤銷會議會阻止後續新增。')}</p>
+            <label>{t('指定可用素材')}<input type="file" multiple onChange={event => {
               try { for (const file of Array.from(event.currentTarget.files ?? [])) additionRuntimeRef.current?.stage(file) }
               catch { setMeetingControlError('素材未全部加入：單檔上限 25 MiB，暫存共 32 MiB、最多 16 份。') }
               event.currentTarget.value = ''
@@ -2003,38 +2096,18 @@ function AppInstance({
         </section>}
 
         </MeetingPanel>
+        <p className="focus-hint">{t(focusHint)}</p>
 
         {meetingHost && undoRuntimeRef.current &&
           <MeetingUndoPanel runtime={undoRuntimeRef.current} enabled={meetingPanelState.permission === 'active'} />}
-        <div className="actions" aria-label="新增重點卡">
-          <button disabled={runtimeFrozen} onClick={() => settleUiMutation(addCard('decision'))}>新增暫定結論</button>
-          <button disabled={runtimeFrozen} onClick={() => settleUiMutation(addCard('question'))}>新增待確認問題</button>
-          <button disabled={runtimeFrozen} onClick={() => settleUiMutation(addCard('todo'))}>新增下一步</button>
         </div>
-        {error && <p role="alert">{error}</p>}
-        {reconciliationError && <p role="alert">{reconciliationError}</p>}
-        {board.attachments
-          .filter((metadata) => unavailableAttachmentIds.has(metadata.id))
-          .map((metadata) => (
-            <p role="alert" key={`missing-${metadata.id}`}>
-              {`attachment-missing: ${safeDisplayFileName(metadata.fileName)}`}
-            </p>
-          ))}
-
-        <ol className="card-list">
-          {board.elements.length === 0 ? (
-            <li className="empty-state">尚未有重點卡。先在畫布整理素材，再把討論結論回寫到這裡。</li>
-          ) : (
-            board.elements.map((card) => (
-              <li className="key-card" key={card.id}>
-                <span className={`tag tag-${card.kind}`}>{kindLabels[card.kind]}</span>
-                <p>{card.text}</p>
-                <small>{card.sourceIds.length ? `來源：${card.sourceIds.join('、')}` : '來源：未連結'}</small>
-              </li>
-            ))
-          )}
-        </ol>
-        <fieldset className="runtime-freeze-fieldset" disabled={runtimeFrozen}>
+        <section className="collab-section notes-pane" hidden={dock !== 'notes'}>
+          <KeyPoints root={layoutRoot} api={excalidrawApiRef} visiblePanel={dock === 'notes' && !layout.collapsed}
+            onLocate={() => { if (window.matchMedia?.('(max-width: 1060px)')?.matches) toggleDock() }}
+            update={updateCard} cards={board.elements} disabled={runtimeFrozen} add={(kind,text) => settleUiMutation(addCard(kind,text))}/>
+        </section>
+        <fieldset hidden={dock !== 'files'} className="collab-section runtime-freeze-fieldset" disabled={runtimeFrozen}>
+          <h2>{t('來源附件')}</h2>
           <SourceCardPanel
             cards={sourceViews}
             onImport={importFile}
@@ -2052,6 +2125,9 @@ function AppInstance({
             onCollapse={(cardId) => settleUiMutation(collapseSourceCard(cardId))}
             onTextSelect={(cardId, text, range) => settleUiMutation(saveSelection(cardId, text, range))}
           />
+        </fieldset>
+        <div className="collab-section" hidden={dock !== 'history'}>
+        <fieldset className="runtime-freeze-fieldset" disabled={runtimeFrozen}>
           <CheckpointConnectionPanel
             client={connectionCheckpointClient}
             coordinator={connectionCheckpointCoordinator}
@@ -2073,6 +2149,7 @@ function AppInstance({
             />
           </>
         )}
+        </div>
         {diagnosticFaults && !runtimeFrozen && (
           <DevelopmentDiagnosticsPanel
             storage={storage}

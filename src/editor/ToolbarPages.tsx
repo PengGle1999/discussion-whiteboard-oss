@@ -7,7 +7,7 @@ export function toolbarPageOffsets(items:{left:number;width:number}[],width:numb
   return pages
 }
 
-export function ToolbarPages({children,en=false,dragPaging=false}:{children:ReactNode;en?:boolean;dragPaging?:boolean}){
+export function ToolbarPages({children,en=false,dragPaging=false,arrange=false}:{children:ReactNode;arrange?:boolean;en?:boolean;dragPaging?:boolean}){
   const pageHover=useRef<ReturnType<typeof setTimeout>|null>(null)
   const hoverDirection=useRef(0)
   const stopPageHover=()=>{hoverDirection.current=0;if(pageHover.current!==null)clearTimeout(pageHover.current);pageHover.current=null}
@@ -20,9 +20,11 @@ export function ToolbarPages({children,en=false,dragPaging=false}:{children:Reac
     const node=row.current;if(!node)return
     const measure=()=>{
       const buttons=Array.from(node.querySelectorAll<HTMLButtonElement>('button'))
-      const next=toolbarPageOffsets(buttons.map(b=>({left:b.offsetLeft,width:b.offsetWidth})),node.clientWidth)
+      // Keep a named section on the same page, including its heading and divider.
+      const units: HTMLElement[] = arrange ? Array.from(node.querySelectorAll<HTMLElement>('.arrange-group')) : buttons
+      const next=toolbarPageOffsets(units.map(b=>({left:b.offsetLeft,width:b.offsetWidth})),node.clientWidth)
       const active=Math.min(page,next.length-1)
-      buttons.forEach(b=>{b.style.visibility=b.offsetLeft>=next[active]&&b.offsetLeft<(next[active+1]??Infinity)?'':'hidden'})
+      units.forEach(b=>{b.style.visibility=b.offsetLeft>=next[active]&&b.offsetLeft<(next[active+1]??Infinity)?'':'hidden'})
       buttons.forEach(b=>{delete b.dataset.pagePrevious;delete b.dataset.pageNext})
       const editable=buttons.filter(b=>b.classList.contains('toolbar-edit-item')&&b.style.visibility!=='hidden')
       if(active>0&&editable.length)editable[0].dataset.pagePrevious='true'
@@ -35,8 +37,8 @@ export function ToolbarPages({children,en=false,dragPaging=false}:{children:Reac
     const observer=typeof ResizeObserver==='function'?new ResizeObserver(measure):null
     observer?.observe(node)
     return()=>observer?.disconnect()
-  },[children,page])
-  return <div className="toolbar-paged">
+  },[children,page,arrange])
+  return <div className={arrange ? 'toolbar-paged arrange-pages' : 'toolbar-paged'}>
     <div ref={row} role="toolbar" aria-label={en?'Whiteboard toolbar':'白板工具列'} className="unified-toolbar-row"
       onDragOver={e=>{
         if(!dragPaging)return

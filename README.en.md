@@ -60,3 +60,9 @@ Localization: the working version adds English library, profiles and file action
 
 
 The unreleased candidate adds static PPT SVG, Excel images, classic/modern charts, dual axes and bounded 3D/surface previews. Offline maps support clear or bounded raw-DEFLATE binary geometry, matched by identifiers or exact cached entity names. Exploded pies and reversed, logarithmic and explicit-range 3D axes are also supported. Some specialized configurations and maps without saved data remain unsupported; see [coverage and screen acceptance](docs/testing/media-preview-validation.md).
+
+## Workspace and discussion notes
+
+Open the main menu with the three-line button. Objects initially shows the current view. Collapse groups, switch to all objects or search the entire board. Arrange pages keep related controls together. Edit a manual note directly or locate the objects selected when the note was created.
+
+For AI-assisted notes, specify the goal in the original conversation and grant read and add access. The AI can write separate canvas text objects starting with **[Decision], [Question], [Next step] or [Proposal]**. Notes automatically reflects those objects, including edits and undo. Anyone can use these labels, so they do not prove authorship. AI edits to existing text require separate modification permission. The board does not monitor chats. Requesting review only sends a notification.

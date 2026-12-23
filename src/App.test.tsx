@@ -58,6 +58,21 @@ function App(props: AppProps = {}) {
   />
 }
 
+function showPanel(name: string) {
+  fireEvent.click(screen.getByRole('button', { name }))
+}
+
+function sourceInput() {
+  showPanel('來源')
+  return screen.getByLabelText('拖放任意檔案，或選擇檔案')
+}
+
+function createNote(name: string) {
+  showPanel('重點')
+  showPanel('新增重點卡')
+  showPanel(name)
+}
+
 async function renderApp(ui: ReactElement): Promise<RenderResult> {
   const view = render(ui)
   await screen.findByTestId('canvas')
@@ -111,6 +126,54 @@ afterEach(() => {
   excalidrawHarness.scrollToContent.mockReset()
   excalidrawHarness.addFiles.mockReset()
   excalidrawHarness.updateScene.mockReset()
+})
+
+it('switches collaboration sections without losing local notes or granting access', async () => {
+  await renderApp(<App storage={{ getItem: () => null, setItem: () => {} }} workspaceRepository={new MemoryWorkspaceRepository()} attachmentRepository={new MemoryAttachmentRepository()} />)
+  const press = (name: string) => fireEvent.click(screen.getByRole('button', {name}))
+  press('重點')
+  press('新增重點卡')
+  press('新增待確認問題')
+  const card = await screen.findByText('待確認問題：請在 Codex 討論後替換這張重點卡。')
+  press('來源')
+  expect(card).not.toBeVisible()
+  expect(screen.getByLabelText('拖放任意檔案，或選擇檔案')).toBeVisible()
+  press('歷史')
+  expect(screen.getByLabelText('拖放任意檔案，或選擇檔案')).not.toBeVisible()
+  press('AI 協作')
+  expect(screen.getByRole('button', { name: '請 AI 查看' })).toBeDisabled()
+  press('重點')
+  expect(card).toBeVisible()
+})
+
+it('keeps typed notes across panel changes and filters without hiding the other categories permanently', async () => {
+  await renderApp(<App workspaceRepository={new MemoryWorkspaceRepository()} attachmentRepository={new MemoryAttachmentRepository()} />)
+  showPanel('新增重點卡')
+  fireEvent.change(screen.getByLabelText('重點內容'), { target: { value: '測試計畫' } })
+  showPanel('歷史')
+  showPanel('重點')
+  expect(screen.getByLabelText('重點內容')).toHaveValue('測試計畫')
+  showPanel('新增下一步')
+  expect(await screen.findByText('測試計畫')).toBeVisible()
+  showPanel('待確認')
+  expect(screen.queryByText('測試計畫')).not.toBeInTheDocument()
+  showPanel('全部')
+  expect(screen.getByText('測試計畫')).toBeVisible()
+})
+
+it('edits a note without adding a second card and preserves it on reopening', async () => {
+  const workspaceRepository = new MemoryWorkspaceRepository()
+  const props = {workspaceRepository, attachmentRepository: new MemoryAttachmentRepository()}
+  const view = await renderApp(<App {...props}/>)
+  createNote('新增下一步')
+  fireEvent.click(await screen.findByRole('button', {name:'編輯重點'}))
+  fireEvent.change(screen.getByRole('textbox', {name:'編輯重點'}), {target:{value:'第二輪核對'}})
+  showPanel('儲存')
+  expect(await screen.findByText('第二輪核對',{selector:'article p'})).toBeVisible()
+  expect((await workspaceRepository.readLatest())?.body.boardState.elements).toHaveLength(1)
+  view.unmount()
+  await renderApp(<App {...props}/>)
+  expect(await screen.findByText('第二輪核對',{selector:'article p'})).toBeVisible()
 })
 
 it('collapses collaboration without unmounting its content and remembers the choice', async () => {
@@ -176,14 +239,15 @@ describe('App', () => {
     }
     await renderApp(<App meetingClient={client} meetingGrantTtlMs={10_000}
       workspaceRepository={workspaceRepository} attachmentRepository={new MemoryAttachmentRepository()} />)
-    fireEvent.click(screen.getByRole('button', { name: '新增暫定結論' }))
+    createNote('新增暫定結論')
     await waitFor(async () => {
       expect((await workspaceRepository.readLatest())?.body.boardState.elements).toHaveLength(1)
     })
     act(() => { state = { status: 'expired', connection: 'disconnected', remoteAckPending: false }; notify() })
+    showPanel('AI 協作')
     expect(screen.getByText('讀取授權已到期')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '配對並授權' })).toBeDisabled()
-    fireEvent.click(screen.getByRole('button', { name: '新增待確認問題' }))
+    createNote('新增待確認問題')
     await waitFor(async () => {
       expect((await workspaceRepository.readLatest())?.body.boardState.elements).toHaveLength(2)
     })
@@ -646,7 +710,7 @@ describe('App', () => {
     const displayedDeadline = Date.parse(screen.getByText(/授權到期：/).querySelector('time')!.dateTime)
     expect(displayedDeadline).toBeGreaterThan(Date.now())
     expect(displayedDeadline).toBeLessThanOrEqual(Date.now() + 10_000)
-    fireEvent.click(screen.getByRole('button', { name: '新增暫定結論' }))
+    createNote('新增暫定結論')
     await waitFor(() => expect(host?.isBoardMutationPending()).toBe(true))
     expect(await host!.capture('actor-a')).toEqual({ ok: false, error: 'busy' })
     release()
@@ -749,10 +813,11 @@ describe('App', () => {
     Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: scrollIntoView })
     vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => { callback(0); return 1 })
     await renderApp(<App meetingAdapter={adapter} attachmentRepository={repository} storage={new Map<string, string>()} />)
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['hello world'], 'note.txt', { type: 'text/plain' })] },
     })
     expect(await screen.findAllByText('note.txt')).not.toHaveLength(0)
+    showPanel('AI 協作')
     fireEvent.click(screen.getByRole('button', { name: '授權讀取' }))
     await screen.findByText('已授權讀取')
     const captured = await host!.capture('actor-a')
@@ -782,7 +847,7 @@ describe('App', () => {
     />)
 
     expect(screen.getByText('Offline')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: '新增暫定結論' }))
+    createNote('新增暫定結論')
     await waitFor(() => expect(
       document.querySelector('[data-save-status="saved"]'),
     ).toBeInTheDocument())
@@ -793,7 +858,7 @@ describe('App', () => {
     const storage = new Map<string, string>()
     const repository = new MemoryAttachmentRepository()
     await renderApp(<App storage={storage} attachmentRepository={repository} />)
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['# heading'], 'note.md', { type: 'text/markdown' })] },
     })
     expect(await screen.findAllByText('note.md')).not.toHaveLength(0)
@@ -808,7 +873,7 @@ describe('App', () => {
     const storage = new Map<string, string>()
     const repository = new MemoryAttachmentRepository()
     await renderApp(<App storage={storage} attachmentRepository={repository} />)
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['prefix approved suffix'], 'note.txt', { type: 'text/plain' })] },
     })
     await screen.findAllByText('note.txt')
@@ -835,7 +900,7 @@ describe('App', () => {
     const storage = new Map<string, string>()
     const repository = new MemoryAttachmentRepository()
     const first = await renderApp(<App storage={storage} attachmentRepository={repository} />)
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['restored text'], 'restore.txt', { type: 'text/plain' })] },
     })
     await screen.findAllByText('restore.txt')
@@ -851,6 +916,7 @@ describe('App', () => {
     await renderApp(<App storage={storage} attachmentRepository={repository} />)
 
     expect(screen.queryByLabelText('附件文字預覽')).not.toBeInTheDocument()
+    showPanel('來源')
     expect(screen.getByRole('button', { name: '載入預覽 restore.txt' })).toBeInTheDocument()
     expect(get).not.toHaveBeenCalled()
     expect(JSON.parse([...storage.values()][0])).toMatchObject({
@@ -880,7 +946,7 @@ describe('App', () => {
     const revokeObjectURL = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined)
     const first = await renderApp(<App storage={storage} attachmentRepository={repository} />)
     const png = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0])
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File([png], 'restore.png', { type: 'image/png' })] },
     })
     await screen.findAllByText('restore.png')
@@ -896,6 +962,7 @@ describe('App', () => {
     await renderApp(<App storage={storage} attachmentRepository={repository} />)
 
     expect(screen.queryByRole('img', { name: '附件預覽 restore.png' })).not.toBeInTheDocument()
+    showPanel('來源')
     expect(screen.getByRole('button', { name: '載入預覽 restore.png' })).toBeInTheDocument()
     expect(get).not.toHaveBeenCalled()
     expect(createObjectURL).toHaveBeenCalledOnce()
@@ -914,7 +981,7 @@ describe('App', () => {
     const storage = new Map<string, string>()
     const repository = new MemoryAttachmentRepository()
     await renderApp(<App storage={storage} attachmentRepository={repository} />)
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['late text'], 'late.txt', { type: 'text/plain' })] },
     })
     await screen.findAllByText('late.txt')
@@ -950,7 +1017,7 @@ describe('App', () => {
     const revokeObjectURL = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined)
     const view = await renderApp(<App storage={storage} attachmentRepository={repository} />)
     const png = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0])
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File([png], 'late.png', { type: 'image/png' })] },
     })
     await screen.findAllByText('late.png')
@@ -997,7 +1064,7 @@ describe('App', () => {
       })
       await renderApp(<App storage={storage} attachmentRepository={repository} persistBoard={persistBoard} />)
       const png = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0])
-      fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+      fireEvent.change(sourceInput(), {
         target: { files: [new File([png], 'ownership.png', { type: 'image/png' })] },
       })
       await screen.findAllByText('ownership.png')
@@ -1015,7 +1082,7 @@ describe('App', () => {
       expect(revokeObjectURL).toHaveBeenCalledWith('blob:stale-after-collapse')
       expect(screen.queryByText(/stale-final-persistence-failed/)).not.toBeInTheDocument()
 
-      fireEvent.click(screen.getByRole('button', { name: '新增暫定結論' }))
+      createNote('新增暫定結論')
       expect(persistedBoards.at(-1)?.sourceCards[0]).toMatchObject({
         collapsed: true,
         preview: { status: 'ready' },
@@ -1051,7 +1118,7 @@ describe('App', () => {
         <App storage={storage} attachmentRepository={repository} persistBoard={persistBoard} />,
       )
       const png = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0])
-      fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+      fireEvent.change(sourceInput(), {
         target: { files: [new File([png], 'unmount-ownership.png', { type: 'image/png' })] },
       })
       await screen.findAllByText('unmount-ownership.png')
@@ -1086,7 +1153,7 @@ describe('App', () => {
     const revokeObjectURL = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined)
     await renderApp(<App storage={storage} attachmentRepository={repository} />)
     const png = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0])
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File([png], 'kept.png', { type: 'image/png' })] },
     })
     await screen.findAllByText('kept.png')
@@ -1143,7 +1210,7 @@ describe('App', () => {
       />,
     )
 
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: {
         files: [new File(
           [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0])],
@@ -1227,6 +1294,7 @@ describe('App', () => {
     expect(screen.getByRole('button', {
       name: '模擬附件遺失 diagnostic-toggle.png',
     })).toHaveAttribute('aria-pressed', 'false')
+    showPanel('來源')
     expect(screen.getByRole('button', { name: '下載 diagnostic-toggle.png' })).toBeEnabled()
     expect(await repository.has(attachmentId)).toBe(true)
     expect(put).not.toHaveBeenCalled()
@@ -1263,7 +1331,7 @@ describe('App', () => {
         persistBoard={persistBoard}
       />,
     )
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: {
         files: [new File(
           [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0])],
@@ -1311,7 +1379,7 @@ describe('App', () => {
       .mockReturnValue('blob:late-after-simulation')
     const revokeObjectURL = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined)
     await renderApp(<App storage={storage} attachmentRepository={repository} />)
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: {
         files: [new File(
           [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0])],
@@ -1349,7 +1417,7 @@ describe('App', () => {
       <App storage={new Map<string, string>()} attachmentRepository={repository} />,
     )
     for (const fileName of ['first-simulation.bin', 'second-simulation.bin']) {
-      fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+      fireEvent.change(sourceInput(), {
         target: { files: [new File([fileName], fileName)] },
       })
       await screen.findAllByText(fileName)
@@ -1448,6 +1516,7 @@ describe('App', () => {
       />,
     )
 
+    showPanel('來源')
     const initialExpandButtons = screen.getAllByRole('button', { name: '展開 shared.png' })
     expect(initialExpandButtons).toHaveLength(2)
     fireEvent.click(initialExpandButtons[0])
@@ -1545,6 +1614,7 @@ describe('App', () => {
       />,
     )
 
+    showPanel('來源')
     const initialExpandButtons = screen.getAllByRole('button', { name: '展開 shared-late.png' })
     fireEvent.click(initialExpandButtons[0])
     await waitFor(() => {
@@ -1589,7 +1659,7 @@ describe('App', () => {
     await renderApp(<App storage={storage} attachmentRepository={repository} />)
 
     fireEvent.click(screen.getByRole('button', { name: '下一次附件保存失敗' }))
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['fail'], 'fault.bin')] },
     })
 
@@ -1601,7 +1671,7 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: '檢查故障清理' }))
     expect(await screen.findByLabelText('故障清理結果')).toHaveTextContent('"cleanupPass": true')
 
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['retry'], 'retry.bin')] },
     })
     expect(await screen.findByRole('button', { name: '下載 retry.bin' })).toBeInTheDocument()
@@ -1622,14 +1692,14 @@ describe('App', () => {
     const previousBefore = await workspaceRepository.readPreviousKnownGood()
 
     fireEvent.click(screen.getByRole('button', { name: 'Arm workspace quota failure' }))
-    fireEvent.click(screen.getByRole('button', { name: '新增暫定結論' }))
+    createNote('新增暫定結論')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('board-save-failed')
     expect(screen.queryByText('暫定結論：請在 Codex 討論後替換這張重點卡。')).not.toBeInTheDocument()
     expect(await workspaceRepository.readLatest()).toEqual(latestBefore)
     expect(await workspaceRepository.readPreviousKnownGood()).toEqual(previousBefore)
 
-    fireEvent.click(screen.getByRole('button', { name: '新增暫定結論' }))
+    createNote('新增暫定結論')
     expect(await screen.findByText('暫定結論：請在 Codex 討論後替換這張重點卡。')).toBeInTheDocument()
     await waitFor(async () => {
       expect((await workspaceRepository.readLatest())?.body.boardState.elements).toHaveLength(1)
@@ -1653,7 +1723,7 @@ describe('App', () => {
     )
 
     fireEvent.click(screen.getByRole('button', { name: 'Arm workspace quota failure' }))
-    fireEvent.click(screen.getByRole('button', { name: '新增下一步' }))
+    createNote('新增下一步')
     expect(await screen.findByRole('alert')).toHaveTextContent('board-save-failed')
     expect(screen.queryByText('下一步：請在 Codex 討論後替換這張重點卡。')).not.toBeInTheDocument()
 
@@ -1708,7 +1778,7 @@ describe('App', () => {
     }
     window.addEventListener('unhandledrejection', onUnhandled)
 
-    fireEvent.click(screen.getByRole('button', { name: '新增下一步' }))
+    createNote('新增下一步')
     expect(await screen.findByRole('alert')).toHaveTextContent('board-save-failed')
     expect(document.body).not.toHaveTextContent(secret)
     expect(screen.queryByText('下一步：請在 Codex 討論後替換這張重點卡。')).not.toBeInTheDocument()
@@ -1719,7 +1789,7 @@ describe('App', () => {
     await waitFor(() => expect(screen.getByRole('status')).toHaveAttribute('data-save-status', 'error'))
     expect(screen.getByRole('button', { name: 'Retry save' })).toBeInTheDocument()
     expect(screen.getByText('board-save-failed')).toBeInTheDocument()
-    expect(screen.getByRole('status').textContent).toBe(initialStatus?.replace('Saved', 'Save failed'))
+    expect(screen.getByRole('status').textContent).toBe(initialStatus?.replace('草稿已保存', '保存失敗'))
     expect(document.body).not.toHaveTextContent(secret)
     expect(await workspaceRepository.readLatest()).toEqual(initialLatest)
     expect(await workspaceRepository.readPreviousKnownGood()).toEqual(initialPrevious)
@@ -1774,7 +1844,7 @@ describe('App', () => {
       }
       await commit(snapshot)
     })
-    fireEvent.click(screen.getByRole('button', { name: '新增下一步' }))
+    createNote('新增下一步')
     expect(await screen.findByText('board-save-failed')).toBeInTheDocument()
 
     let rejectPending!: (error: unknown) => void
@@ -1811,7 +1881,7 @@ describe('App', () => {
         workspaceRepository={workspaceRepository}
       />,
     )
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['kept'], 'independent-error.weird')] },
     })
     await screen.findAllByText('independent-error.weird')
@@ -1830,7 +1900,7 @@ describe('App', () => {
       }
       await commit(snapshot)
     })
-    fireEvent.click(screen.getByRole('button', { name: '新增下一步' }))
+    createNote('新增下一步')
     expect(await screen.findByText('board-save-failed')).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: 'Retry save' }))
@@ -1871,7 +1941,7 @@ describe('App', () => {
       return realDigest(algorithm, data)
     })
 
-    fireEvent.click(screen.getByRole('button', { name: '新增下一步' }))
+    createNote('新增下一步')
     await started
     const retry = await screen.findByRole('button', { name: 'Retry save' })
     fireEvent.click(retry)
@@ -1896,7 +1966,7 @@ describe('App', () => {
         />,
       )
       workspaceRepository.commit = vi.fn(async () => { throw new Error('tenant-private-token') })
-      fireEvent.click(screen.getByRole('button', { name: '新增下一步' }))
+      createNote('新增下一步')
       await screen.findByRole('alert')
       const retry = vi.spyOn(AutosaveController.prototype, 'retry')
         .mockRejectedValueOnce(new Error(rejectionCode))
@@ -1940,7 +2010,7 @@ describe('App', () => {
     }
     window.addEventListener('unhandledrejection', onUnhandled)
 
-    fireEvent.click(screen.getByRole('button', { name: '新增下一步' }))
+    createNote('新增下一步')
     await screen.findByRole('alert')
     fireEvent.click(screen.getByRole('button', { name: 'Retry save' }))
     await waitFor(() => expect(workspaceRepository.commit).toHaveBeenCalledTimes(2))
@@ -1976,7 +2046,7 @@ describe('App', () => {
     )
 
     fireEvent.click(screen.getByRole('button', { name: 'Arm workspace quota failure' }))
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['failed'], 'failed-retry.bin')] },
     })
     expect(await screen.findByRole('alert')).toHaveTextContent(
@@ -2029,7 +2099,7 @@ describe('App', () => {
     const latestBefore = await workspaceRepository.readLatest()
     rejectCommits = true
 
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['secret'], 'private.bin')] },
     })
 
@@ -2061,6 +2131,7 @@ describe('App', () => {
     await waitFor(()=>expect(excalidrawHarness.addFiles).toHaveBeenCalledTimes(1))
     expect(excalidrawHarness.updateScene).toHaveBeenCalledWith(expect.objectContaining({elements:[expect.objectContaining({type:'image',customData:{whiteboardPdf:{version:1,attachmentId:put.mock.calls[0][0],page:1}}})]}))
     expect(screen.queryByRole('img',{name:'dropped.pdf 第 1 頁'})).not.toBeInTheDocument()
+    showPanel('來源')
     fireEvent.click(screen.getByRole('button',{name:'移除 dropped.pdf'}))
     await waitFor(()=>expect(document.querySelectorAll('[data-source-card-id]')).toHaveLength(0))
     expect(await repository.has(put.mock.calls[0][0])).toBe(true)
@@ -2111,7 +2182,7 @@ describe('App', () => {
       />,
     )
     const png = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0])
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File([png], 'private.png', { type: 'image/png' })] },
     })
     await screen.findAllByText('private.png')
@@ -2137,7 +2208,7 @@ describe('App', () => {
     )
 
     expect(screen.getByRole('heading', { name: '討論白板' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: '新增暫定結論' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '新增重點卡' })).toBeInTheDocument()
     expect(screen.getByTestId('canvas')).toBeInTheDocument()
   })
 
@@ -2150,7 +2221,7 @@ describe('App', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('unsupported-board-state')
     expect(screen.queryByTestId('canvas')).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: '新增暫定結論' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '新增重點卡' })).not.toBeInTheDocument()
     expect(screen.queryByLabelText('拖放任意檔案，或選擇檔案')).not.toBeInTheDocument()
   })
 
@@ -2164,7 +2235,7 @@ describe('App', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('storage-read-failed')
     expect(screen.queryByTestId('canvas')).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: '新增暫定結論' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '新增重點卡' })).not.toBeInTheDocument()
     expect(screen.queryByLabelText('拖放任意檔案，或選擇檔案')).not.toBeInTheDocument()
   })
 
@@ -2234,7 +2305,7 @@ describe('App', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent('local-storage-denied')
     expect(screen.queryByTestId('canvas')).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: '新增暫定結論' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '新增重點卡' })).not.toBeInTheDocument()
     expect(screen.queryByLabelText('拖放任意檔案，或選擇檔案')).not.toBeInTheDocument()
   })
 
@@ -2243,7 +2314,7 @@ describe('App', () => {
     const secondStorage = new Map<string, string>()
     const repository = new MemoryAttachmentRepository()
     const view = await renderApp(<App storage={firstStorage} attachmentRepository={repository} />)
-    fireEvent.click(screen.getByRole('button', { name: '新增暫定結論' }))
+    createNote('新增暫定結論')
     expect(await screen.findByText('暫定結論：請在 Codex 討論後替換這張重點卡。')).toBeInTheDocument()
 
     view.rerender(<App storage={secondStorage} attachmentRepository={repository} />)
@@ -2267,7 +2338,7 @@ describe('App', () => {
       return originalPutIfAbsent(id, blob)
     }
     const view = await renderApp(<App storage={firstStorage} attachmentRepository={repository} />)
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['old'], 'old-instance.weird')] },
     })
     await putStarted
@@ -2301,7 +2372,7 @@ describe('App', () => {
       return originalPutIfAbsent(id, blob)
     }
     const view = await renderApp(<App storage={storage} attachmentRepository={oldRepository} />)
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['old'], 'old-repository.weird')] },
     })
     await putStarted
@@ -2325,7 +2396,7 @@ describe('App', () => {
     const repository = new MemoryAttachmentRepository()
     const { unmount } = await renderApp(<App storage={storage} attachmentRepository={repository} />)
 
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: {
         files: [new File(['hello'], 'notes.weird', { type: 'application/x-weird' })],
       },
@@ -2349,7 +2420,7 @@ describe('App', () => {
     const firstRender = await renderApp(
       <App storage={storage} attachmentRepository={originalRepository} workspaceRepository={workspaceRepository} />,
     )
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['saved'], unsafeFileName)] },
     })
     await screen.findAllByText(displayFileName)
@@ -2362,6 +2433,7 @@ describe('App', () => {
     const missingAlert = await screen.findByText(`attachment-missing: ${displayFileName}`)
     expect(missingAlert).not.toHaveTextContent(/[\u0000-\u001f\u202a-\u202e]/)
     expect(screen.getAllByText(displayFileName)).toHaveLength(2)
+    showPanel('來源')
     expect(screen.getByRole('button', { name: `下載 ${displayFileName}` })).toBeDisabled()
     expect(screen.getByRole('button', { name: `展開 ${displayFileName}` })).toBeDisabled()
     expect(screen.getByTestId('canvas')).toBeInTheDocument()
@@ -2379,7 +2451,7 @@ describe('App', () => {
       />,
     )
     for (const fileName of ['first-missing.bin', 'check-fails.bin', 'third-missing.bin']) {
-      fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+      fireEvent.change(sourceInput(), {
         target: { files: [new File([fileName], fileName)] },
       })
       await screen.findAllByText(fileName)
@@ -2408,6 +2480,7 @@ describe('App', () => {
     expect(await screen.findByText('attachment-missing: third-missing.bin'))
       .toBeInTheDocument()
     expect(document.body).not.toHaveTextContent('tenant-private-token')
+    showPanel('來源')
     expect(screen.getByRole('button', { name: '下載 first-missing.bin' })).toBeDisabled()
     expect(screen.getByRole('button', { name: '下載 third-missing.bin' })).toBeDisabled()
     expect(document.querySelectorAll('[data-source-card-id]')).toHaveLength(3)
@@ -2487,6 +2560,7 @@ describe('App', () => {
     await replayCompleted
     expect(screen.queryByText('attachment-missing: strict-reconciliation.bin'))
       .not.toBeInTheDocument()
+    showPanel('來源')
     expect(screen.getByRole('button', { name: '下載 strict-reconciliation.bin' })).toBeEnabled()
 
     await act(async () => {
@@ -2570,7 +2644,7 @@ describe('App', () => {
         workspaceRepository={workspaceRepository}
       />,
     )
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['saved'], 'actual-missing.weird')] },
     })
     await screen.findAllByText('actual-missing.weird')
@@ -2595,6 +2669,7 @@ describe('App', () => {
 
     await waitFor(() => expect(toggle).toHaveAttribute('aria-pressed', 'false'))
     expect(screen.getByText('attachment-missing: actual-missing.weird')).toBeInTheDocument()
+    showPanel('來源')
     expect(screen.getByRole('button', { name: '下載 actual-missing.weird' })).toBeDisabled()
     expect(screen.getByRole('button', { name: '展開 actual-missing.weird' })).toBeDisabled()
     expect(document.querySelectorAll('[data-source-card-id]')).toHaveLength(1)
@@ -2607,7 +2682,7 @@ describe('App', () => {
     const firstRender = await renderApp(
       <App storage={storage} attachmentRepository={originalRepository} workspaceRepository={workspaceRepository} />,
     )
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['saved'], 'reconcile-error.weird')] },
     })
     await screen.findAllByText('reconcile-error.weird')
@@ -2619,6 +2694,7 @@ describe('App', () => {
 
     expect(await screen.findByText('reconcile-error.weird: indexeddb-read-failed')).toBeInTheDocument()
     expect(screen.getAllByText('reconcile-error.weird')).toHaveLength(2)
+    showPanel('來源')
     expect(screen.getByRole('button', { name: '下載 reconcile-error.weird' })).toBeInTheDocument()
   })
 
@@ -2629,7 +2705,7 @@ describe('App', () => {
     const firstRender = await renderApp(
       <App storage={storage} attachmentRepository={originalRepository} workspaceRepository={workspaceRepository} />,
     )
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['saved'], 'private-reconcile.weird')] },
     })
     await screen.findAllByText('private-reconcile.weird')
@@ -2662,7 +2738,7 @@ describe('App', () => {
     })
     await renderApp(<App storage={storage} attachmentRepository={repository} />)
 
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File([bytes], 'original.weird', { type: 'application/x-weird' })] },
     })
     await screen.findAllByText('original.weird')
@@ -2700,7 +2776,7 @@ describe('App', () => {
     const createObjectURL = vi.spyOn(URL, 'createObjectURL')
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined)
     await renderApp(<App storage={storage} attachmentRepository={repository} />)
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: {
         files: [new File(
           [new Uint8Array([1, 2, 3, 4])],
@@ -2727,7 +2803,7 @@ describe('App', () => {
     repository.get = vi.fn().mockResolvedValue(null)
     await renderApp(<App storage={storage} attachmentRepository={repository} />)
 
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['kept'], 'kept.weird')] },
     })
     await screen.findAllByText('kept.weird')
@@ -2743,14 +2819,14 @@ describe('App', () => {
     const repository = new MemoryAttachmentRepository()
     const workspaceRepository = new MemoryWorkspaceRepository()
     const firstRender = await renderApp(<App storage={storage} attachmentRepository={repository} workspaceRepository={workspaceRepository} />)
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['source'], 'restored.weird')] },
     })
     await screen.findAllByText('restored.weird')
     firstRender.unmount()
 
     const restoredRender = await renderApp(<App storage={storage} attachmentRepository={repository} workspaceRepository={workspaceRepository} />)
-    fireEvent.click(screen.getByRole('button', { name: '新增暫定結論' }))
+    createNote('新增暫定結論')
     expect(await screen.findByText('暫定結論：請在 Codex 討論後替換這張重點卡。')).toBeInTheDocument()
     restoredRender.unmount()
 
@@ -2771,13 +2847,13 @@ describe('App', () => {
     }
     await renderApp(<App storage={storage} attachmentRepository={new MemoryAttachmentRepository()} />)
 
-    fireEvent.click(screen.getByRole('button', { name: '新增暫定結論' }))
+    createNote('新增暫定結論')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('board-save-failed')
     expect(screen.queryByText('暫定結論：請在 Codex 討論後替換這張重點卡。')).not.toBeInTheDocument()
 
     failWrites = false
-    fireEvent.click(screen.getByRole('button', { name: '新增暫定結論' }))
+    createNote('新增暫定結論')
 
     expect(await screen.findByText('暫定結論：請在 Codex 討論後替換這張重點卡。')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
@@ -2811,7 +2887,7 @@ describe('App', () => {
       persistBoard={durableCommit}
     />)
 
-    fireEvent.click(screen.getByRole('button', { name: '新增暫定結論' }))
+    createNote('新增暫定結論')
 
     expect(await screen.findByRole('alert')).toHaveTextContent('board-save-failed')
     expect(screen.getByText('last committed')).toBeInTheDocument()
@@ -2829,7 +2905,7 @@ describe('App', () => {
       saveBoard(storage, board)
     })
     await renderApp(<App storage={storage} attachmentRepository={repository} persistBoard={durableCommit} />)
-    fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'), {
+    fireEvent.change(sourceInput(), {
       target: { files: [new File(['prefix approved suffix'], 'durable.txt', { type: 'text/plain' })] },
     })
     await screen.findAllByText('durable.txt')
@@ -2854,7 +2930,7 @@ it('reports preview failure separately after the original attachment has been sa
  const fail=vi.spyOn(runtime,'openPdf').mockRejectedValueOnce(new Error('pdf-pages'))
  try{
   await renderApp(<App attachmentRepository={new MemoryAttachmentRepository()}/>)
-  fireEvent.change(screen.getByLabelText('拖放任意檔案，或選擇檔案'),{target:{files:[new File(['%PDF-1.7'],'many-pages.pdf',{type:'application/pdf'})]}})
+  fireEvent.change(sourceInput(),{target:{files:[new File(['%PDF-1.7'],'many-pages.pdf',{type:'application/pdf'})]}})
   expect(await screen.findByRole('alert')).toHaveTextContent('附件已保存')
   expect(screen.getByRole('button',{name:'下載 many-pages.pdf'})).toBeEnabled()
   expect(screen.getByRole('alert')).not.toHaveTextContent('attachment-import-failed')

@@ -112,6 +112,14 @@ export class BoardStore {
     return structuredClone(card)
   }
 
+  editKeyPoint(id: string, text: string) {
+    const card = this.state.elements.find(item => item.id === id)
+    if (!card || !text.trim()) throw new Error('invalid-key-point')
+    const before = card.text
+    card.text = text
+    return () => { if (card.text === text) card.text = before }
+  }
+
   rollbackKeyPointCard(cardId: string): void {
     if (!this.createdKeyPointTransactions.delete(cardId)) return
 

@@ -268,3 +268,117 @@ button { font: inherit; }
 .pdf-canvas-controls [role="alert"] { max-width:220px; }
 .meeting-review-action { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
 .meeting-review-action small { font-size: 0.8rem; }
+
+/* Collaboration dock: keep each tool mounted while navigating sections. */
+.summary-panel {
+  --dock-line: #dfe4ef;
+  --dock-muted: #52617e;
+  --dock-accent: #5743c8;
+  background: white;
+  color: #182747;
+  padding: 0;
+  border-color: var(--dock-line);
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.summary-content {
+  padding: 0 17px 24px;
+  gap: 14px;
+  min-width: 0;
+  scroll-padding-block-start: 66px;
+}
+@media (min-width: 861px) {
+  .summary-content { max-height: 100dvh; overflow: auto; overscroll-behavior: contain; }
+  .summary-content > * { flex-shrink: 0; }
+}
+.summary-panel :is(button,summary,input):focus-visible { outline: 3px solid #8172ea; outline-offset: 2px; }
+.collab-section { min-width: 0; outline: none; }
+
+.summary-panel .workspace-save-state { font-size: 12px; color: var(--dock-muted); }
+.summary-panel .workspace-save-state [data-save-status=error], .meeting-panel [role=alert] { color: #a32843; }
+.summary-panel h2, .meeting-panel h3 { font-size: 17px; }
+.meeting-panel {
+  border: none; background: transparent; padding: 0;
+  grid-template-columns: minmax(0, 1fr); gap: 10px;
+}
+.meeting-panel > * { min-width: 0; }
+.meeting-heading-row span { color: #53617a; background: #eef1f7; }
+.meeting-panel[data-connected=true] .meeting-heading-row span { color: #146348; background: #dcf7ee; }
+.meeting-board-id, .meeting-grant-timing, .meeting-panel > section,
+.meeting-access-note, .meeting-review-action small, .summary-copy { color: var(--dock-muted); font-size: 13px; }
+.meeting-board-id code { font-size: 11px; }
+.meeting-panel .collaboration-permission-status { position: relative; font-weight: 600; }
+.meeting-panel .collaboration-permission-info { position: static; }
+.meeting-panel .permission-info-popover { left: 0; width: 100%; font-weight: 400; }
+.meeting-panel .meeting-review-action { margin: 2px 0 5px; gap: 6px; }
+.meeting-panel .meeting-review-action button {
+  width: 100%; background: var(--dock-accent); color: white;
+  min-height: 42px; border: none; border-radius: 9px;
+}
+.meeting-panel .meeting-review-action button:disabled { background: #eeecfa; color: #635d86; cursor: not-allowed; }
+.meeting-panel h4 { border-top: 1px solid var(--dock-line); padding-top: 14px; margin: 0; }
+.meeting-panel button, .summary-panel .actions button {
+  background: white; border-color: #d4dbec; color: #263655; font-size: 14px; min-height: 38px;
+}
+.meeting-panel button:not(:disabled):hover, .summary-panel .actions button:hover { background: #f1efff; color: #4835b1; }
+.meeting-permission-controls button {
+  padding: 8px 3px; border-radius: 10px; min-height: 68px; align-content: center;
+}
+.meeting-permission-controls button[aria-pressed=true] { background: #efedff; border-color: #9283ec; color: #4736af; }
+.meeting-permission-controls button:disabled { background: #f6f7fb; color: #626c83; opacity: 1; }
+.meeting-permission-controls small, .read-action { font-size: 12px; }
+.read-action { text-decoration: underline; text-underline-offset: 3px; }
+.meeting-panel .revoke-access { color: #ab2a45; margin-left: auto; }
+.meeting-actions:empty, .meeting-panel > section:empty { display: none; }
+.meeting-panel input { max-width: 100%; }
+.meeting-details { border-top: 1px solid var(--dock-line); }
+.meeting-details summary { cursor: pointer; font-weight: 600; padding-block: 10px; }
+.summary-panel .actions { gap: 6px; margin-bottom: 12px; }
+.summary-panel .actions button { padding: 8px 12px; }
+.summary-panel :is(.key-card, .empty-state) { background: #fafbff; border-color: var(--dock-line); }
+.toolbar-actions { min-width: 0; flex-wrap: wrap; }
+.toolbar-actions .summary-compact { flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .collab-section { scroll-margin-top: 62px; }
+  .summary-panel { min-width: 0; }
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+}
+
+.collab-section[hidden] { display: none; }
+.summary-panel .source-panel { margin-top: 12px; }
+.toolbar .ai-entry {
+  font-size: 13px; font-weight: 600; cursor: pointer; color: #f8faff;
+  padding: 8px 11px; border: 1px solid #90a0b4; border-radius: 9px; background: #ffffff0a;
+}
+.toolbar .ai-entry:hover { background: #ffffff20; }
+.toolbar .ai-entry:focus-visible { outline: 2px solid white; }
+@media (max-width: 1100px) { .toolbar .focus-hint { display: none; } }
+@media (max-width: 860px) { .summary-content { scroll-padding: 0; } }
+
+.b-workspace > .toolbar {
+  background: #fff; color: #192946; border-bottom: 1px solid #dfe4ef;
+  justify-content: flex-start; padding: 10px 14px; gap: 10px;
+}
+.toolbar .editor-help { display: flex; align-items: center; gap: 6px; }
+.toolbar .toolbar-actions { margin-left: auto; }
+.toolbar .focus-hint, .toolbar-actions .summary-compact { color: #52617e; }
+.toolbar .focus-hint { margin-left: 12px; }
+.toolbar :is(.header-menu, .summary-toggle, .language-trigger, .ai-entry) { color: #293559; font-size: 14px; }
+.toolbar .header-menu { font-size: 18px; }
+.toolbar .ai-entry { border-color: #d7ddec; }
+.toolbar .summary-toggle[aria-expanded=true],
+.toolbar :is(.header-menu,.summary-toggle,.language-trigger,.ai-entry):hover { background: #efedff; color: #4736af; }
+.toolbar button:focus-visible { outline: 3px solid #8172ea; outline-offset: 1px; }
+.meeting-panel .meeting-review-action button:enabled:hover { background: #4531b6; color: white; }
+.summary-panel input[type=file] { max-width: 100%; }
+@media (max-width: 860px) {
+  .canvas-panel { min-height: 72dvh; }
+  .summary-collapsed .canvas-panel { min-height: 100dvh; }
+  .toolbar .toolbar-actions { gap: 4px; }
+  .toolbar .language-popover, .toolbar .update-notice section {
+    position: fixed; top: 114px; right: 12px; max-width: calc(100vw - 24px); z-index: 61;
+  }
+  .summary-panel { padding-bottom: 52px; }
+}

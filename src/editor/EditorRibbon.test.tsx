@@ -43,7 +43,7 @@ it('shows table properties and table editing together on selection, preserving n
  await waitFor(()=>expect(screen.queryByRole('tab',{name:'表格編輯'})).not.toBeInTheDocument())
  expect(screen.queryByRole('tab',{name:'表格屬性'})).not.toBeInTheDocument()
 })
-it('separates insert material and keeps labels opt-in across mounts',()=>{
+it('shows labels initially and preserves a choice to hide them across mounts',()=>{
  const root=createRef<HTMLElement>(),api={current:{getAppState:()=>({activeTool:{type:'selection'},zoom:{value:1},selectedElementIds:{}}),getSceneElements:()=>[]}} as any
  const mount=()=>render(<main ref={root}><EditorToolbar root={root} api={api} language="zh-TW"/><div className="excalidraw"/></main>)
  const view=mount()
@@ -51,9 +51,10 @@ it('separates insert material and keeps labels opt-in across mounts',()=>{
  fireEvent.click(screen.getByRole('tab',{name:'插入'}))
  expect(screen.getByRole('button',{name:'資料庫'})).toBeVisible()
  fireEvent.click(screen.getByRole('button',{name:'自訂工具列'}))
+ expect(screen.getByRole('checkbox',{name:'顯示工具文字'})).toBeChecked()
  fireEvent.click(screen.getByRole('checkbox',{name:'顯示工具文字'}))
  view.unmount();mount()
- expect(document.querySelector('.ribbon-labels')).not.toBeNull()
+ expect(document.querySelector('.ribbon-labels')).toBeNull()
 })
 it('drops contextual tab on deselection without writing scene state',async()=>{
  let state={activeTool:{type:'selection'},zoom:{value:1},selectedElementIds:{a:true} as Record<string,boolean>}

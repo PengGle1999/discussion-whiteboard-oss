@@ -92,7 +92,7 @@ it('uses English without authorizing a disconnected or expired session', () => {
  localStorage.setItem('discussion-whiteboard.canvas-language.v1', 'en');
  const grant = vi.fn(); const request = vi.fn();
  const view = render(<MeetingPanel state={{connection:'disconnected',permission:'none'}} grantLabel="配對並授權" onGrant={grant} onRequestReview={request}/>);
- expect(screen.getByRole('heading',{name:'Meeting collaboration'})).toBeVisible();
+ expect(screen.getByRole('heading',{name:'AI collaboration'})).toBeVisible();
  expect(screen.getByRole('button',{name:'Ask AI to review'})).toBeDisabled();
  fireEvent.click(screen.getByRole('button',{name:'Pair and authorize'}));
  expect(grant).toHaveBeenCalledTimes(1);

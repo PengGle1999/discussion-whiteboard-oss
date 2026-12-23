@@ -132,14 +132,14 @@ export function SourceCardPanel({
   }
 
   return (
-    <section className="source-panel" aria-label="來源附件">
+    <section className="source-panel" aria-label={t('來源附件')}>
       <label
         className="attachment-drop-zone"
         data-testid="attachment-drop-zone"
         onDragOver={(event) => event.preventDefault()}
         onDrop={onDrop}
       >
-        拖放任意檔案，或選擇檔案
+        {t('拖放任意檔案，或選擇檔案')}
         <input type="file" multiple onChange={onChange} />
       </label>
       {error && <p role="alert">{error}</p>}

@@ -284,3 +284,44 @@ Object.assign(english, {
  '預覽已產生，但未能加入畫布；請重新展開來源卡後再試。':'Preview generated, but it could not be added to the canvas. Reopen the source card and retry.',
  '未能建立畫布預覽：':'Could not create a canvas preview: '
 })
+
+Object.assign(english, {
+  'AI 協作': 'AI collaboration', '協作導覽': 'Collaboration navigation',
+  '重點': 'Notes', '素材': 'Files', '歷史': 'History', '操作權限': 'Permissions',
+  '授權範圍與期限': 'Scope and expiry',
+  '讀取包含畫布和支援的素材。新增與修改需各自開啟，選取物件不會授權。': 'Read access covers the canvas and supported files. Add and modify are separate. Selecting an object grants no access.',
+  'AI 重點摘要': 'AI summary', 'AI 修改權限': 'AI edit permissions', 'AI 新增權限': 'AI add permissions',
+  '等待中的修改：': 'Pending edits: ', '；占用最多等待 25 秒，內容變更會重新核對。': '. Busy objects wait up to 25 seconds. Changes are rechecked.',
+  '尚無修改結果。': 'No edits yet.', '最近修改：': 'Last edit: ', '已套用，尚未保存': 'Applied, not saved',
+  '結果未確認，請查詢收據': 'Unconfirmed, check receipt', '未套用': 'Not applied', '準備中': 'Preparing',
+  '已允許 AI 新增；暫停或撤銷會議會阻止後續新增。': 'AI can add items. Pausing or revoking access stops further additions.',
+  '指定可用素材': 'Choose materials for AI', '目前重點': 'Key points',
+  '完整對話留在 Codex；這裡只放可快速瀏覽與調整的重點。': 'Keep the full conversation in Codex and the highlights here.',
+  '新增重點卡': 'Add a card', '新增暫定結論': 'Add a decision', '新增待確認問題': 'Add a question', '新增下一步': 'Add a next step',
+  '尚未有重點卡。先在畫布整理素材，再把討論結論回寫到這裡。': 'No cards yet. Collect material on the canvas and add highlights here.',
+  '暫定結論': 'Decision', '待確認問題': 'Question', '下一步': 'Next step', '新方案': 'Proposal',
+  '來源：未連結': 'No linked source', '來源：': 'Source: ', '來源附件': 'Source files',
+  '拖放任意檔案，或選擇檔案': 'Drop files or choose a file'
+})
+Object.assign(english, {
+  '全部': 'All', '草稿已保存': 'Draft saved', '未授權': 'Off', '可讀取': 'Can read'
+})
+
+Object.assign(english, {
+  '讀取畫布':'Read board', '新增物件':'Add objects', '修改內容':'Edit content',
+  '物件':'Objects', '來源':'Sources', '搜尋物件':'Search objects', '篩選重點':'Filter notes',
+  '找不到相符的物件':'No matching objects', '畫布上還沒有物件':'No objects on the canvas yet',
+  '待確認':'Questions', '重點內容':'Note text', '新增方案':'Add proposal', '此分類尚無重點卡':'No notes in this category'
+})
+
+Object.assign(english, {
+  '目前視野':'In view', '全部物件':'All objects', '群組':'Group', '框架':'Frame',
+  '目前視野沒有物件':'No objects in view', '搜尋整張白板':'Search the whole board',
+  '顯示更多':'Show more', '定位畫布原文':'Locate on canvas', '編輯重點':'Edit note',
+})
+
+Object.assign(english, {
+  '定位來源':'Locate source', '原物件已不在畫布上':'The source is no longer on the canvas.',
+  '畫布文字以【暫定結論】、【待確認】、【下一步】或【新方案】開頭時，會自動列在這裡。':
+    'Canvas text starting with [Decision], [Question], [Next step] or [Proposal] appears here automatically.',
+})

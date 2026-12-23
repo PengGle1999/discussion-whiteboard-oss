@@ -1,3 +1,5 @@
+import {Glyph} from '../WorkspacePanels'
+import {createPortal} from 'react-dom'
 import { preferenceStorage } from '../shared/preferenceStorage'
 import type {TableCellSelection} from './tableOperations'
 import {useEffect,useRef,useState,type RefObject,type ReactNode,type SetStateAction} from 'react'
@@ -22,12 +24,12 @@ import {ToolbarToolGlyph} from './ToolbarToolGlyph'
 import {readToolbarLayout,LAYOUT_KEY,groupItems,mergeToolbarTools,moveToolbarTool,customizeGroup} from './toolbarGroups'
 import './EditorToolbar.css'
 
-type Props={root:RefObject<HTMLElement|null>;api:RefObject<ExcalidrawImperativeAPI|null>;disabled?:boolean;language:'zh-TW'|'en'}
+type Props={onOpenPanel?:(panel:'notes'|'files')=>void;historySlot?:HTMLDivElement|null;root:RefObject<HTMLElement|null>;api:RefObject<ExcalidrawImperativeAPI|null>;disabled?:boolean;language:'zh-TW'|'en'}
 const DRAWING_TOOLS:FavoriteId[]=['rectangle','ellipse','diamond','triangle','arrow','line','freedraw']
 // Proxy native controls rather than replacing their native action/history path.
-export function EditorToolbar({root,api,disabled=false,language}:Props){
+export function EditorToolbar({onOpenPanel,historySlot,root,api,disabled=false,language}:Props){
   const [tab,setTab]=useState<'home'|'insert'|'arrange'|'view'|'context'|'tableEdit'>('home')
-  const [showLabels,setShowLabels]=useState(()=>{try{return preferenceStorage.getItem('discussion-whiteboard.ribbon-labels.v1')==='true'}catch{return false}})
+  const [showLabels,setShowLabels]=useState(()=>{try{return preferenceStorage.getItem('discussion-whiteboard.ribbon-labels.v1')!=='false'}catch{return false}})
   const [context,setContext]=useState('')
   const [cellSelection,setCellSelection]=useState<TableCellSelection|null>(null)
   useEffect(()=>{const node=root.current;if(!node)return;const track=(e:Event)=>setCellSelection((e as CustomEvent<TableCellSelection>).detail);node.addEventListener('whiteboard-table-range',track);return()=>node.removeEventListener('whiteboard-table-range',track)},[root])
@@ -131,6 +133,9 @@ export function EditorToolbar({root,api,disabled=false,language}:Props){
   }
   const activateTab=(next:typeof tab)=>{
     if(next==='context'&&tableEditing&&!root.current?.dispatchEvent(new CustomEvent('whiteboard-table-flush',{cancelable:true})))return false
+    if(next!=='home'&&editingToolbar){
+      setEditingToolbar(false);clearMerge();draggedToolbarTool.current=null;setDropTarget(null)
+    }
     setTab(next);setMenu(null);return true
   }
   const toolButton=(id:ToolId,expanded=false)=>{const tool=TOOLS.find(t=>t.id===id)!;const name=en?tool.en:tool.label;return <button key={id} type="button" title={name} aria-label={name} aria-pressed={drawing?id==='triangle':state.active===id} disabled={disabled} onClick={()=>choose(id)}><ToolIcon name={id}/>{(expanded||showLabels)&&<span>{name}</span>}</button>}
@@ -193,7 +198,16 @@ export function EditorToolbar({root,api,disabled=false,language}:Props){
       else click(`button[aria-label="${command.en}"],button[aria-label="${command.label}"]`)
     }}>{id==='zoom-reset'?<span className="zoom-value">{state.zoom}</span>:<ToolIcon name={icon}/>} {showLabels&&<span>{name}</span>}</button>
   }
-  return <ToolbarDock en={en} holdOpen={editingToolbar||!!menu||nativeInteraction||tableEditing}><div ref={holder} className={`unified-toolbar ribbon-toolbar${showLabels?' ribbon-labels':''}`} onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();setMenu(null);setEditingToolbar(false);draggedToolbarTool.current=null;setDropTarget(null)}}}>
+  const historyControls=<HistoryControls root={root} api={api} en={en} disabled={disabled||editingToolbar} showLabels={!historySlot&&showLabels} run={back=>click(back?'button[aria-label="Undo"],button[aria-label="復原"]':'button[aria-label="Redo"],button[aria-label="重做"]')}/>
+  return <>
+    {historySlot && createPortal(historyControls,historySlot)}
+    {historySlot && <div className="workspace-zoom">
+      <button disabled={disabled} aria-label={label('縮小','Zoom out')} onClick={()=>click('button[aria-label="Zoom out"],button[aria-label="縮小"]')}><ToolIcon name="minus"/></button>
+      <button disabled={disabled} aria-label={label('重設縮放','Reset zoom')} onClick={()=>click('button[aria-label="Reset zoom"],button[aria-label="重設縮放"]')}>{state.zoom}</button>
+      <button disabled={disabled} aria-label={label('放大','Zoom in')} onClick={()=>click('button[aria-label="Zoom in"],button[aria-label="放大"]')}><ToolIcon name="plus"/></button>
+      <button disabled={disabled} aria-label={label('適合視窗','Fit to viewport')} onClick={()=>api.current?.scrollToContent(undefined,{fitToViewport:true})}><ToolIcon name="fit"/></button>
+    </div>}
+    <ToolbarDock en={en} holdOpen={editingToolbar||!!menu||nativeInteraction||tableEditing}><div ref={holder} className={`unified-toolbar ribbon-toolbar${showLabels?' ribbon-labels':''}`} onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();setMenu(null);setEditingToolbar(false);draggedToolbarTool.current=null;setDropTarget(null)}}}>
     <div className="ribbon-header"><div role="tablist" aria-label={label('功能分類','Tool categories')} className="ribbon-tabs">{([
       ['home',label('常用','Home')],['insert',label('插入','Insert')],['arrange',label('排列','Arrange')],['view',label('檢視','View')],
       ...((context||tableEditing)?[['context',label((context==='table'||tableEditing)?'表格屬性':context==='text'?'文字屬性':context==='image'?'圖片屬性':context==='tool'?'工具屬性':'物件屬性',(context==='table'||tableEditing)?'Table properties':context==='text'?'Text properties':context==='image'?'Image properties':context==='tool'?'Tool properties':'Object properties')]]:[]),
@@ -203,8 +217,8 @@ export function EditorToolbar({root,api,disabled=false,language}:Props){
       e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?items.length-1:(index+(e.key==='ArrowRight'?1:-1)+items.length)%items.length
       if(activateTab(items[next][0]))(e.currentTarget.parentElement?.children[next] as HTMLElement)?.focus()
     }}>{name}</button>)}</div>{(tab==='context'&&context!=='table')&&!tableEditing&&<TableTools root={root} api={api} disabled={disabled} en={en} showLabels={showLabels} insert={false}/>}<button title={label('自訂工具列','Customize toolbar')} aria-label={label('自訂工具列','Customize toolbar')} aria-expanded={menu==='settings'} onClick={()=>setMenu(menu==='settings'?null:'settings')}><ToolIcon name="settings"/></button></div>
-    {editingToolbar&&<div className="toolbar-edit-status" role="status"><span>{mergeReady?label('放開以建立或加入群組','Release to create or join group'):label('編輯模式：拖曳排序；停留一秒後放開合併','Edit mode: drag to reorder; hold one second and drop to group')}</span><button onClick={()=>{setEditingToolbar(false);draggedToolbarTool.current=null;setDropTarget(null)}}>{label('完成排列','Done arranging')}</button></div>}
-    <div hidden={tab==='context'||tab==='tableEdit'}><ToolbarPages en={en} key={tab} dragPaging={editingToolbar&&tab==='home'}>
+    {editingToolbar&&<div className="toolbar-edit-status" role="status"><strong>{label('編輯常用','Editing Home')}</strong><span>{mergeReady?label('放開以建立或加入群組','Release to create or join group'):label('拖到間隙排序，停在工具上 1 秒可合併','Drag between tools to sort. Hold on a tool for 1s to group.')}</span><button onClick={()=>{setEditingToolbar(false);setMenu(null);clearMerge();draggedToolbarTool.current=null;setDropTarget(null)}}>{label('完成排列','Done arranging')}</button></div>}
+    <div hidden={tab==='context'||tab==='tableEdit'}><ToolbarPages arrange={tab==='arrange'} en={en} key={tab} dragPaging={editingToolbar&&tab==='home'}>
       {tab==='arrange'&&<ArrangeTools root={root} api={api} disabled={disabled} en={en} showLabels={showLabels}/>}
       {tab==='arrange'&&<><span className="tool-separator"/><div className="arrange-group" role="group" aria-label={label('圖片尺寸','Image size')}><ImageBatchSize root={root} api={api} selectionOrder={imageSelectionOrder} disabled={disabled} en={en} showLabels={showLabels}/></div><span className="tool-separator"/><div className="arrange-group" role="group" aria-label={label('陣列','Grid')}><ArrayArrange root={root} api={api} selectionOrder={selectionOrder} disabled={disabled} en={en} showLabels={showLabels}/></div><span className="tool-separator"/><div className="arrange-group" role="group" aria-label={label('串接','Connections')}><FlowConnect root={root} api={api} disabled={disabled} en={en} showLabels={showLabels}/></div></>}
       {tab==='insert'&&<TableTools root={root} api={api} disabled={disabled} en={en} showLabels={showLabels} insert={tab==='insert'}/>}
@@ -223,7 +237,11 @@ export function EditorToolbar({root,api,disabled=false,language}:Props){
       >{(tab==='home'?tools:tab==='insert'?(['image','embeddable','mermaid'] as ToolId[]):([] as ToolId[])).map(id=>editingToolbar&&tab==='home'?editToolButton(id):id==='shapes'?<button key="shapes" type="button" title={label('圖形','Shapes')} aria-label={label('圖形','Shapes')} aria-haspopup="dialog" aria-expanded={menu==='shapes'} aria-pressed={drawing||DRAWING_TOOLS.includes(state.active as ToolId)} disabled={disabled} onClick={e=>{shapeTrigger.current=e.currentTarget;setMenu(menu==='shapes'?null:'shapes')}}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h9v9H3ZM16 3l5 9H11Z"/><circle cx="16" cy="17" r="4"/></svg>{showLabels&&<span>{label('圖形','Shapes')}</span>}<span className="shape-chevron" aria-hidden="true">⌄</span></button>:favoriteButton(id))}</div>
       {(tab==='home'||tab==='insert')&&<span className="tool-separator"/>}
       {tab==='insert'&&<button title={label('資料庫','Library')} aria-label={label('資料庫','Library')} disabled={disabled} onClick={()=>click('.library-button, input[aria-label="Library"], input[aria-label="資料庫"]')}><ToolIcon name="library"/>{showLabels&&<span>{label('資料庫','Library')}</span>}</button>}
-      {tab==='home'&&<HistoryControls root={root} api={api} en={en} disabled={disabled||editingToolbar} showLabels={showLabels} run={back=>click(back?'button[aria-label="Undo"],button[aria-label="復原"]':'button[aria-label="Redo"],button[aria-label="重做"]')}/>}
+      {tab==='home'&&!historySlot&&historyControls}
+      {tab==='home'&&onOpenPanel&&!editingToolbar&&<>
+        <button title={label('開啟來源','Open sources')} aria-label={label('開啟來源','Open sources')} onClick={()=>onOpenPanel('files')}><Glyph name="files"/>{showLabels&&<span>{label('來源','Sources')}</span>}</button>
+        <button title={label('開啟重點','Open notes')} aria-label={label('開啟重點','Open notes')} onClick={()=>onOpenPanel('notes')}><Glyph name="plus"/>{showLabels&&<span>{label('重點','Notes')}</span>}</button>
+      </>}
 
       {tab==='view'&&<><button title={label('適合視窗','Fit to viewport')} aria-label={label('適合視窗','Fit to viewport')} disabled={disabled} onClick={()=>{if(!disabled)api.current?.scrollToContent(undefined,{fitToViewport:true})}}><ToolIcon name="fit"/>{showLabels&&<span>{label('適合視窗','Fit to viewport')}</span>}</button><button title={label('縮小','Zoom out')} aria-label={label('縮小','Zoom out')} onClick={()=>click('button[aria-label="Zoom out"],button[aria-label="縮小"]')}><ToolIcon name="minus"/>{showLabels&&<span>{label('縮小','Zoom out')}</span>}</button>
       <button className="toolbar-zoom" title={label('重設縮放','Reset zoom')} aria-label={label('重設縮放','Reset zoom')} onClick={()=>click('button[aria-label="Reset zoom"],button[aria-label="重設縮放"]')}><span className="zoom-value">{state.zoom}</span>{showLabels&&<span>{label('重設縮放','Reset zoom')}</span>}</button>
@@ -240,5 +258,5 @@ export function EditorToolbar({root,api,disabled=false,language}:Props){
     {drawing&&!disabled&&<TriangleDrawing root={root} api={api} onDone={()=>setDrawing(false)}/>}
     {editingToolbar&&<div className="toolbar-extract-zone" onDragOver={e=>{if(draggedToolbarTool.current){e.preventDefault();clearMerge()}}} onDrop={e=>{e.preventDefault();const source=draggedToolbarTool.current,origin=dragOrigin.current;if(source)setLayout(old=>moveToolbarTool(old,source,null,undefined,origin));clearMerge();draggedToolbarTool.current=null;setMenu(null)}}>{label('拖到這裡移回常用末端','Drop here to move to the end of Home')}</div>}
     {error&&<span role="status">{error}</span>}
-  </div></ToolbarDock>
+  </div></ToolbarDock></>
 }
